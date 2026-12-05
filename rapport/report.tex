@@ -189,17 +189,19 @@ On suppose sans perte de généralité que $a < b$ (discontinuité par élargiss
 \section{Décomposition modale des champs}
 La méthode employée pour résoudre cette discontinuité est la \textbf{Technique de Raccordement de Modes} (\textit{Mode Matching Technique}).
 
+On note \(N_1\) et \(N_2\) les nombres de modes retenus respectivement dans les guides 1 et 2.
+
 Dans le \textbf{Guide 1} ($z \le 0$), le champ transversal total est la somme du champ incident et des modes réfléchis :
 \begin{align}
-\vec{E}_t^{(1)}(r,\theta,z) &= \sum_{j=1}^{M} \left( {a_j}^{+} e^{-i\beta_j^{(1)} z} + {a_j}^{-} e^{+i\beta_j^{(1)} z} \right) \vec{e}_j^{(1)}(r,\theta) \\
-\vec{H}_t^{(1)}(r,\theta,z) &= \sum_{j=1}^{M} Y_j^{(1)} \left( {a_j}^{+} e^{-i\beta_j^{(1)} z} - {a_j}^{-} e^{+i\beta_j^{(1)} z} \right) \vec{h}_j^{(1)}(r,\theta)
+\vec{E}_t^{(1)}(r,\theta,z) &= \sum_{j=1}^{N_1} \left( {a_j}^{+} e^{-i\beta_j^{(1)} z} + {a_j}^{-} e^{+i\beta_j^{(1)} z} \right) \vec{e}_j^{(1)}(r,\theta) \\
+\vec{H}_t^{(1)}(r,\theta,z) &= \sum_{j=1}^{N_1} Y_j^{(1)} \left( {a_j}^{+} e^{-i\beta_j^{(1)} z} - {a_j}^{-} e^{+i\beta_j^{(1)} z} \right) \vec{h}_j^{(1)}(r,\theta)
 \end{align}
 Le signe « \(-\) » devant les ondes rétrogrades provient de la relation $\vec H_t=\delta_z Y\,\hat z\times\vec E_t$ : pour une onde se propageant vers $-z$, $\delta_z=-1$, donc $\vec H_t=-Y\,\hat z\times\vec E_t$. Avec $\vec h_j=\hat z\times\vec e_j$, on retrouve bien le terme $-Y_j a_j^-\vec h_j$.
 
 De même dans le \textbf{Guide 2} ($z \ge 0$):
 \begin{align}
-\vec{E}_t^{(2)}(r,\theta,z) &= \sum_{k=1}^{N} \left( {b_k}^{+} e^{-i\beta_k^{(2)} z} + {b_k}^{-} e^{+i\beta_k^{(2)} z} \right) \vec{e}_k^{(2)}(r,\theta) \\
-\vec{H}_t^{(2)}(r,\theta,z) &= \sum_{k=1}^{N} Y_k^{(2)} \left( {b_k}^{+} e^{-i\beta_k^{(2)} z} - {b_k}^{-} e^{+i\beta_k^{(2)} z} \right) \vec{h}_k^{(2)}(r,\theta)
+\vec{E}_t^{(2)}(r,\theta,z) &= \sum_{k=1}^{N_2} \left( {b_k}^{+} e^{-i\beta_k^{(2)} z} + {b_k}^{-} e^{+i\beta_k^{(2)} z} \right) \vec{e}_k^{(2)}(r,\theta) \\
+\vec{H}_t^{(2)}(r,\theta,z) &= \sum_{k=1}^{N_2} Y_k^{(2)} \left( {b_k}^{+} e^{-i\beta_k^{(2)} z} - {b_k}^{-} e^{+i\beta_k^{(2)} z} \right) \vec{h}_k^{(2)}(r,\theta)
 \end{align}
 
 où ${a_j}^{+}, {a_j}^{-}$ sont respectivement les amplitudes modales incidentes et réfléchies dans le guide 1, ${b_k}^{+}, {b_k}^{-}$ les amplitudes des modes se propageant respectivement vers $+z$ (transmis depuis le guide 1) et vers $-z$ (incidents depuis le guide 2), et $Y^{(1,2)}$ les admittances modales.
@@ -242,7 +244,7 @@ avec $\eta_0=2$ et $\eta_n=1$ pour $n>0$.
 
 On projette la continuité de $\vec{E}_t$ sur les modes du guide 2 ($\vec{e}_n^{(2)}$) sur la surface $S_2$, en prolongeant $\vec{E}_t^{(1)}$ par zéro sur $S_2 \setminus S_1$ ; l'intégrale se réduit alors à $S_1$ :
 \begin{equation}
-\sum_{j=1}^{M} \left( {a_j}^{+} + {a_j}^{-} \right) \iint_{S_1} \vec{e}_j^{(1)} \cdot \vec{e}_n^{(2)} \, dS = {b_n}^{+} + {b_n}^{-}
+\sum_{j=1}^{N_1} \left( {a_j}^{+} + {a_j}^{-} \right) \iint_{S_1} \vec{e}_j^{(1)} \cdot \vec{e}_n^{(2)} \, dS = {b_n}^{+} + {b_n}^{-}
 \end{equation}
 
 Soit sous forme vectorielle/matricielle :
@@ -250,14 +252,14 @@ Soit sous forme vectorielle/matricielle :
 \mathbf{M}^T (\mathbf{a^+} + \mathbf{a^-}) = \mathbf{b^+} + \mathbf{b^-} 
 \label{eq:modal_E}
 \end{equation}
-où $\mathbf{M}$ est la matrice d'intercouplage modale, de dimensions $M \times N$ ($M$ et $N$ désignant respectivement les nombres de modes des guides 1 et 2), dont les éléments sont définis par les intégrales de recouvrement sur la surface commune $S_1$ :
+où $\mathbf{M}$ est la matrice d'intercouplage modale, de dimensions $N_1 \times N_2$, dont les éléments sont définis par les intégrales de recouvrement sur la surface commune $S_1$ :
 \begin{equation}
 M_{mn} = \iint_{S_1} \vec{e}_m^{(1)}(r,\theta) \cdot \vec{e}_n^{(2)}(r,\theta) \, r \, dr \, d\theta
 \end{equation}
 
 De même, en projetant la continuité du champ magnétique $\vec{H}_t$ sur les modes du guide 1 ($\vec{h}_m^{(1)}$) sur la surface $S_1$ :
 \begin{equation}
-Y_m^{(1)} \left( {a_m}^{+} - {a_m}^{-}\right) = \sum_{k=1}^{N} Y_k^{(2)} \left( {b_k}^{+} - {b_k}^{-} \right) \iint_{S_1} \vec{h}_m^{(1)} \cdot \vec{h}_k^{(2)} \, dS
+Y_m^{(1)} \left( {a_m}^{+} - {a_m}^{-}\right) = \sum_{k=1}^{N_2} Y_k^{(2)} \left( {b_k}^{+} - {b_k}^{-} \right) \iint_{S_1} \vec{h}_m^{(1)} \cdot \vec{h}_k^{(2)} \, dS
 \end{equation}
 
 Ce qui donne, sous forme matricielle:
@@ -329,14 +331,14 @@ On réinjecte maintenant l'expression obtenue pour $\mathbf{a}^-$ dans l'équati
 
 après simplification:
 \begin{equation}
-\mathbf{b}^+ = \mathbf{M}^T (\mathbf{I}_M + \mathbf{S}_{11}) \mathbf{a}^+ + (\mathbf{M}^T \mathbf{S}_{12} - \mathbf{I}_N) \mathbf{b}^-
+\mathbf{b}^+ = \mathbf{M}^T (\mathbf{I}_{N_1} + \mathbf{S}_{11}) \mathbf{a}^+ + (\mathbf{M}^T \mathbf{S}_{12} - \mathbf{I}_{N_2}) \mathbf{b}^-
 \end{equation}
 
 qui donne les expressions de $\mathbf{S}_{21}$ et $\mathbf{S}_{22}$:
 
 \begin{align}
 \mathbf{S}_{21} = 2 \mathbf{M}^T (\mathbf{Y}^{(1)} + \mathbf{M} \mathbf{Y}^{(2)} \mathbf{M}^T)^{-1} \mathbf{Y}^{(1)} \\
-\mathbf{S}_{22} = 2 \mathbf{M}^T (\mathbf{Y}^{(1)} + \mathbf{M} \mathbf{Y}^{(2)} \mathbf{M}^T)^{-1} \mathbf{M} \mathbf{Y}^{(2)} - \mathbf{I}_N
+\mathbf{S}_{22} = 2 \mathbf{M}^T (\mathbf{Y}^{(1)} + \mathbf{M} \mathbf{Y}^{(2)} \mathbf{M}^T)^{-1} \mathbf{M} \mathbf{Y}^{(2)} - \mathbf{I}_{N_2}
 \end{align}
 
 % ==========================================================
