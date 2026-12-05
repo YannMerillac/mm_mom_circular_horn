@@ -17,6 +17,10 @@
 
 \maketitle
 
+\begin{abstract}
+Ce rapport présente une formulation modale du calcul des champs électromagnétiques dans un guide d'onde circulaire, puis son extension aux discontinuités entre deux guides de rayons différents. Les modes TE et TM sont construits à partir des fonctions de Bessel, normalisés, et les conditions de continuité à l'interface sont projetées sur ces modes pour aboutir à une matrice de couplage. La matrice de répartition (matrice S) de l'interface est ensuite calculée, puis chaînée par le produit de Redheffer. Les conventions de signe, de normalisation et de propagation sont explicitées.
+\end{abstract}
+
 \tableofcontents
 \newpage
 
@@ -25,6 +29,12 @@
 % ==========================================================
 
 \section{Introduction et équations de Helmholtz}
+
+Les guides d'onde circulaires sont largement utilisés dans les systèmes hyperfréquences : cornets, filtres, transitions et composants quasi-optiques. Leur géométrie axisymétrique permet une description modale efficace, où les champs sont décomposés sur les modes TE et TM du guide.
+
+Lorsqu'un guide est raccordé à un guide de rayon différent, la discontinuité de section couple les modes entre eux. La technique de raccordement de modes (\textit{mode matching}) permet de calculer la matrice de répartition de l'interface, puis de chaîner plusieurs interfaces à l'aide du produit de Redheffer.
+
+L'objectif de ce rapport est de construire pas à pas cette formulation : établissement des modes du guide circulaire, normalisation, projection des conditions de continuité, calcul de la matrice S d'une interface, puis prise en compte de la propagation entre interfaces.
 
 Partant des équations de Maxwell:
 
