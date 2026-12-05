@@ -30,19 +30,18 @@ Partant des équations de Maxwell:
 
 \begin{align}
 \vec{\nabla} \cdot \vec{E} &= \frac{\rho}{\varepsilon_0} && \text{(Loi de Gauss)} \\
-\vec{\nabla} \cdot \vec{B} &= 0 && \text{(Loi de Gauss pour le magnétisme)} \\
-\vec{\nabla} \times \vec{E} &= -\frac{\partial \vec{B}}{\partial t} && \text{(Loi d'Faraday)} \\
+\vec{\nabla} \cdot \vec{B} &= 0 && \text{(Loi de Gauss pour $\vec{B}$, absence de monopôles)} \\
+\vec{\nabla} \times \vec{E} &= -\frac{\partial \vec{B}}{\partial t} && \text{(Loi de Faraday)} \\
 \vec{\nabla} \times \vec{B} &= \mu_0 \vec{j} + \mu_0 \varepsilon_0 \frac{\partial \vec{E}}{\partial t} && \text{(Loi d'Ampère-Maxwell)}
 \end{align}
 
-Considérons un guide d'onde cylindrique parfait de rayon $a$, rempli d'un milieu linéaire, homogène et isotrope caractérisé par sa permittivité $\varepsilon$ et sa perméabilité $\mu$. On adopte le système de coordonnées cylindriques $(r, \theta, z)$, avec l'axe $z$ orienté selon la direction de propagation.
-en considérant un courant nul: $\vec{j}=0$ et une densité de charges nulle: $\rho=0$ dans le guide, et on se place en régime harmonique temporel (composante temporelle en $e^{i\omega t}$), en substituant dans les équations de Maxwell et en introduisant
+Considérons un guide d'onde métallique parfait de rayon $a$, rempli d'un milieu linéaire, homogène et isotrope caractérisé par sa permittivité $\varepsilon$ et sa perméabilité $\mu$. On adopte le système de coordonnées cylindriques $(r, \theta, z)$, avec l'axe $z$ orienté selon la direction de propagation. On considère un courant nul, $\vec{j}=0$, et une densité de charges nulle, $\rho=0$, dans le guide. On se place en régime harmonique temporel (composante temporelle en $e^{i\omega t}$). En substituant dans les équations de Maxwell et en introduisant la relation
 
 \begin{equation}
-\vec{B} = \mu \vec{H}
+\vec{B} = \mu \vec{H},
 \end{equation}
 
-Les équation deviennent:
+les équations deviennent :
 
 \begin{align}
 \vec{\nabla} \cdot \vec{E} &= 0 \\
@@ -51,7 +50,7 @@ Les équation deviennent:
 \vec{\nabla} \times \vec{H} &= i \omega \varepsilon \vec{E}
 \end{align}
 
-En combinant les termes $\vec{\nabla} \times \vec{E}$ et $\vec{\nabla} \times \vec{H}$  des deux dernieres équations, on obtient les équations de Helmholtz pour les composantes longitudinales $E_z$ et $H_z$ :
+En combinant les termes $\vec{\nabla} \times \vec{E}$ et $\vec{\nabla} \times \vec{H}$  des deux dernières équations, on obtient les équations de Helmholtz pour les composantes longitudinales $E_z$ et $H_z$ :
 \begin{equation}
 \left( \nabla^2 + k^2 \right) \begin{pmatrix} E_z \\ H_z \end{pmatrix} = 0
 \end{equation}
@@ -85,7 +84,7 @@ Ainsi, les solutions longitudinales sont de la forme :
 où l'on a choisi l'origine de $\theta$ de sorte que la dépendance angulaire soit en $\cos(n\theta)$. La solution générale fait intervenir une combinaison $A\cos(n\theta)+B\sin(n\theta)$ ; pour $n>0$, la polarisation en $\sin(n\theta)$ s'en déduit par une rotation de $\pi/(2n)$ et est dégénérée avec la polarisation en $\cos(n\theta)$. Pour une jonction axisymétrique, ces deux polarisations sont découplées.
 
 \section{Calcul des composantes transversales}
-À partir des équations de Maxwell, les composantes transversales se déduisent directement des composantes longitudinales $E_z$ et $H_z$ (en ré-injectant les solutions dans les équations de Maxwell $\vec{\nabla} \times \vec{E}$ et $\vec{\nabla} \times \vec{H}$:
+À partir des équations de Maxwell, les composantes transversales se déduisent directement des composantes longitudinales $E_z$ et $H_z$ (en réinjectant les solutions dans les équations de Maxwell $\vec{\nabla} \times \vec{E}$ et $\vec{\nabla} \times \vec{H}$:
 \begin{align}
 E_r &= \frac{-i}{k_c^2} \left( \delta_z \beta \frac{\partial E_z}{\partial r} + \frac{\omega\mu}{r} \frac{\partial H_z}{\partial \theta} \right) \\
 E_\theta &= \frac{-i}{k_c^2} \left( \delta_z \frac{\beta}{r} \frac{\partial E_z}{\partial \theta} - \omega\mu \frac{\partial H_z}{\partial r} \right) \\
@@ -95,7 +94,7 @@ H_\theta &= \frac{-i}{k_c^2} \left( \delta_z \frac{\beta}{r} \frac{\partial H_z}
 
 \section{Conditions aux limites et modes $TM$ et $TE$}
 
-\subsection{Modes Transversaux Magnétiques ($TM_{np}$ : $H_z = 0$)}
+\subsection{Modes transversaux magnétiques ($TM_{np}$ : $H_z = 0$)}
 Pour les modes $TM$, le champ électrique longitudinal $E_z$ doit s'annuler sur la paroi métallique conductrice parfaite ($r = a$) :
 \begin{equation}
 E_z(a, \theta, z) = 0 \implies J_n(k_c a) = 0
@@ -105,7 +104,7 @@ Soit $x_{np}$ la $p$-ième racine de la fonction de Bessel $J_n(x)$. La constant
 k_{c,np}^{TM} = \frac{x_{np}}{a}
 \end{equation}
 
-\subsection{Modes Transversaux Électriques ($TE_{np}$ : $E_z = 0$)}
+\subsection{Modes transversaux électriques ($TE_{np}$ : $E_z = 0$)}
 Pour les modes $TE$, la condition $E_\theta(a, \theta, z) = 0$ impose :
 \begin{equation}
 \left. \frac{\partial H_z}{\partial r} \right|_{r=a} = 0 \implies J'_n(k_c a) = 0
@@ -115,7 +114,7 @@ Soit $x'_{np}$ la $p$-ième racine de la dérivée de la fonction de Bessel $J'_
 k_{c,np}^{TE} = \frac{x'_{np}}{a}
 \end{equation}
 
-\subsection{Récapitulatif: expression finale des composantes des modes circulaires}
+\subsection{Récapitulatif : expression finale des composantes des modes circulaires}
 La constante de propagation guidée s'obtient pour chaque mode par :
 \begin{equation}
 \beta_{np} =
@@ -126,7 +125,7 @@ La constante de propagation guidée s'obtient pour chaque mode par :
 \end{equation}
 Le choix de la branche pour $k<k_{c,np}$ assure la décroissance de l'onde évanescente dans le sens $+z$.
 
-\paragraph{modes TE}
+\paragraph{Modes TE}
 \begin{align}
 E_r &= \frac{i \mu \omega}{k_c ^ 2} \frac{n}{r} J_n(r k_c)\sin(n \theta) \label{eq:TE_Er} \\
 E_\theta &= \frac{i \mu \omega}{k_c ^ 2} k_c J'_n(r k_c)\cos(n \theta) \\
@@ -141,7 +140,7 @@ les champs dans le plan transverse s'écrivent alors:
 \vec{H}_t = \delta_z \frac{i \beta}{k_c ^ 2} \begin{pmatrix} -k_c J'_n(r k_c)\cos(n \theta) \\ \frac{n}{r} J_n(r k_c)\sin(n \theta) \end{pmatrix} e^{-i\delta_z\beta z}
 \end{align}
 
-\paragraph{modes TM}
+\paragraph{Modes TM}
 \begin{align}
 E_r &= - \delta_z \frac{i \beta}{k_c ^ 2} k_c J'_n(r k_c)\cos(n \theta) \label{eq:TM_Er} \\
 E_\theta &= \delta_z \frac{i \beta}{k_c ^ 2} \frac{n}{r} J_n(r k_c)\sin(n \theta) \\
@@ -149,7 +148,7 @@ H_r &= -\frac{i \varepsilon \omega}{k_c ^ 2} \frac{n}{r} J_n(r k_c)\sin(n \theta
 H_\theta &= -\frac{i \varepsilon \omega}{k_c ^ 2} k_c J'_n(r k_c)\cos(n \theta) \label{eq:TM_Htheta}
 \end{align}
 
-Soit dans le plan transvere:
+Soit dans le plan transverse:
 
 \begin{align}
 \vec{E}_t = \delta_z \frac{i \beta}{k_c ^ 2} \begin{pmatrix} -k_c J'_n(r k_c)\cos(n \theta) \\ \frac{n}{r} J_n(r k_c)\sin(n \theta) \end{pmatrix} e^{-i\delta_z\beta z} \\
@@ -174,7 +173,7 @@ avec $Y$ l'admittance du mode : $\frac{\beta}{\mu \omega}$ pour un mode TE, $\fr
 \begin{figure}[htbp]
     \centering
     \includegraphics[scale=0.75]{guide_interface.png}
-    \caption{Décomposition en champs incidents et réflechis à l'interface}
+    \caption{Décomposition en champs incidents et réfléchis à l'interface}
     \label{fig:guide_interface}
 \end{figure}
 
@@ -270,7 +269,7 @@ Ce qui donne, sous forme matricielle:
 \end{equation}
 où $\mathbf{Y}^{(1)}$ et $\mathbf{Y}^{(2)}$ sont les matrices diagonales d'admittances modales.
 
-\section{Résolution de la matrice de répartition (Matrice S)}
+\section{Résolution de la matrice de répartition (matrice S)}
 
 \begin{figure}[htbp]
     \centering
@@ -279,7 +278,7 @@ où $\mathbf{Y}^{(1)}$ et $\mathbf{Y}^{(2)}$ sont les matrices diagonales d'admi
     \label{fig:matrice_s}
 \end{figure}
 
-On cherche a calculer la matrice S au niveau de la discontinuité:
+On cherche à calculer la matrice S au niveau de la discontinuité:
 
 \begin{equation}
 \begin{bmatrix} \mathbf{a}^- \\ \mathbf{b}^+ \end{bmatrix} = \begin{bmatrix} \mathbf{S}_{11} & \mathbf{S}_{12} \\ \mathbf{S}_{21} & \mathbf{S}_{22} \end{bmatrix} \begin{bmatrix} \mathbf{a}^+ \\ \mathbf{b}^- \end{bmatrix}
@@ -292,7 +291,7 @@ On isole le terme $\mathbf{b}^+$ dans l'équation \eqref{eq:modal_E}:
 \mathbf{b}^+ = \mathbf{M}^{\top} \mathbf{a}^+ + \mathbf{M}^{\top} \mathbf{a}^- - \mathbf{b}^-
 \end{equation}
 
-Et on le ré-injecte dans l'équation \eqref{eq:modal_H}:
+Et on le réinjecte dans l'équation \eqref{eq:modal_H}:
 
 \begin{equation}
 \mathbf{Y}^{(1)} (\mathbf{a}^+ - \mathbf{a}^-) = \mathbf{M} \mathbf{Y}^{(2)} \left( [\mathbf{M}^{\top} \mathbf{a}^+ + \mathbf{M}^{\top} \mathbf{a}^- - \mathbf{b}^-] - \mathbf{b}^- \right)
@@ -346,18 +345,18 @@ qui donne les expressions de $\mathbf{S}_{21}$ et $\mathbf{S}_{22}$:
 % ==========================================================
 
 
-On cherche maintenat à calculer la matrice S globale d'un enchainement de 2 discontinuités:
+On cherche maintenant à calculer la matrice S globale d'un enchaînement de 2 discontinuités:
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[scale=0.75]{interface_cascading.png}
-    \caption{Champs incidents et réflechis dans un enchainement de deux discontinuités}
+    \caption{Champs incidents et réfléchis dans un enchaînement de deux discontinuités}
     \label{fig:interface_cascading}
 \end{figure}
 
-\section{Calcul de la matrice S équivalente: Redheffer star product}
+\section{Calcul de la matrice S équivalente : Redheffer star product}
 
-Le champs incidents et réfléchis dans chaque tronçon sont déduis des matrices S de chaque interface:
+Les champs incidents et réfléchis dans chaque tronçon se déduisent des matrices S de chaque interface :
 
 \begin{figure}[htbp]
     \centering
@@ -366,7 +365,7 @@ Le champs incidents et réfléchis dans chaque tronçon sont déduis des matrice
     \label{fig:matrice_s_cascading}
 \end{figure}
 
-En développant l'expression des champs incidents et réflechis à chaque discontinuité:
+En développant l'expression des champs incidents et réfléchis à chaque discontinuité:
 
 \begin{equation}
 \begin{bmatrix} \mathbf{a}^- \\ \mathbf{b}^+ \end{bmatrix} = \begin{bmatrix} \mathbf{A}_{11} & \mathbf{A}_{12} \\ \mathbf{A}_{21} & \mathbf{A}_{22} \end{bmatrix} \begin{bmatrix} \mathbf{a}^+ \\ \mathbf{b}^- \end{bmatrix}
@@ -415,7 +414,7 @@ Maintenant en substituant \ref{cascade_b_plus} dans \ref{cascade_b_minus}:
     \mathbf{b}^- = (\mathbf{I} - \mathbf{B}_{11}\mathbf{A}_{22})^{-1} (\mathbf{B}_{11} \mathbf{A}_{21} \mathbf{a}^+ + \mathbf{B}_{12}\mathbf{c}^-)
 \end{equation}
 
-Et en ré-injectant dans \ref{cascade_a_minus}:
+Et en réinjectant dans \ref{cascade_a_minus}:
 
 \begin{equation}
     \mathbf{a}^- = (\mathbf{A}_{11} + \mathbf{A}_{12}(\mathbf{I} - \mathbf{B}_{11}\mathbf{A}_{22})^{-1} \mathbf{B}_{11} \mathbf{A}_{21}) \mathbf{a}^+ + \mathbf{A}_{12} (\mathbf{I} - \mathbf{B}_{11}\mathbf{A}_{22})^{-1} \mathbf{B}_{12} \mathbf{c}^-
@@ -458,7 +457,7 @@ avec W la matrice diagonale:
     \mathbf{W} = \left[ W_{\nu\nu} = \exp(-i \beta_\nu l_z) \right]
 \end{equation}
 
-En reprenant le developpement des produits matriciels aux interfaces A et B:
+En reprenant le développement des produits matriciels aux interfaces A et B:
 
 \begin{align}
     \mathbf{a}^- = \mathbf{A}_{11} \mathbf{a}^+ + \mathbf{A}_{12} \mathbf{b}^- \\
@@ -467,7 +466,7 @@ En reprenant le developpement des produits matriciels aux interfaces A et B:
     \mathbf{c}^+ = \mathbf{B}_{21} \widetilde{\mathbf{b}^+} + \mathbf{B}_{22} \mathbf{c}^- 
 \end{align}
 
-En ré-injectant les expressions \ref{b_plus_tilde} et \ref{b_minus_tilde}:
+En réinjectant les expressions \ref{b_plus_tilde} et \ref{b_minus_tilde}:
 
 \begin{align}
     \mathbf{a}^- = \mathbf{A}_{11} \mathbf{a}^+ + \mathbf{A}_{12} \mathbf{W} \widetilde{\mathbf{b}^-} \\
@@ -485,7 +484,7 @@ on multiplie la deuxième ligne par W:
     \mathbf{c}^+ = \mathbf{B}_{21} \widetilde{\mathbf{b}^+} + \mathbf{B}_{22} \mathbf{c}^- 
 \end{align}
 
-On peut donc se ramener au produit de Redheffer précédemment décrit, avec une matrice A lègèrement modifiée pour prendre en compte la propagation dans la section droite
+On peut donc se ramener au produit de Redheffer précédemment décrit, avec une matrice A légèrement modifiée pour prendre en compte la propagation dans la section droite
 entre les interfaces A et B:
 
 \begin{equation}
