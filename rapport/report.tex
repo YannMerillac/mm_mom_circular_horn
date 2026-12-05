@@ -194,6 +194,7 @@ Dans le \textbf{Guide 1} ($z \le 0$), le champ transversal total est la somme du
 \vec{E}_t^{(1)}(r,\theta,z) &= \sum_{j=1}^{M} \left( {a_j}^{+} e^{-i\beta_j^{(1)} z} + {a_j}^{-} e^{+i\beta_j^{(1)} z} \right) \vec{e}_j^{(1)}(r,\theta) \\
 \vec{H}_t^{(1)}(r,\theta,z) &= \sum_{j=1}^{M} Y_j^{(1)} \left( {a_j}^{+} e^{-i\beta_j^{(1)} z} - {a_j}^{-} e^{+i\beta_j^{(1)} z} \right) \vec{h}_j^{(1)}(r,\theta)
 \end{align}
+Le signe « \(-\) » devant les ondes rétrogrades provient de la relation $\vec H_t=\delta_z Y\,\hat z\times\vec E_t$ : pour une onde se propageant vers $-z$, $\delta_z=-1$, donc $\vec H_t=-Y\,\hat z\times\vec E_t$. Avec $\vec h_j=\hat z\times\vec e_j$, on retrouve bien le terme $-Y_j a_j^-\vec h_j$.
 
 De même dans le \textbf{Guide 2} ($z \ge 0$):
 \begin{align}
@@ -225,6 +226,19 @@ En appliquant les propriétés d'orthogonalité des modes propres :
 \iint_{S} \vec{e}_i \cdot \vec{e}_j \, dS = \delta_{ij} \\
 \iint_{S} \vec{h}_i \cdot \vec{h}_j \, dS = \delta_{ij}
 \end{align}
+
+Dans ces relations, les modes sont supposés normés. On pose
+\begin{equation}
+\vec{e}_{np}=N_{np}\widetilde{\vec{e}}_{np},
+\qquad
+N_{np}=\left(\iint_S |\widetilde{\vec{e}}_{np}|^2\,dS\right)^{-1/2},
+\end{equation}
+où $\widetilde{\vec{e}}_{np}$ désigne le profil non normalisé (crochets des équations (20)-(23) et (26)-(29), sans les facteurs physiques communs). Pour les modes circulaires, en utilisant $k_c a=x'_{np}$ pour les modes TE et $k_c a=x_{np}$ pour les modes TM, on obtient
+\begin{align}
+N^{TE}_{np} &= \left[\frac{\pi\eta_n}{2}x_{np}^{\prime2}\left(1-\frac{n^2}{x_{np}^{\prime2}}\right)J_n^2(x'_{np})\right]^{-1/2},\\
+N^{TM}_{np} &= \left[\frac{\pi\eta_n}{2}x_{np}^{2}J_n'^2(x_{np})\right]^{-1/2},
+\end{align}
+avec $\eta_0=2$ et $\eta_n=1$ pour $n>0$.
 
 On projette la continuité de $\vec{E}_t$ sur les modes du guide 2 ($\vec{e}_n^{(2)}$) sur la surface $S_2$, en prolongeant $\vec{E}_t^{(1)}$ par zéro sur $S_2 \setminus S_1$ ; l'intégrale se réduit alors à $S_1$ :
 \begin{equation}
