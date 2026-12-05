@@ -310,17 +310,17 @@ En regroupant les termes en $\mathbf{a}^-$ à gauche et les termes en $\mathbf{a
 (\mathbf{Y}^{(1)} + \mathbf{M} \mathbf{Y}^{(2)} \mathbf{M}^T) \mathbf{a}^- = (\mathbf{Y}^{(1)} - \mathbf{M} \mathbf{Y}^{(2)} \mathbf{M}^T) \mathbf{a}^+ + 2 \mathbf{M} \mathbf{Y}^{(2)} \mathbf{b}^-
 \end{equation}
 
-En posant $\mathbf{A} = \mathbf{Y}_1 + \mathbf{M} \mathbf{Y}_2 \mathbf{M}^T$:
+En posant $\mathbf{K} = \mathbf{Y}_1 + \mathbf{M} \mathbf{Y}_2 \mathbf{M}^T$:
 
 \begin{equation}
-\mathbf{a}^- = \mathbf{A}^{-1} (\mathbf{Y}^{(1)} - \mathbf{M} \mathbf{Y}^{(2)} \mathbf{M}^T) \mathbf{a}^+ + 2 \mathbf{A}^{-1} \mathbf{M} \mathbf{Y}^{(2)} \mathbf{b}^-
+\mathbf{a}^- = \mathbf{K}^{-1} (\mathbf{Y}^{(1)} - \mathbf{M} \mathbf{Y}^{(2)} \mathbf{M}^T) \mathbf{a}^+ + 2 \mathbf{K}^{-1} \mathbf{M} \mathbf{Y}^{(2)} \mathbf{b}^-
 \end{equation}
 
 ce qui permet de déterminer les expressions des blocs $\mathbf{S}_{11}$ et $\mathbf{S}_{12}$:
 
 \begin{align}
-\mathbf{S}_{11} = (\mathbf{Y}^{(1)} + \mathbf{M} \mathbf{Y}^{(2)} \mathbf{M}^T)^{-1} (\mathbf{Y}^{(1)} - \mathbf{M} \mathbf{Y}^{(2)} \mathbf{M}^T) \\
-\mathbf{S}_{12} = 2 (\mathbf{Y}^{(1)} + \mathbf{M} \mathbf{Y}^{(2)} \mathbf{M}^T)^{-1} \mathbf{M} \mathbf{Y}^{(2)}
+\mathbf{S}_{11} = \mathbf{K}^{-1} (\mathbf{Y}^{(1)} - \mathbf{M} \mathbf{Y}^{(2)} \mathbf{M}^T) \\
+\mathbf{S}_{12} = 2 \mathbf{K}^{-1} \mathbf{M} \mathbf{Y}^{(2)}
 \end{align}
 
 On réinjecte maintenant l'expression obtenue pour $\mathbf{a}^-$ dans l'équation \eqref{eq:expr_b+}:
@@ -337,8 +337,8 @@ après simplification:
 qui donne les expressions de $\mathbf{S}_{21}$ et $\mathbf{S}_{22}$:
 
 \begin{align}
-\mathbf{S}_{21} = 2 \mathbf{M}^T (\mathbf{Y}^{(1)} + \mathbf{M} \mathbf{Y}^{(2)} \mathbf{M}^T)^{-1} \mathbf{Y}^{(1)} \\
-\mathbf{S}_{22} = 2 \mathbf{M}^T (\mathbf{Y}^{(1)} + \mathbf{M} \mathbf{Y}^{(2)} \mathbf{M}^T)^{-1} \mathbf{M} \mathbf{Y}^{(2)} - \mathbf{I}_{N_2}
+\mathbf{S}_{21} = 2 \mathbf{M}^T \mathbf{K}^{-1} \mathbf{Y}^{(1)} \\
+\mathbf{S}_{22} = 2 \mathbf{M}^T \mathbf{K}^{-1} \mathbf{M} \mathbf{Y}^{(2)} - \mathbf{I}_{N_2}
 \end{align}
 
 % ==========================================================
