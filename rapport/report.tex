@@ -249,7 +249,7 @@ On projette la continuité de $\vec{E}_t$ sur les modes du guide 2 ($\vec{e}_\nu
 
 Soit sous forme vectorielle/matricielle :
 \begin{equation}
-\mathbf{M}^T (\mathbf{a^+} + \mathbf{a^-}) = \mathbf{b^+} + \mathbf{b^-} 
+\mathbf{M}^{\top} (\mathbf{a}^+ + \mathbf{a}^-) = \mathbf{b}^+ + \mathbf{b}^- 
 \label{eq:modal_E}
 \end{equation}
 où $\mathbf{M}$ est la matrice d'intercouplage modale, de dimensions $N_1 \times N_2$, dont les éléments sont définis par les intégrales de recouvrement sur la surface commune $S_1$ :
@@ -265,7 +265,7 @@ Y_m^{(1)} \left( {a_m}^{+} - {a_m}^{-}\right) = \sum_{\nu=1}^{N_2} Y_\nu^{(2)} \
 Ce qui donne, sous forme matricielle:
 
 \begin{equation}
-\mathbf{Y}^{(1)} (\mathbf{a^+} - \mathbf{a^-}) = \mathbf{M} \mathbf{Y}^{(2)} (\mathbf{b^+} - \mathbf{b^-})
+\mathbf{Y}^{(1)} (\mathbf{a}^+ - \mathbf{a}^-) = \mathbf{M} \mathbf{Y}^{(2)} (\mathbf{b}^+ - \mathbf{b}^-)
 \label{eq:modal_H}
 \end{equation}
 où $\mathbf{Y}^{(1)}$ et $\mathbf{Y}^{(2)}$ sont les matrices diagonales d'admittances modales.
@@ -285,60 +285,60 @@ On cherche a calculer la matrice S au niveau de la discontinuité:
 \begin{bmatrix} \mathbf{a}^- \\ \mathbf{b}^+ \end{bmatrix} = \begin{bmatrix} \mathbf{S}_{11} & \mathbf{S}_{12} \\ \mathbf{S}_{21} & \mathbf{S}_{22} \end{bmatrix} \begin{bmatrix} \mathbf{a}^+ \\ \mathbf{b}^- \end{bmatrix}
 \end{equation}
 
-On isole le terme $\mathbf{b^+}$ dans l'équation \eqref{eq:modal_E}:
+On isole le terme $\mathbf{b}^+$ dans l'équation \eqref{eq:modal_E}:
 
 \begin{equation}
 \label{eq:expr_b+}
-\mathbf{b}^+ = \mathbf{M}^T \mathbf{a}^+ + \mathbf{M}^T \mathbf{a}^- - \mathbf{b}^-
+\mathbf{b}^+ = \mathbf{M}^{\top} \mathbf{a}^+ + \mathbf{M}^{\top} \mathbf{a}^- - \mathbf{b}^-
 \end{equation}
 
 Et on le ré-injecte dans l'équation \eqref{eq:modal_H}:
 
 \begin{equation}
-\mathbf{Y}^{(1)} (\mathbf{a}^+ - \mathbf{a}^-) = \mathbf{M} \mathbf{Y}^{(2)} \left( [\mathbf{M}^T \mathbf{a}^+ + \mathbf{M}^T \mathbf{a}^- - \mathbf{b}^-] - \mathbf{b}^- \right)
+\mathbf{Y}^{(1)} (\mathbf{a}^+ - \mathbf{a}^-) = \mathbf{M} \mathbf{Y}^{(2)} \left( [\mathbf{M}^{\top} \mathbf{a}^+ + \mathbf{M}^{\top} \mathbf{a}^- - \mathbf{b}^-] - \mathbf{b}^- \right)
 \end{equation}
 
 qui donne après simplification:
 
 \begin{equation}
-\mathbf{Y}^{(1)} \mathbf{a}^+ - \mathbf{Y}^{(1)} \mathbf{a}^- = \mathbf{M} \mathbf{Y}^{(2)} \mathbf{M}^T \mathbf{a}^+ + \mathbf{M} \mathbf{Y}^{(2)} \mathbf{M}^T \mathbf{a}^- - 2 \mathbf{M} \mathbf{Y}^{(2)} \mathbf{b}^-
+\mathbf{Y}^{(1)} \mathbf{a}^+ - \mathbf{Y}^{(1)} \mathbf{a}^- = \mathbf{M} \mathbf{Y}^{(2)} \mathbf{M}^{\top} \mathbf{a}^+ + \mathbf{M} \mathbf{Y}^{(2)} \mathbf{M}^{\top} \mathbf{a}^- - 2 \mathbf{M} \mathbf{Y}^{(2)} \mathbf{b}^-
 \end{equation}
 
 En regroupant les termes en $\mathbf{a}^-$ à gauche et les termes en $\mathbf{a}^+$ et $\mathbf{b}^-$ à droite :
 
 \begin{equation}
-(\mathbf{Y}^{(1)} + \mathbf{M} \mathbf{Y}^{(2)} \mathbf{M}^T) \mathbf{a}^- = (\mathbf{Y}^{(1)} - \mathbf{M} \mathbf{Y}^{(2)} \mathbf{M}^T) \mathbf{a}^+ + 2 \mathbf{M} \mathbf{Y}^{(2)} \mathbf{b}^-
+(\mathbf{Y}^{(1)} + \mathbf{M} \mathbf{Y}^{(2)} \mathbf{M}^{\top}) \mathbf{a}^- = (\mathbf{Y}^{(1)} - \mathbf{M} \mathbf{Y}^{(2)} \mathbf{M}^{\top}) \mathbf{a}^+ + 2 \mathbf{M} \mathbf{Y}^{(2)} \mathbf{b}^-
 \end{equation}
 
-En posant $\mathbf{K} = \mathbf{Y}_1 + \mathbf{M} \mathbf{Y}_2 \mathbf{M}^T$:
+En posant $\mathbf{K} = \mathbf{Y}_1 + \mathbf{M} \mathbf{Y}_2 \mathbf{M}^{\top}$:
 
 \begin{equation}
-\mathbf{a}^- = \mathbf{K}^{-1} (\mathbf{Y}^{(1)} - \mathbf{M} \mathbf{Y}^{(2)} \mathbf{M}^T) \mathbf{a}^+ + 2 \mathbf{K}^{-1} \mathbf{M} \mathbf{Y}^{(2)} \mathbf{b}^-
+\mathbf{a}^- = \mathbf{K}^{-1} (\mathbf{Y}^{(1)} - \mathbf{M} \mathbf{Y}^{(2)} \mathbf{M}^{\top}) \mathbf{a}^+ + 2 \mathbf{K}^{-1} \mathbf{M} \mathbf{Y}^{(2)} \mathbf{b}^-
 \end{equation}
 
 ce qui permet de déterminer les expressions des blocs $\mathbf{S}_{11}$ et $\mathbf{S}_{12}$:
 
 \begin{align}
-\mathbf{S}_{11} = \mathbf{K}^{-1} (\mathbf{Y}^{(1)} - \mathbf{M} \mathbf{Y}^{(2)} \mathbf{M}^T) \\
+\mathbf{S}_{11} = \mathbf{K}^{-1} (\mathbf{Y}^{(1)} - \mathbf{M} \mathbf{Y}^{(2)} \mathbf{M}^{\top}) \\
 \mathbf{S}_{12} = 2 \mathbf{K}^{-1} \mathbf{M} \mathbf{Y}^{(2)}
 \end{align}
 
 On réinjecte maintenant l'expression obtenue pour $\mathbf{a}^-$ dans l'équation \eqref{eq:expr_b+}:
 
 \begin{equation}
-\mathbf{b}^+ = \mathbf{M}^T \mathbf{a}^+ + \mathbf{M}^T (\mathbf{S}_{11} \mathbf{a}^+ + \mathbf{S}_{12} \mathbf{b}^-) - \mathbf{b}^-
+\mathbf{b}^+ = \mathbf{M}^{\top} \mathbf{a}^+ + \mathbf{M}^{\top} (\mathbf{S}_{11} \mathbf{a}^+ + \mathbf{S}_{12} \mathbf{b}^-) - \mathbf{b}^-
 \end{equation}
 
 après simplification:
 \begin{equation}
-\mathbf{b}^+ = \mathbf{M}^T (\mathbf{I}_{N_1} + \mathbf{S}_{11}) \mathbf{a}^+ + (\mathbf{M}^T \mathbf{S}_{12} - \mathbf{I}_{N_2}) \mathbf{b}^-
+\mathbf{b}^+ = \mathbf{M}^{\top} (\mathbf{I}_{N_1} + \mathbf{S}_{11}) \mathbf{a}^+ + (\mathbf{M}^{\top} \mathbf{S}_{12} - \mathbf{I}_{N_2}) \mathbf{b}^-
 \end{equation}
 
 qui donne les expressions de $\mathbf{S}_{21}$ et $\mathbf{S}_{22}$:
 
 \begin{align}
-\mathbf{S}_{21} = 2 \mathbf{M}^T \mathbf{K}^{-1} \mathbf{Y}^{(1)} \\
-\mathbf{S}_{22} = 2 \mathbf{M}^T \mathbf{K}^{-1} \mathbf{M} \mathbf{Y}^{(2)} - \mathbf{I}_{N_2}
+\mathbf{S}_{21} = 2 \mathbf{M}^{\top} \mathbf{K}^{-1} \mathbf{Y}^{(1)} \\
+\mathbf{S}_{22} = 2 \mathbf{M}^{\top} \mathbf{K}^{-1} \mathbf{M} \mathbf{Y}^{(2)} - \mathbf{I}_{N_2}
 \end{align}
 
 % ==========================================================
@@ -436,20 +436,20 @@ A \star B = \begin{pmatrix} A_{11} + A_{12}(I - B_{11}A_{22})^{-1}B_{11}A_{21} &
 
 \section{Prise en compte de la propagation dans les sections droites de guide}
 
-Pour le mode $\mathbf{b^+}$, il faut appliquer un déphasage lié à la propagation dans la section droite de guide entre les blocs A et B ; de même, il faut appliquer
-un déphasage au mode $\mathbf{b^-}$ qui va de B vers A. Si la section droite de guide mesure $l_z$, ce déphasage est égal à
-$e^{-i \beta_\nu l_z}$ où $\beta_\nu$ est la constante de propagation du mode $\nu$ de $\mathbf{b^+}$ ou $\mathbf{b^-}$.
+Pour le mode $\mathbf{b}^+$, il faut appliquer un déphasage lié à la propagation dans la section droite de guide entre les blocs A et B ; de même, il faut appliquer
+un déphasage au mode $\mathbf{b}^-$ qui va de B vers A. Si la section droite de guide mesure $l_z$, ce déphasage est égal à
+$e^{-i \beta_\nu l_z}$ où $\beta_\nu$ est la constante de propagation du mode $\nu$ de $\mathbf{b}^+$ ou $\mathbf{b}^-$.
 
 on note donc à l'entrée de B:
 
 \begin{equation}
-    \widetilde{\mathbf{b^+}} = \mathbf{W} \mathbf{b^+} \label{b_plus_tilde}
+    \widetilde{\mathbf{b}^+} = \mathbf{W} \mathbf{b}^+ \label{b_plus_tilde}
 \end{equation}
 
 de meme à l'entrée de A:
 
 \begin{equation}
-    \mathbf{b^-} = \mathbf{W} \widetilde{\mathbf{b^-}} \label{b_minus_tilde}
+    \mathbf{b}^- = \mathbf{W} \widetilde{\mathbf{b}^-} \label{b_minus_tilde}
 \end{equation}
 
 avec W la matrice diagonale:
@@ -470,8 +470,8 @@ En reprenant le developpement des produits matriciels aux interfaces A et B:
 En ré-injectant les expressions \ref{b_plus_tilde} et \ref{b_minus_tilde}:
 
 \begin{align}
-    \mathbf{a}^- = \mathbf{A}_{11} \mathbf{a}^+ + \mathbf{A}_{12} \mathbf{W} \widetilde{\mathbf{b^-}} \\
-    \mathbf{W^{-1}} \widetilde{\mathbf{b}^+} = \mathbf{A}_{21} \mathbf{a}^+ + \mathbf{A}_{22} \mathbf{W} \widetilde{\mathbf{b^-}} \\
+    \mathbf{a}^- = \mathbf{A}_{11} \mathbf{a}^+ + \mathbf{A}_{12} \mathbf{W} \widetilde{\mathbf{b}^-} \\
+    \mathbf{W}^{-1} \widetilde{\mathbf{b}^+} = \mathbf{A}_{21} \mathbf{a}^+ + \mathbf{A}_{22} \mathbf{W} \widetilde{\mathbf{b}^-} \\
     \widetilde{\mathbf{b}^-} = \mathbf{B}_{11} \widetilde{\mathbf{b}^+} + \mathbf{B}_{12} \mathbf{c}^- \\
     \mathbf{c}^+ = \mathbf{B}_{21} \widetilde{\mathbf{b}^+} + \mathbf{B}_{22} \mathbf{c}^- 
 \end{align}
@@ -479,8 +479,8 @@ En ré-injectant les expressions \ref{b_plus_tilde} et \ref{b_minus_tilde}:
 on multiplie la deuxième ligne par W:
 
 \begin{align}
-    \mathbf{a}^- = \mathbf{A}_{11} \mathbf{a}^+ + \mathbf{A}_{12} \mathbf{W} \widetilde{\mathbf{b^-}} \\
-    \widetilde{\mathbf{b}^+} = \mathbf{W} \mathbf{A}_{21} \mathbf{a}^+ + \mathbf{W} \mathbf{A}_{22} \mathbf{W} \widetilde{\mathbf{b^-}} \\
+    \mathbf{a}^- = \mathbf{A}_{11} \mathbf{a}^+ + \mathbf{A}_{12} \mathbf{W} \widetilde{\mathbf{b}^-} \\
+    \widetilde{\mathbf{b}^+} = \mathbf{W} \mathbf{A}_{21} \mathbf{a}^+ + \mathbf{W} \mathbf{A}_{22} \mathbf{W} \widetilde{\mathbf{b}^-} \\
     \widetilde{\mathbf{b}^-} = \mathbf{B}_{11} \widetilde{\mathbf{b}^+} + \mathbf{B}_{12} \mathbf{c}^- \\
     \mathbf{c}^+ = \mathbf{B}_{21} \widetilde{\mathbf{b}^+} + \mathbf{B}_{22} \mathbf{c}^- 
 \end{align}
