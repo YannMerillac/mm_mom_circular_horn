@@ -128,10 +128,10 @@ Le choix de la branche pour $k<k_{c,np}$ assure la décroissance de l'onde évan
 
 \paragraph{modes TE}
 \begin{align}
-E_r &= \frac{i \mu \omega}{k_c ^ 2} \frac{n}{r} J_n(r k_c)\sin(n \theta) \\
+E_r &= \frac{i \mu \omega}{k_c ^ 2} \frac{n}{r} J_n(r k_c)\sin(n \theta) \label{eq:TE_Er} \\
 E_\theta &= \frac{i \mu \omega}{k_c ^ 2} k_c J'_n(r k_c)\cos(n \theta) \\
 H_r &= - \delta_z \frac{i \beta}{k_c ^ 2} k_c J'_n(r k_c)\cos(n \theta) \\
-H_\theta &= \delta_z \frac{i \beta}{k_c ^ 2} \frac{n}{r} J_n(r k_c)\sin(n \theta)
+H_\theta &= \delta_z \frac{i \beta}{k_c ^ 2} \frac{n}{r} J_n(r k_c)\sin(n \theta) \label{eq:TE_Htheta}
 \end{align}
 
 les champs dans le plan transverse s'écrivent alors:
@@ -143,10 +143,10 @@ les champs dans le plan transverse s'écrivent alors:
 
 \paragraph{modes TM}
 \begin{align}
-E_r &= - \delta_z \frac{i \beta}{k_c ^ 2} k_c J'_n(r k_c)\cos(n \theta) \\
+E_r &= - \delta_z \frac{i \beta}{k_c ^ 2} k_c J'_n(r k_c)\cos(n \theta) \label{eq:TM_Er} \\
 E_\theta &= \delta_z \frac{i \beta}{k_c ^ 2} \frac{n}{r} J_n(r k_c)\sin(n \theta) \\
 H_r &= -\frac{i \epsilon \omega}{k_c ^ 2} \frac{n}{r} J_n(r k_c)\sin(n \theta) \\
-H_\theta &= -\frac{i \epsilon \omega}{k_c ^ 2} k_c J'_n(r k_c)\cos(n \theta)
+H_\theta &= -\frac{i \epsilon \omega}{k_c ^ 2} k_c J'_n(r k_c)\cos(n \theta) \label{eq:TM_Htheta}
 \end{align}
 
 Soit dans le plan transvere:
@@ -235,7 +235,7 @@ Dans ces relations, les modes sont supposés normés. On pose
 \qquad
 N_{np}=\left(\iint_S |\widetilde{\vec{e}}_{np}|^2\,dS\right)^{-1/2},
 \end{equation}
-où $\widetilde{\vec{e}}_{np}$ désigne le profil non normalisé (crochets des équations (20)-(23) et (26)-(29), sans les facteurs physiques communs). Pour les modes circulaires, en utilisant $k_c a=x'_{np}$ pour les modes TE et $k_c a=x_{np}$ pour les modes TM, on obtient
+où $\widetilde{\vec{e}}_{np}$ désigne le profil non normalisé (crochets des équations \eqref{eq:TE_Er}--\eqref{eq:TE_Htheta} et \eqref{eq:TM_Er}--\eqref{eq:TM_Htheta}, sans les facteurs physiques communs). Pour les modes circulaires, en utilisant $k_c a=x'_{np}$ pour les modes TE et $k_c a=x_{np}$ pour les modes TM, on obtient
 \begin{align}
 N^{TE}_{np} &= \left[\frac{\pi\eta_n}{2}x_{np}^{\prime2}\left(1-\frac{n^2}{x_{np}^{\prime2}}\right)J_n^2(x'_{np})\right]^{-1/2},\\
 N^{TM}_{np} &= \left[\frac{\pi\eta_n}{2}x_{np}^{2}J_n'^2(x_{np})\right]^{-1/2},
