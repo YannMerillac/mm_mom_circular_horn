@@ -137,35 +137,35 @@ H_\theta &= \delta_z \frac{i \beta}{k_c ^ 2} \frac{n}{r} J_n(r k_c)\sin(n \theta
 les champs dans le plan transverse s'écrivent alors:
 
 \begin{align}
-\vec{E_t} = \frac{i \mu \omega}{k_c ^ 2} \begin{pmatrix} \frac{n}{r} J_n(r k_c)\sin(n \theta) \\ k_c J'_n(r k_c)\cos(n \theta) \end{pmatrix} e^{-i\delta_z\beta z} \\
-\vec{H_t} = \delta_z \frac{i \beta}{k_c ^ 2} \begin{pmatrix} -k_c J'_n(r k_c)\cos(n \theta) \\ \frac{n}{r} J_n(r k_c)\sin(n \theta) \end{pmatrix} e^{-i\delta_z\beta z}
+\vec{E}_t = \frac{i \mu \omega}{k_c ^ 2} \begin{pmatrix} \frac{n}{r} J_n(r k_c)\sin(n \theta) \\ k_c J'_n(r k_c)\cos(n \theta) \end{pmatrix} e^{-i\delta_z\beta z} \\
+\vec{H}_t = \delta_z \frac{i \beta}{k_c ^ 2} \begin{pmatrix} -k_c J'_n(r k_c)\cos(n \theta) \\ \frac{n}{r} J_n(r k_c)\sin(n \theta) \end{pmatrix} e^{-i\delta_z\beta z}
 \end{align}
 
 \paragraph{modes TM}
 \begin{align}
 E_r &= - \delta_z \frac{i \beta}{k_c ^ 2} k_c J'_n(r k_c)\cos(n \theta) \label{eq:TM_Er} \\
 E_\theta &= \delta_z \frac{i \beta}{k_c ^ 2} \frac{n}{r} J_n(r k_c)\sin(n \theta) \\
-H_r &= -\frac{i \epsilon \omega}{k_c ^ 2} \frac{n}{r} J_n(r k_c)\sin(n \theta) \\
-H_\theta &= -\frac{i \epsilon \omega}{k_c ^ 2} k_c J'_n(r k_c)\cos(n \theta) \label{eq:TM_Htheta}
+H_r &= -\frac{i \varepsilon \omega}{k_c ^ 2} \frac{n}{r} J_n(r k_c)\sin(n \theta) \\
+H_\theta &= -\frac{i \varepsilon \omega}{k_c ^ 2} k_c J'_n(r k_c)\cos(n \theta) \label{eq:TM_Htheta}
 \end{align}
 
 Soit dans le plan transvere:
 
 \begin{align}
-\vec{E_t} = \delta_z \frac{i \beta}{k_c ^ 2} \begin{pmatrix} -k_c J'_n(r k_c)\cos(n \theta) \\ \frac{n}{r} J_n(r k_c)\sin(n \theta) \end{pmatrix} e^{-i\delta_z\beta z} \\
-\vec{H_t} = \frac{i \epsilon \omega}{k_c ^ 2} \begin{pmatrix} -\frac{n}{r} J_n(r k_c)\sin(n \theta) \\ -k_c J'_n(r k_c)\cos(n \theta) \end{pmatrix} e^{-i\delta_z\beta z}
+\vec{E}_t = \delta_z \frac{i \beta}{k_c ^ 2} \begin{pmatrix} -k_c J'_n(r k_c)\cos(n \theta) \\ \frac{n}{r} J_n(r k_c)\sin(n \theta) \end{pmatrix} e^{-i\delta_z\beta z} \\
+\vec{H}_t = \frac{i \varepsilon \omega}{k_c ^ 2} \begin{pmatrix} -\frac{n}{r} J_n(r k_c)\sin(n \theta) \\ -k_c J'_n(r k_c)\cos(n \theta) \end{pmatrix} e^{-i\delta_z\beta z}
 \end{align}
 
 Dans la suite de ce rapport, on notera les champs sous la forme compacte suivante:
 
 \begin{align}
-\vec{E_t} = E_0 \vec{e}(r, \theta) e^{-i\delta_z\beta z} \\
-\vec{H_t} = \delta_z Y E_0 \vec{h}(r, \theta) e^{-i\delta_z\beta z}
+\vec{E}_t = E_0 \vec{e}(r, \theta) e^{-i\delta_z\beta z} \\
+\vec{H}_t = \delta_z Y E_0 \vec{h}(r, \theta) e^{-i\delta_z\beta z}
 \end{align}
 
 où $\vec h=\hat z\times\vec e$ (soit, en composantes, $\hat z\times\vec e=-e_\theta\,\hat r+e_r\,\hat\theta$), de sorte que $\vec H_t=\delta_z Y\,\hat z\times\vec E_t$.
 
-avec $Y$ l'admittance du mode : $\frac{\beta}{\mu \omega}$ pour un mode TE, $\frac{\epsilon \omega}{\beta}$ pour un mode TM.
+avec $Y$ l'admittance du mode : $\frac{\beta}{\mu \omega}$ pour un mode TE, $\frac{\varepsilon \omega}{\beta}$ pour un mode TM.
 
 % ==========================================================
 \chapter{Calcul des champs à l'interface entre deux guides d'onde circulaires de rayons différents}
@@ -193,18 +193,18 @@ On note \(N_1\) et \(N_2\) les nombres de modes retenus respectivement dans les 
 
 Dans le \textbf{Guide 1} ($z \le 0$), le champ transversal total est la somme du champ incident et des modes réfléchis :
 \begin{align}
-\vec{E}_t^{(1)}(r,\theta,z) &= \sum_{j=1}^{N_1} \left( {a_j}^{+} e^{-i\beta_j^{(1)} z} + {a_j}^{-} e^{+i\beta_j^{(1)} z} \right) \vec{e}_j^{(1)}(r,\theta) \\
-\vec{H}_t^{(1)}(r,\theta,z) &= \sum_{j=1}^{N_1} Y_j^{(1)} \left( {a_j}^{+} e^{-i\beta_j^{(1)} z} - {a_j}^{-} e^{+i\beta_j^{(1)} z} \right) \vec{h}_j^{(1)}(r,\theta)
+\vec{E}_t^{(1)}(r,\theta,z) &= \sum_{m=1}^{N_1} \left( {a_m}^{+} e^{-i\beta_m^{(1)} z} + {a_m}^{-} e^{+i\beta_m^{(1)} z} \right) \vec{e}_m^{(1)}(r,\theta) \\
+\vec{H}_t^{(1)}(r,\theta,z) &= \sum_{m=1}^{N_1} Y_m^{(1)} \left( {a_m}^{+} e^{-i\beta_m^{(1)} z} - {a_m}^{-} e^{+i\beta_m^{(1)} z} \right) \vec{h}_m^{(1)}(r,\theta)
 \end{align}
-Le signe « \(-\) » devant les ondes rétrogrades provient de la relation $\vec H_t=\delta_z Y\,\hat z\times\vec E_t$ : pour une onde se propageant vers $-z$, $\delta_z=-1$, donc $\vec H_t=-Y\,\hat z\times\vec E_t$. Avec $\vec h_j=\hat z\times\vec e_j$, on retrouve bien le terme $-Y_j a_j^-\vec h_j$.
+Le signe « \(-\) » devant les ondes rétrogrades provient de la relation $\vec H_t=\delta_z Y\,\hat z\times\vec E_t$ : pour une onde se propageant vers $-z$, $\delta_z=-1$, donc $\vec H_t=-Y\,\hat z\times\vec E_t$. Avec $\vec h_m=\hat z\times\vec e_m$, on retrouve bien le terme $-Y_m a_m^-\vec h_m$.
 
 De même dans le \textbf{Guide 2} ($z \ge 0$):
 \begin{align}
-\vec{E}_t^{(2)}(r,\theta,z) &= \sum_{k=1}^{N_2} \left( {b_k}^{+} e^{-i\beta_k^{(2)} z} + {b_k}^{-} e^{+i\beta_k^{(2)} z} \right) \vec{e}_k^{(2)}(r,\theta) \\
-\vec{H}_t^{(2)}(r,\theta,z) &= \sum_{k=1}^{N_2} Y_k^{(2)} \left( {b_k}^{+} e^{-i\beta_k^{(2)} z} - {b_k}^{-} e^{+i\beta_k^{(2)} z} \right) \vec{h}_k^{(2)}(r,\theta)
+\vec{E}_t^{(2)}(r,\theta,z) &= \sum_{\nu=1}^{N_2} \left( {b_\nu}^{+} e^{-i\beta_\nu^{(2)} z} + {b_\nu}^{-} e^{+i\beta_\nu^{(2)} z} \right) \vec{e}_\nu^{(2)}(r,\theta) \\
+\vec{H}_t^{(2)}(r,\theta,z) &= \sum_{\nu=1}^{N_2} Y_\nu^{(2)} \left( {b_\nu}^{+} e^{-i\beta_\nu^{(2)} z} - {b_\nu}^{-} e^{+i\beta_\nu^{(2)} z} \right) \vec{h}_\nu^{(2)}(r,\theta)
 \end{align}
 
-où ${a_j}^{+}, {a_j}^{-}$ sont respectivement les amplitudes modales incidentes et réfléchies dans le guide 1, ${b_k}^{+}, {b_k}^{-}$ les amplitudes des modes se propageant respectivement vers $+z$ (transmis depuis le guide 1) et vers $-z$ (incidents depuis le guide 2), et $Y^{(1,2)}$ les admittances modales.
+où ${a_m}^{+}, {a_m}^{-}$ sont respectivement les amplitudes modales incidentes et réfléchies dans le guide 1, ${b_\nu}^{+}, {b_\nu}^{-}$ les amplitudes des modes se propageant respectivement vers $+z$ (transmis depuis le guide 1) et vers $-z$ (incidents depuis le guide 2), et $Y^{(1,2)}$ les admittances modales.
 
 \section{Conditions de continuité à l'interface ($z = 0$)}
 Au niveau de la discontinuité $z = 0$, les équations aux limites s'écrivent :
@@ -225,8 +225,8 @@ Au niveau de la discontinuité $z = 0$, les équations aux limites s'écrivent :
 \section{Formulation matricielle et intégrales de recouvrement}
 En appliquant les propriétés d'orthogonalité des modes propres :
 \begin{align}
-\iint_{S} \vec{e}_i \cdot \vec{e}_j \, dS = \delta_{ij} \\
-\iint_{S} \vec{h}_i \cdot \vec{h}_j \, dS = \delta_{ij}
+\iint_{S} \vec{e}_m \cdot \vec{e}_\nu \, dS = \delta_{m\nu} \\
+\iint_{S} \vec{h}_m \cdot \vec{h}_\nu \, dS = \delta_{m\nu}
 \end{align}
 
 Dans ces relations, les modes sont supposés normés. On pose
@@ -242,9 +242,9 @@ N^{TM}_{np} &= \left[\frac{\pi\eta_n}{2}x_{np}^{2}J_n'^2(x_{np})\right]^{-1/2},
 \end{align}
 avec $\eta_0=2$ et $\eta_n=1$ pour $n>0$.
 
-On projette la continuité de $\vec{E}_t$ sur les modes du guide 2 ($\vec{e}_n^{(2)}$) sur la surface $S_2$, en prolongeant $\vec{E}_t^{(1)}$ par zéro sur $S_2 \setminus S_1$ ; l'intégrale se réduit alors à $S_1$ :
+On projette la continuité de $\vec{E}_t$ sur les modes du guide 2 ($\vec{e}_\nu^{(2)}$) sur la surface $S_2$, en prolongeant $\vec{E}_t^{(1)}$ par zéro sur $S_2 \setminus S_1$ ; l'intégrale se réduit alors à $S_1$ :
 \begin{equation}
-\sum_{j=1}^{N_1} \left( {a_j}^{+} + {a_j}^{-} \right) \iint_{S_1} \vec{e}_j^{(1)} \cdot \vec{e}_n^{(2)} \, dS = {b_n}^{+} + {b_n}^{-}
+\sum_{m=1}^{N_1} \left( {a_m}^{+} + {a_m}^{-} \right) \iint_{S_1} \vec{e}_m^{(1)} \cdot \vec{e}_\nu^{(2)} \, dS = {b_\nu}^{+} + {b_\nu}^{-}
 \end{equation}
 
 Soit sous forme vectorielle/matricielle :
@@ -254,12 +254,12 @@ Soit sous forme vectorielle/matricielle :
 \end{equation}
 où $\mathbf{M}$ est la matrice d'intercouplage modale, de dimensions $N_1 \times N_2$, dont les éléments sont définis par les intégrales de recouvrement sur la surface commune $S_1$ :
 \begin{equation}
-M_{mn} = \iint_{S_1} \vec{e}_m^{(1)}(r,\theta) \cdot \vec{e}_n^{(2)}(r,\theta) \, r \, dr \, d\theta
+M_{m\nu} = \iint_{S_1} \vec{e}_m^{(1)}(r,\theta) \cdot \vec{e}_\nu^{(2)}(r,\theta) \, r \, dr \, d\theta
 \end{equation}
 
 De même, en projetant la continuité du champ magnétique $\vec{H}_t$ sur les modes du guide 1 ($\vec{h}_m^{(1)}$) sur la surface $S_1$ :
 \begin{equation}
-Y_m^{(1)} \left( {a_m}^{+} - {a_m}^{-}\right) = \sum_{k=1}^{N_2} Y_k^{(2)} \left( {b_k}^{+} - {b_k}^{-} \right) \iint_{S_1} \vec{h}_m^{(1)} \cdot \vec{h}_k^{(2)} \, dS
+Y_m^{(1)} \left( {a_m}^{+} - {a_m}^{-}\right) = \sum_{\nu=1}^{N_2} Y_\nu^{(2)} \left( {b_\nu}^{+} - {b_\nu}^{-} \right) \iint_{S_1} \vec{h}_m^{(1)} \cdot \vec{h}_\nu^{(2)} \, dS
 \end{equation}
 
 Ce qui donne, sous forme matricielle:
@@ -438,7 +438,7 @@ A \star B = \begin{pmatrix} A_{11} + A_{12}(I - B_{11}A_{22})^{-1}B_{11}A_{21} &
 
 Pour le mode $\mathbf{b^+}$, il faut appliquer un déphasage lié à la propagation dans la section droite de guide entre les blocs A et B ; de même, il faut appliquer
 un déphasage au mode $\mathbf{b^-}$ qui va de B vers A. Si la section droite de guide mesure $l_z$, ce déphasage est égal à
-$e^{-i \beta_j l_z}$ où $\beta_j$ est la constante de propagation du mode $j$ de $\mathbf{b^+}$ ou $\mathbf{b^-}$.
+$e^{-i \beta_\nu l_z}$ où $\beta_\nu$ est la constante de propagation du mode $\nu$ de $\mathbf{b^+}$ ou $\mathbf{b^-}$.
 
 on note donc à l'entrée de B:
 
@@ -455,7 +455,7 @@ de meme à l'entrée de A:
 avec W la matrice diagonale:
 
 \begin{equation}
-    \mathbf{W} = \left[ W_{jj} = \exp(-i \beta_j l_z) \right]
+    \mathbf{W} = \left[ W_{\nu\nu} = \exp(-i \beta_\nu l_z) \right]
 \end{equation}
 
 En reprenant le developpement des produits matriciels aux interfaces A et B:
