@@ -115,15 +115,15 @@ k_{c,np}^{TE} = \frac{x'_{np}}{a}
 \end{equation}
 
 \subsection{Récapitulatif : expression finale des composantes des modes circulaires}
-La constante de propagation guidée s'obtient pour chaque mode par :
+On repère chaque mode par le multi-indice $q=(n,p,\mathrm{pol})$, où $n\ge0$ est l'ordre azimutal, $p\ge1$ l'ordre radial et $\mathrm{pol}\in\{\mathrm{TE},\mathrm{TM}\}$. La constante de propagation guidée s'obtient pour chaque mode par :
 \begin{equation}
-\beta_{np} =
+\beta_q =
 \begin{cases}
-\sqrt{k^2 - (k_{c,np})^2}, & k \ge k_{c,np},\\[2mm]
--i\sqrt{(k_{c,np})^2 - k^2}, & k < k_{c,np}.
+\sqrt{k^2 - (k_{c,q})^2}, & k \ge k_{c,q},\\[2mm]
+-i\sqrt{(k_{c,q})^2 - k^2}, & k < k_{c,q}.
 \end{cases}
 \end{equation}
-Le choix de la branche pour $k<k_{c,np}$ assure la décroissance de l'onde évanescente dans le sens $+z$.
+avec $k_{c,q}=k_{c,np}^{\mathrm{pol}}$. Le choix de la branche pour $k<k_{c,q}$ assure la décroissance de l'onde évanescente dans le sens $+z$.
 
 \paragraph{Modes TE}
 \begin{align}
@@ -162,7 +162,7 @@ Dans la suite de ce rapport, on notera les champs sous la forme compacte suivant
 \vec{H}_t = \delta_z Y E_0 \vec{h}(r, \theta) e^{-i\delta_z\beta z}
 \end{align}
 
-où $\vec h=\hat z\times\vec e$ (soit, en composantes, $\hat z\times\vec e=-e_\theta\,\hat r+e_r\,\hat\theta$), de sorte que $\vec H_t=\delta_z Y\,\hat z\times\vec E_t$.
+où $E_0$ désigne l'amplitude complexe du mode considéré (elle sera identifiée, au chapitre suivant, aux amplitudes modales $a_m^{+}$ ou $a_m^{-}$ selon le sens de propagation) et $\vec h=\hat z\times\vec e$ (soit, en composantes, $\hat z\times\vec e=-e_\theta\,\hat r+e_r\,\hat\theta$), de sorte que $\vec H_t=\delta_z Y\,\hat z\times\vec E_t$.
 
 avec $Y$ l'admittance du mode : $\frac{\beta}{\mu \omega}$ pour un mode TE, $\frac{\varepsilon \omega}{\beta}$ pour un mode TM.
 
@@ -188,7 +188,7 @@ On suppose sans perte de généralité que $a < b$ (discontinuité par élargiss
 \section{Décomposition modale des champs}
 La méthode employée pour résoudre cette discontinuité est la \textbf{Technique de Raccordement de Modes} (\textit{Mode Matching Technique}).
 
-On note \(N_1\) et \(N_2\) les nombres de modes retenus respectivement dans les guides 1 et 2.
+On note \(N_1\) et \(N_2\) les nombres de modes retenus respectivement dans les guides 1 et 2. Les modes sont repérés par des multi-indices : \(m=(n_m,p_m,\mathrm{pol}_m)\) pour le guide 1 et \(q=(n_q,p_q,\mathrm{pol}_q)\) pour le guide 2.
 
 Dans le \textbf{Guide 1} ($z \le 0$), le champ transversal total est la somme du champ incident et des modes réfléchis :
 \begin{align}
@@ -199,11 +199,13 @@ Le signe « \(-\) » devant les ondes rétrogrades provient de la relation $\vec
 
 De même dans le \textbf{Guide 2} ($z \ge 0$):
 \begin{align}
-\vec{E}_t^{(2)}(r,\theta,z) &= \sum_{\nu=1}^{N_2} \left( {b_\nu}^{+} e^{-i\beta_\nu^{(2)} z} + {b_\nu}^{-} e^{+i\beta_\nu^{(2)} z} \right) \vec{e}_\nu^{(2)}(r,\theta) \\
-\vec{H}_t^{(2)}(r,\theta,z) &= \sum_{\nu=1}^{N_2} Y_\nu^{(2)} \left( {b_\nu}^{+} e^{-i\beta_\nu^{(2)} z} - {b_\nu}^{-} e^{+i\beta_\nu^{(2)} z} \right) \vec{h}_\nu^{(2)}(r,\theta)
+\vec{E}_t^{(2)}(r,\theta,z) &= \sum_{q=1}^{N_2} \left( {b_q}^{+} e^{-i\beta_q^{(2)} z} + {b_q}^{-} e^{+i\beta_q^{(2)} z} \right) \vec{e}_q^{(2)}(r,\theta) \\
+\vec{H}_t^{(2)}(r,\theta,z) &= \sum_{q=1}^{N_2} Y_q^{(2)} \left( {b_q}^{+} e^{-i\beta_q^{(2)} z} - {b_q}^{-} e^{+i\beta_q^{(2)} z} \right) \vec{h}_q^{(2)}(r,\theta)
 \end{align}
 
-où ${a_m}^{+}, {a_m}^{-}$ sont respectivement les amplitudes modales incidentes et réfléchies dans le guide 1, ${b_\nu}^{+}, {b_\nu}^{-}$ les amplitudes des modes se propageant respectivement vers $+z$ (transmis depuis le guide 1) et vers $-z$ (incidents depuis le guide 2), et $Y^{(1,2)}$ les admittances modales.
+où ${a_m}^{+}, {a_m}^{-}$ sont respectivement les amplitudes modales incidentes et réfléchies dans le guide 1, ${b_q}^{+}, {b_q}^{-}$ les amplitudes des modes se propageant respectivement vers $+z$ (transmis depuis le guide 1) et vers $-z$ (incidents depuis le guide 2), et $Y^{(1,2)}$ les admittances modales.
+
+Dans ce chapitre, on pose $\delta_z=+1$ pour les ondes se propageant vers $+z$ (amplitudes ${a_m}^{+}$, ${b_q}^{+}$) et $\delta_z=-1$ pour celles se propageant vers $-z$ (amplitudes ${a_m}^{-}$, ${b_q}^{-}$) ; le signe $\delta_z$ est ainsi absorbé dans les amplitudes modales.
 
 \section{Conditions de continuité à l'interface ($z = 0$)}
 Au niveau de la discontinuité $z = 0$, les équations aux limites s'écrivent :
@@ -224,26 +226,29 @@ Au niveau de la discontinuité $z = 0$, les équations aux limites s'écrivent :
 \section{Formulation matricielle et intégrales de recouvrement}
 En appliquant les propriétés d'orthogonalité des modes propres :
 \begin{align}
-\iint_{S} \vec{e}_m \cdot \vec{e}_\nu \, dS = \delta_{m\nu} \\
-\iint_{S} \vec{h}_m \cdot \vec{h}_\nu \, dS = \delta_{m\nu}
+\iint_{S} \vec{e}_m \cdot \vec{e}_q \, dS = \delta_{mq} \\
+\iint_{S} \vec{h}_m \cdot \vec{h}_q \, dS = \delta_{mq}
 \end{align}
 
 Dans ces relations, les modes sont supposés normés. On pose
 \begin{equation}
-\vec{e}_{np}=N_{np}\widetilde{\vec{e}}_{np},
+\vec{e}_q=N_q\widetilde{\vec{e}}_q,
 \qquad
-N_{np}=\left(\iint_S |\widetilde{\vec{e}}_{np}|^2\,dS\right)^{-1/2},
+N_q=\left(\iint_S |\widetilde{\vec{e}}_q|^2\,dS\right)^{-1/2},
 \end{equation}
-où $\widetilde{\vec{e}}_{np}$ désigne le profil non normalisé (crochets des équations \eqref{eq:TE_Er}--\eqref{eq:TE_Htheta} et \eqref{eq:TM_Er}--\eqref{eq:TM_Htheta}, sans les facteurs physiques communs). Pour les modes circulaires, en utilisant $k_c a=x'_{np}$ pour les modes TE et $k_c a=x_{np}$ pour les modes TM, on obtient
-\begin{align}
-N^{TE}_{np} &= \left[\frac{\pi\eta_n}{2}x_{np}^{\prime2}\left(1-\frac{n^2}{x_{np}^{\prime2}}\right)J_n^2(x'_{np})\right]^{-1/2},\\
-N^{TM}_{np} &= \left[\frac{\pi\eta_n}{2}x_{np}^{2}J_n'^2(x_{np})\right]^{-1/2},
-\end{align}
+où $q=(n,p,\mathrm{pol})$ et $\widetilde{\vec{e}}_q$ désigne le profil non normalisé (crochets des équations \eqref{eq:TE_Er}--\eqref{eq:TE_Htheta} et \eqref{eq:TM_Er}--\eqref{eq:TM_Htheta}, sans les facteurs physiques communs). Pour les modes circulaires, en utilisant $k_c a=x'_{np}$ pour les modes TE et $k_c a=x_{np}$ pour les modes TM, on obtient
+\begin{equation}
+N_q =
+\begin{cases}
+\left[\dfrac{\pi\eta_n}{2}x_{np}^{\prime2}\left(1-\dfrac{n^2}{x_{np}^{\prime2}}\right)J_n^2(x'_{np})\right]^{-1/2}, & \mathrm{pol}=\mathrm{TE},\\[3mm]
+\left[\dfrac{\pi\eta_n}{2}x_{np}^{2}J_n'^2(x_{np})\right]^{-1/2}, & \mathrm{pol}=\mathrm{TM},
+\end{cases}
+\end{equation}
 avec $\eta_0=2$ et $\eta_n=1$ pour $n>0$.
 
-On projette la continuité de $\vec{E}_t$ sur les modes du guide 2 ($\vec{e}_\nu^{(2)}$) sur la surface $S_2$, en prolongeant $\vec{E}_t^{(1)}$ par zéro sur $S_2 \setminus S_1$ ; l'intégrale se réduit alors à $S_1$ :
+On projette la continuité de $\vec{E}_t$ sur les modes du guide 2 ($\vec{e}_q^{(2)}$) sur la surface $S_2$, en prolongeant $\vec{E}_t^{(1)}$ par zéro sur $S_2 \setminus S_1$ ; l'intégrale se réduit alors à $S_1$ :
 \begin{equation}
-\sum_{m=1}^{N_1} \left( {a_m}^{+} + {a_m}^{-} \right) \iint_{S_1} \vec{e}_m^{(1)} \cdot \vec{e}_\nu^{(2)} \, dS = {b_\nu}^{+} + {b_\nu}^{-}
+\sum_{m=1}^{N_1} \left( {a_m}^{+} + {a_m}^{-} \right) \iint_{S_1} \vec{e}_m^{(1)} \cdot \vec{e}_q^{(2)} \, dS = {b_q}^{+} + {b_q}^{-}
 \end{equation}
 
 Soit sous forme vectorielle/matricielle :
@@ -253,12 +258,12 @@ Soit sous forme vectorielle/matricielle :
 \end{equation}
 où $\mathbf{M}$ est la matrice d'intercouplage modale, de dimensions $N_1 \times N_2$, dont les éléments sont définis par les intégrales de recouvrement sur la surface commune $S_1$ :
 \begin{equation}
-M_{m\nu} = \iint_{S_1} \vec{e}_m^{(1)}(r,\theta) \cdot \vec{e}_\nu^{(2)}(r,\theta) \, r \, dr \, d\theta
+M_{mq} = \iint_{S_1} \vec{e}_m^{(1)}(r,\theta) \cdot \vec{e}_q^{(2)}(r,\theta) \, r \, dr \, d\theta
 \end{equation}
 
 De même, en projetant la continuité du champ magnétique $\vec{H}_t$ sur les modes du guide 1 ($\vec{h}_m^{(1)}$) sur la surface $S_1$ :
 \begin{equation}
-Y_m^{(1)} \left( {a_m}^{+} - {a_m}^{-}\right) = \sum_{\nu=1}^{N_2} Y_\nu^{(2)} \left( {b_\nu}^{+} - {b_\nu}^{-} \right) \iint_{S_1} \vec{h}_m^{(1)} \cdot \vec{h}_\nu^{(2)} \, dS
+Y_m^{(1)} \left( {a_m}^{+} - {a_m}^{-}\right) = \sum_{q=1}^{N_2} Y_q^{(2)} \left( {b_q}^{+} - {b_q}^{-} \right) \iint_{S_1} \vec{h}_m^{(1)} \cdot \vec{h}_q^{(2)} \, dS
 \end{equation}
 
 Ce qui donne, sous forme matricielle:
@@ -437,7 +442,7 @@ A \star B = \begin{pmatrix} A_{11} + A_{12}(I - B_{11}A_{22})^{-1}B_{11}A_{21} &
 
 Pour le mode $\mathbf{b}^+$, il faut appliquer un déphasage lié à la propagation dans la section droite de guide entre les blocs A et B ; de même, il faut appliquer
 un déphasage au mode $\mathbf{b}^-$ qui va de B vers A. Si la section droite de guide mesure $l_z$, ce déphasage est égal à
-$e^{-i \beta_\nu l_z}$ où $\beta_\nu$ est la constante de propagation du mode $\nu$ de $\mathbf{b}^+$ ou $\mathbf{b}^-$.
+$e^{-i \beta_q l_z}$ où $\beta_q$ est la constante de propagation du mode $q$ de $\mathbf{b}^+$ ou $\mathbf{b}^-$.
 
 on note donc à l'entrée de B:
 
@@ -454,7 +459,7 @@ de meme à l'entrée de A:
 avec W la matrice diagonale:
 
 \begin{equation}
-    \mathbf{W} = \left[ W_{\nu\nu} = \exp(-i \beta_\nu l_z) \right]
+    \mathbf{W} = \left[ W_{qq} = \exp(-i \beta_q l_z) \right]
 \end{equation}
 
 En reprenant le développement des produits matriciels aux interfaces A et B:
