@@ -96,10 +96,12 @@ $E_0$ & Amplitude complexe du mode (forme compacte) & V\\
 \addlinespace
 $a_q^{\pm}$, $b_q^{\pm}$, $c_q^{\pm}$ & Amplitudes modales incidente ($+$) et réfléchie ($-$) & V\\
 $\mathbf a^{\pm}$, $\mathbf b^{\pm}$, $\mathbf c^{\pm}$ & Vecteurs des amplitudes modales & V\\
-$N_1$, $N_2$ & Nombres de modes retenus dans les guides 1 et 2 & --\\
+$N_1$, $N_2$ & Nombres de modes retenus dans les guides 1 et 2 ; $N_1$ est aussi le nombre de modes au col (chap. 4) & --\\
 $N_a$ & Nombre de modes retenus à l'ouverture du cornet & --\\
+$N_s$ & Nombre de tronçons cylindriques de l'approximation du profil & --\\
 $M_{mq}$, $\mathbf M$ & Matrice de couplage modal entre les guides 1 et 2 & --\\
 $\mathbf Y^{(1)}$, $\mathbf Y^{(2)}$ & Matrices diagonales des admittances modales & S\\
+$\mathbf Y^{(a)}$ & Matrice diagonale des admittances modales à l'ouverture & S\\
 $\mathbf K$ & Matrice intermédiaire, $\mathbf K=\mathbf Y^{(1)}+\mathbf M\mathbf Y^{(2)}\mathbf M^{\top}$ & S\\
 $\mathbf S$, $\mathbf S_{ij}$ & Matrice de répartition d'une interface et ses blocs & --\\
 $\mathbf A$, $\mathbf B$ & Matrices S des interfaces A et B (chapitre 3) & --\\
@@ -124,6 +126,8 @@ $\vec H^{inc}$ & Champ magnétique tangentiel incident à l'ouverture & A/m\\
 $\mathcal Y_{in}$, $\mathbf Y_{in}$ & Opérateur et matrice d'admittance d'entrée du cornet & S\\
 $\mathcal Y_{fs}$, $\mathbf Y^{fs}$ & Opérateur et matrice d'admittance de rayonnement & S\\
 $\mathbf S_{in}$ & Matrice S de l'intérieur du cornet & --\\
+$\mathbf \Gamma_{in}$, $\mathbf \Gamma_a$ & Matrices de réflexion au col et à l'ouverture & --\\
+$P_{inc}$, $P_{ref}$, $P_{rad}$ & Puissances incidente, réfléchie et rayonnée & W\\
 $\vec E_{ff}$ & Champ électrique en zone lointaine & V/m\\
 $D$, $G$, $\eta_{rad}$ & Directivité, gain et rendement de rayonnement & --\\
 $\vartheta$, $\varphi$ & Angles d'observation (colatitude, azimut) & rad\\
@@ -716,7 +720,7 @@ Le calcul repose sur les hypothèses suivantes.
   \item Le milieu est homogène, isotrope et sans perte. Pour alléger les notations, on suppose que le cornet et l'espace libre sont remplis du vide, de permittivité $\varepsilon_0$ et de perméabilité $\mu_0$ ; le formalisme reste valable pour un milieu diélectrique unique en remplaçant $\varepsilon_0,\mu_0$ par $\varepsilon,\mu$.
   \item Le régime est harmonique, de convention temporelle $e^{i\omega t}$. Une onde se propageant vers $+z$ varie en $e^{-ik_0 z}$ dans l'espace libre et en $e^{-i\beta_q z}$ dans le guide.
   \item Le champ est décomposé sur les modes TE et TM du guide circulaire. À l'ouverture, la série est tronquée à $N_a$ modes.
-  \item Le cornet est excité par une onde incidente venant du col, généralement le mode fondamental TE$_{11}$ ; l'excitation est décrite par le vecteur $\mathbf a^+$ au col. Aucune onde incidente ne vient de l'espace libre : il s'agit d'un problème de rayonnement.
+  \item Le cornet est excité par une onde incidente venant du col, généralement le mode fondamental TE$_{11}$, décrite par le vecteur $\mathbf a^+$ au col. Le demi-espace extérieur ne contient aucune source : aucune onde incidente ne provient de $z=+\infty$. Le champ dans $z>0$ est donc la solution sortante, vérifiant la condition de rayonnement de Sommerfeld, engendrée par le champ d'ouverture. Il s'agit d'un problème de rayonnement (antenne en émission), et non d'un problème de réception ou de diffusion.
   \item Les courants sur la paroi extérieure du cornet sont négligés. Le baffle infini et l'ouverture constituent la seule discontinuité rayonnante.
 \end{enumerate}
 
@@ -744,7 +748,16 @@ Ils représentent la somme des ondes incidente et réfléchie à l'ouverture ; c
 
 \subsection{Courant magnétique d'ouverture}
 
-Le principe d'équivalence permet de remplacer le champ sur une surface par des courants équivalents. On ferme l'ouverture $S_a$ par un conducteur électrique parfait et on représente le champ électrique qui y règne par un courant magnétique surfacique. En orientant la normale $\hat z$ de l'intérieur du cornet vers l'espace libre, ce courant s'écrit
+Le principe d'équivalence, dans sa forme de Love--Schelkunoff, permet de remplacer une distribution de sources par des courants surfaciques portés par une surface fermée $S$ qui l'entoure. Si l'on se donne sur $S$ les composantes tangentielles des champs réels, les courants équivalents
+\begin{equation}
+\vec J_s=\hat n\times\vec H,
+\qquad
+\vec M_s=-\hat n\times\vec E,
+\label{eq:courants_equivalents}
+\end{equation}
+où $\hat n$ est la normale sortante de $S$, produisent à l'extérieur de $S$ le même champ que les sources réelles \cite{love1901,schelkunoff1936,harrington1961}. Le milieu intérieur à $S$ peut être choisi arbitrairement, ce qui permet de simplifier le problème : on peut y placer un conducteur, un milieu absorbant ou tout autre objet fictif. Le courant magnétique $\vec M_s$, dont la dimension est celle d'un champ électrique (V/m), n'est pas une distribution physique de charges : c'est une source fictive qui représente la discontinuité du champ électrique tangentiel à travers $S$.
+
+Ici, on choisit pour surface $S$ l'ouverture $S_a$ refermée par un conducteur électrique parfait. Sur ce conducteur, le champ électrique tangentiel est nul ; seul subsiste donc le courant magnétique porté par l'ouverture. En orientant la normale $\hat z$ de l'intérieur du cornet vers l'espace libre, ce courant s'écrit
 \begin{equation}
 \vec M_s(\vec r)=-\hat z\times\vec E_a(\vec r),
 \qquad \vec r\in S_a.
@@ -759,7 +772,7 @@ Le courant $\vec M_s$ est donc tangent à l'ouverture. Il rayonne le champ élec
 
 \subsection{Baffle PEC et théorie des images}
 
-Le baffle impose $\vec E_t=0$ dans le plan $z=0$ hors de l'ouverture. Cette condition peut être prise en compte par la théorie des images. Pour un courant magnétique tangentiel à un plan conducteur parfait, l'image est de \emph{même sens}, contrairement à un courant électrique tangentiel, dont l'image est opposée. Dans le demi-espace $z>0$, le champ est donc celui du courant réel $\vec M_s$ et de son image, soit un courant équivalent doublé :
+Le baffle impose $\vec E_t=0$ dans le plan $z=0$ hors de l'ouverture. Cette condition peut être prise en compte par la théorie des images, qui repose sur l'unicité de la solution des équations de Maxwell dans un domaine muni de ses conditions aux limites \cite{harrington1961,balanis2016}. Le conducteur plan est remplacé par une distribution de courants images dans la région miroir $z<0$, choisie de sorte que le champ total du couple courant--image vérifie $\vec E_t=0$ sur le plan. Pour un courant électrique tangentiel au plan, l'image est \emph{opposée}, de manière à annuler le champ électrique tangentiel ; pour un courant magnétique tangentiel, qui est la source duale, l'image est de \emph{même sens}. Ce résultat s'obtient par dualité, en échangeant $\vec E\leftrightarrow\vec H$ et $\vec J_s\leftrightarrow\vec M_s$ : le plan conducteur électrique devient un plan conducteur magnétique, pour lequel c'est $\vec H_t$ qui s'annule, et une image de même sens suffit. Comme $\vec M_s$ est tangent à l'ouverture, c'est ce cas qui s'applique. Dans le demi-espace $z>0$, le champ est donc celui du courant réel $\vec M_s$ et de son image, soit un courant équivalent doublé :
 \begin{equation}
 \vec M_s^{eq}(\vec r)=-2\,\hat z\times\vec E_a(\vec r)
 =2\,\vec M_s(\vec r),
@@ -808,7 +821,7 @@ La figure \ref{fig:images} illustre le passage du problème réel au problème �
 
 \subsection{Problème équivalent}
 
-Le problème extérieur se ramène ainsi au rayonnement, dans l'espace libre tout entier, du courant magnétique $\vec M_s^{eq}$ porté par l'ouverture. Trois remarques précisent le statut de ce problème équivalent.
+Le problème extérieur se ramène ainsi au rayonnement, dans l'espace libre tout entier, du courant magnétique $\vec M_s^{eq}$ porté par l'ouverture \cite{balanis2016}. Trois remarques précisent le statut de ce problème équivalent.
 \begin{enumerate}
   \item La condition $\vec E_t=0$ sur le baffle est satisfaite par construction, puisque le courant doublé et son image réalisent le plan conducteur.
   \item Aucun courant électrique équivalent n'est nécessaire. Sur l'ouverture, le courant électrique $\vec J_s=\hat z\times\vec H_a$ aurait une image de sens opposé dans le plan conducteur ; les deux contributions s'annulent. Seul le courant magnétique subsiste, avec un facteur deux.
@@ -874,6 +887,20 @@ Le champ magnétique tangentiel à l'ouverture, vu de l'intérieur du cornet, s'
 \label{eq:Hin}
 \end{equation}
 où $\mathcal Y_{in}$ est l'opérateur d'admittance d'entrée du cornet vu de l'ouverture, avec le col terminé sur son impédance caractéristique, et $\vec H_t^{inc}$ le champ magnétique tangentiel incident associé à l'onde venant du col. Le facteur deux traduit la superposition de l'onde incidente et de l'onde réfléchie par le court-circuit de l'ouverture dans le problème auxiliaire. L'opérateur $\mathcal Y_{in}$ est représenté par une matrice dans la base des modes d'ouverture ; sa matrice sera construite à partir de la matrice S intérieure en section 4.6.
+
+\paragraph{Interprétation de $\mathcal Y_{in}$.}
+L'opérateur $\mathcal Y_{in}$ est l'analogue multimode d'une admittance d'entrée. À l'ouverture, le champ électrique joue le rôle d'une tension modale $V_q$ et le champ magnétique celui d'un courant modal $I_q$ ; le cornet, linéaire et passif, impose $I_p=\sum_q Y^{in}_{pq}V_q$. La matrice $\mathbf Y_{in}$ rassemble donc les admittances propres des modes (termes diagonaux) et les couplages introduits par le tronçon conique et les discontinuités (termes hors diagonale). Pour un guide uniforme de rayon $b$ prolongeant l'ouverture vers $z<0$, elle serait diagonale et vaudrait $\mathbf Y^{(a)}$. Pour les modes propagatifs, sa partie réelle décrit le transfert de puissance vers le col ; sa partie imaginaire traduit l'énergie réactive, en particulier celle des modes évanescents. Le terme $-\mathcal Y_{in}\vec E_a$ de \eqref{eq:Hin} est donc la \emph{réaction} du cornet au champ d'ouverture, et non une onde incidente.
+
+Elle ne dépend que de la géométrie intérieure, du milieu et de la condition d'adaptation au col ; ni l'espace extérieur ni le champ d'ouverture n'y entrent, le couplage avec l'extérieur n'apparaissant qu'au niveau de l'équation de continuité via $\mathbf Y^{fs}$. Avec le col adapté, $\mathbf Y_{in}$ se déduit de la matrice S intérieure par la transformation de Cayley
+\begin{equation}
+\mathbf Y_{in}
+=
+\mathbf Y^{(a)}
+\left(\mathbf I-\mathbf S_{in,22}\right)
+\left(\mathbf I+\mathbf S_{in,22}\right)^{-1},
+\label{eq:Yin_Cayley}
+\end{equation}
+établie en section 4.6.
 
 \subsection{Continuité du champ magnétique tangentiel}
 
@@ -1058,7 +1085,7 @@ avec $\vec k_t=k_x\hat x+k_y\hat y$, $k_t=|\vec k_t|$ et
 k_z=\sqrt{k_0^2-k_t^2},
 \label{eq:kz}
 \end{equation}
-la détermination étant choisie de sorte que $\mathrm{Im}\,k_z\le0$ : $k_z$ est réel pour $k_t<k_0$ (spectre propagatif) et vaut $-i\sqrt{k_t^2-k_0^2}$ pour $k_t>k_0$ (spectre évanescent), ce qui assure la décroissance de $e^{-ik_z z}$ dans le demi-espace $z>0$.
+la détermination étant choisie de sorte que $\mathrm{Im}\,k_z\le0$ : $k_z$ est réel pour $k_t<k_0$ (spectre propagatif) et vaut $-i\sqrt{k_t^2-k_0^2}$ pour $k_t>k_0$ (spectre évanescent), ce qui assure la décroissance de $e^{-ik_z z}$ dans le demi-espace $z>0$. Ce choix de branche traduit l'absence d'onde incidente venant de l'espace libre (hypothèse 5) : seule la solution sortante est retenue.
 
 En reportant \eqref{eq:Weyl} dans \eqref{eq:G_HM} et en évaluant les dérivées sur le plan de l'ouverture, le bloc tangentiel de la fonction de Green, dans le domaine spectral, fait apparaître le tenseur
 \begin{equation}
@@ -1186,5 +1213,327 @@ Le calcul effectif de $\mathbf Y^{fs}$ suit les étapes suivantes.
 \end{enumerate}
 
 L'étude de convergence numérique détaillée, ainsi que l'évolution de $Y^{fs}_{11}$ avec le nombre de modes et de points, est présentée avec l'exemple du cornet en section 4.8.
+
+\section{Raccordement avec l'intérieur du cornet}
+\label{sec:raccordement_interieur}
+
+Le système \eqref{eq:systeme_matriciel} fait intervenir deux quantités propres à l'intérieur du cornet : l'admittance d'entrée $\mathbf Y_{in}$ et le champ incident équivalent $\mathbf H^{inc}$. Toutes deux se déduisent de la matrice S de la cascade de sections du chapitre 3. Cette section construit cette matrice, explicite $\mathbf Y_{in}$ et $\mathbf H^{inc}$, résout le système global et établit le bilan de puissance.
+
+\subsection{Matrice S intérieure}
+\label{subsec:S_in}
+
+L'intérieur du cornet est un réseau à deux ports : le port 1 est le col, de rayon $a$, et le port 2 est l'ouverture, de rayon $b$. Le profil $r_h(z)$ est approché par une succession de $N_s$ tronçons cylindriques de rayons $r_0=a<r_1<\cdots<r_{N_s}=b$ et de longueurs $l_1,\dots,l_{N_s}$ (figure \ref{fig:horn_baffle}). Chaque jonction entre les tronçons $j-1$ et $j$ est une discontinuité de rayon, traitée par la matrice S du chapitre 2. La propagation dans le tronçon $j$ est décrite par la matrice diagonale
+\begin{equation}
+\mathbf W_j=\mathrm{diag}\left(e^{-i\beta_q^{(j)}l_j}\right),
+\label{eq:W_j}
+\end{equation}
+où $\beta_q^{(j)}$ est la constante de propagation du mode $q$ dans ce tronçon.
+
+La matrice S globale de l'intérieur s'obtient en chaînant les matrices des jonctions et les phases de propagation \eqref{eq:W_j} par le produit de Redheffer du chapitre 3 :
+\begin{equation}
+\mathbf S_{in}
+=
+\mathbf S^{(1)}\star\mathbf S^{(2)}\star\cdots\star\mathbf S^{(N_s-1)},
+\label{eq:S_in_cascade}
+\end{equation}
+où $\mathbf S^{(j)}$ est la matrice S de la jonction entre les tronçons $j$ et $j+1$, les phases de propagation étant incorporées conformément à la section 3.2. On note
+\begin{equation}
+\begin{bmatrix}\mathbf a^{-}\\ \mathbf c^{+}\end{bmatrix}
+=
+\begin{bmatrix}
+\mathbf S_{in,11} & \mathbf S_{in,12}\\
+\mathbf S_{in,21} & \mathbf S_{in,22}
+\end{bmatrix}
+\begin{bmatrix}\mathbf a^{+}\\ \mathbf c^{-}\end{bmatrix},
+\label{eq:S_in_blocs}
+\end{equation}
+avec $\mathbf a^{\pm}\in\mathbb C^{N_1}$ les ondes au col et $\mathbf c^{\pm}\in\mathbb C^{N_a}$ les ondes à l'ouverture. Les blocs ont pour dimensions
+\[
+\mathbf S_{in,11}\in\mathbb C^{N_1\times N_1},\qquad
+\mathbf S_{in,12}\in\mathbb C^{N_1\times N_a},\qquad
+\mathbf S_{in,21}\in\mathbb C^{N_a\times N_1},\qquad
+\mathbf S_{in,22}\in\mathbb C^{N_a\times N_a}.
+\]
+Le nombre de modes retenus dans chaque tronçon est choisi en fonction du rayon local et d'un critère de coupure ; les modes évanescents sont conservés, car ils portent la partie réactive du champ au voisinage des discontinuités.
+
+Le cornet, l'ouverture et le baffle étant de révolution, $\mathbf S_{in}$ est diagonale par blocs en ordre azimutal $n$. La construction \eqref{eq:S_in_cascade} est répétée séparément pour chaque bloc $n$, avec les modes TE et TM de cet ordre. Pour une excitation par le mode TE$_{11}$, seul le bloc $n=1$ est excité ; les autres blocs peuvent être ignorés dans la résolution, mais ils restent nécessaires pour une excitation multimode ou pour vérifier la réciprocité de l'ensemble des blocs.
+
+Dans la suite de cette section, les matrices sont écrites pour un bloc azimutal $n$ donné ; les relations s'appliquent identiquement aux autres blocs.
+
+\subsection{Admittance d'entrée à l'ouverture}
+\label{subsec:Yin}
+
+L'admittance d'entrée $\mathbf Y_{in}$ est définie avec le col terminé sur son impédance caractéristique, c'est-à-dire sans onde incidente venant du col : $\mathbf a^{+}=0$. La relation \eqref{eq:S_in_blocs} donne alors
+\begin{equation}
+\mathbf c^{+}=\mathbf S_{in,22}\mathbf c^{-}.
+\label{eq:c_plus_S22}
+\end{equation}
+À l'ouverture, le champ électrique total et le champ magnétique tangentiel s'écrivent, dans la base des modes de rayon $b$,
+\begin{equation}
+\mathbf V=\mathbf c^{+}+\mathbf c^{-},
+\qquad
+\mathbf H_t^{in}=\mathbf Y^{(a)}\left(\mathbf c^{+}-\mathbf c^{-}\right),
+\label{eq:V_H_aperture}
+\end{equation}
+avec $\mathbf Y^{(a)}=\mathrm{diag}(Y_q^{(a)})$ la matrice des admittances modales à l'ouverture. En reportant \eqref{eq:c_plus_S22} dans \eqref{eq:V_H_aperture}, on obtient
+\begin{equation}
+\mathbf V=\left(\mathbf I+\mathbf S_{in,22}\right)\mathbf c^{-},
+\label{eq:V_c_minus}
+\end{equation}
+puis
+\begin{equation}
+\mathbf H_t^{in}
+=
+\mathbf Y^{(a)}\left(\mathbf S_{in,22}-\mathbf I\right)\mathbf c^{-}
+=
+-\mathbf Y^{(a)}\left(\mathbf I-\mathbf S_{in,22}\right)
+\left(\mathbf I+\mathbf S_{in,22}\right)^{-1}\mathbf V.
+\label{eq:Hin_reaction}
+\end{equation}
+Le champ magnétique dû à la réaction du cornet est donc $-\mathbf Y_{in}\mathbf V$, avec
+\[
+\boxed{
+\mathbf Y_{in}
+=
+\mathbf Y^{(a)}
+\left(\mathbf I-\mathbf S_{in,22}\right)
+\left(\mathbf I+\mathbf S_{in,22}\right)^{-1}
+}.
+\]
+On retrouve la relation \eqref{eq:Yin_Cayley} annoncée en section 4.3.2.
+
+Pour un guide uniforme de rayon $b$, terminé sur une charge adaptée, $\mathbf S_{in,22}=0$ et $\mathbf Y_{in}=\mathbf Y^{(a)}$ : l'ouverture voit simplement l'admittance modale du guide. Pour un cornet, les termes hors diagonale de $\mathbf S_{in,22}$ rendent $\mathbf Y_{in}$ pleine : les modes sont couplés par les discontinuités. La matrice $\mathbf Y_{in}$ est symétrique, comme il se doit pour un réseau réciproque. Dans la normalisation $\iint \vec e_p\cdot\vec e_q\,dS=\delta_{pq}$, la réciprocité de $\mathbf S_{in}$ s'écrit $\mathbf S_{in}^{\top}=\mathbf Y\mathbf S_{in}\mathbf Y^{-1}$, avec $\mathbf Y=\mathrm{diag}(\mathbf Y^{(1)},\mathbf Y^{(a)})$ ; en reportant cette relation dans la formule ci-dessus, on obtient $\mathbf Y_{in}^{\top}=\mathbf Y_{in}$.
+
+\subsection{Champ magnétique incident équivalent}
+\label{subsec:Hinc}
+
+Le champ $\mathbf H^{inc}$ qui intervient dans \eqref{eq:Hin} est défini à partir du problème auxiliaire où l'ouverture est fermée par un conducteur électrique parfait. Dans ce problème, le champ électrique tangentiel est nul sur $S_a$, donc
+\begin{equation}
+\mathbf V=\mathbf c^{+}+\mathbf c^{-}=0
+\quad\Longrightarrow\quad
+\mathbf c^{-}=-\mathbf c^{+}.
+\label{eq:court_circuit}
+\end{equation}
+La relation \eqref{eq:S_in_blocs} donne alors
+\begin{equation}
+\mathbf c^{+}
+=
+\mathbf S_{in,21}\mathbf a^{+}
++\mathbf S_{in,22}\mathbf c^{-}
+=
+\mathbf S_{in,21}\mathbf a^{+}
+-\mathbf S_{in,22}\mathbf c^{+},
+\label{eq:c_plus_cc}
+\end{equation}
+soit
+\begin{equation}
+\left(\mathbf I+\mathbf S_{in,22}\right)\mathbf c^{+}
+=
+\mathbf S_{in,21}\mathbf a^{+},
+\qquad
+\mathbf c^{+}
+=
+\left(\mathbf I+\mathbf S_{in,22}\right)^{-1}
+\mathbf S_{in,21}\mathbf a^{+}.
+\label{eq:c_plus_sc}
+\end{equation}
+Le champ magnétique tangentiel à l'ouverture dans ce problème de court-circuit vaut
+\begin{equation}
+\mathbf H_t^{sc}
+=
+\mathbf Y^{(a)}\left(\mathbf c^{+}-\mathbf c^{-}\right)
+=
+2\mathbf Y^{(a)}\mathbf c^{+}.
+\label{eq:Hsc}
+\end{equation}
+Comme $\mathbf H_t^{sc}=2\mathbf H^{inc}$ par définition, on obtient
+\begin{equation}
+\boxed{
+\mathbf H^{inc}
+=
+\mathbf Y^{(a)}
+\left(\mathbf I+\mathbf S_{in,22}\right)^{-1}
+\mathbf S_{in,21}\mathbf a^{+}
+}.
+\label{eq:Hinc_final}
+\end{equation}
+
+Le vecteur $\mathbf H^{inc}$ est donc la moitié du champ de court-circuit. Il contient la transmission directe du col vers l'ouverture, $\mathbf S_{in,21}\mathbf a^{+}$, et les réflexions multiples entre l'ouverture court-circuitée et l'intérieur du cornet, résumées par $\left(\mathbf I+\mathbf S_{in,22}\right)^{-1}$. Le facteur deux de \eqref{eq:Hin} est exactement la réflexion de ce champ par le PEC qui ferme l'ouverture dans le problème auxiliaire.
+
+\subsection{Résolution globale et réflexion au col}
+\label{subsec:resolution_globale}
+
+Le système \eqref{eq:systeme_matriciel} s'écrit maintenant entièrement en fonction des données du problème :
+\begin{equation}
+\left[
+\mathbf Y^{(a)}
+\left(\mathbf I-\mathbf S_{in,22}\right)
+\left(\mathbf I+\mathbf S_{in,22}\right)^{-1}
++\mathbf Y^{fs}
+\right]\mathbf V
+=
+2\mathbf Y^{(a)}
+\left(\mathbf I+\mathbf S_{in,22}\right)^{-1}
+\mathbf S_{in,21}\mathbf a^{+}.
+\label{eq:systeme_complet}
+\end{equation}
+Sa résolution donne le champ d'ouverture
+\begin{equation}
+\mathbf V
+=
+2\left(\mathbf Y_{in}+\mathbf Y^{fs}\right)^{-1}
+\mathbf H^{inc}.
+\label{eq:V_solution}
+\end{equation}
+Une fois $\mathbf V$ connu, on reconstruit les ondes d'ouverture à partir de \eqref{eq:c_pm} :
+\begin{equation}
+\mathbf c^{-}
+=
+\left(\mathbf I+\mathbf S_{in,22}\right)^{-1}
+\left(\mathbf V-\mathbf S_{in,21}\mathbf a^{+}\right),
+\qquad
+\mathbf c^{+}=\mathbf V-\mathbf c^{-},
+\label{eq:c_pm_final}
+\end{equation}
+puis l'onde réfléchie au col :
+\begin{equation}
+\mathbf a^{-}
+=
+\mathbf S_{in,11}\mathbf a^{+}
++\mathbf S_{in,12}\mathbf c^{-}.
+\label{eq:a_moins_final}
+\end{equation}
+
+En reportant \eqref{eq:V_solution} et \eqref{eq:Hinc_final} dans \eqref{eq:c_pm_final}, on obtient $\mathbf a^{-}=\mathbf \Gamma_{in}\mathbf a^{+}$ avec
+\begin{equation}
+\mathbf \Gamma_{in}
+=
+\mathbf S_{in,11}
++
+\mathbf S_{in,12}
+\left(\mathbf I+\mathbf S_{in,22}\right)^{-1}
+\left(\mathbf G-\mathbf S_{in,21}\right),
+\label{eq:Gamma_in}
+\end{equation}
+où
+\begin{equation}
+\mathbf G
+=
+2\left(\mathbf Y_{in}+\mathbf Y^{fs}\right)^{-1}
+\mathbf Y^{(a)}
+\left(\mathbf I+\mathbf S_{in,22}\right)^{-1}
+\mathbf S_{in,21}
+\label{eq:G}
+\end{equation}
+est la matrice telle que $\mathbf V=\mathbf G\mathbf a^{+}$. Lorsque le col ne supporte qu'un seul mode propagatif, $\mathbf \Gamma_{in}$ se réduit à un scalaire pour ce mode ; on note $\Gamma$ le coefficient de réflexion correspondant. Les autres composantes de $\mathbf a^{-}$ décrivent la conversion vers les modes évanescents du col.
+
+\paragraph{Interprétation en termes de charge.}
+L'ouverture peut être vue comme une charge pour le cornet, de coefficient de réflexion
+\begin{equation}
+\mathbf \Gamma_a
+=
+\left(\mathbf Y^{(a)}+\mathbf Y^{fs}\right)^{-1}
+\left(\mathbf Y^{(a)}-\mathbf Y^{fs}\right).
+\label{eq:Gamma_a}
+\end{equation}
+La réflexion totale au col s'écrit alors, comme pour un quadripôle chargé,
+\begin{equation}
+\mathbf \Gamma_{in}
+=
+\mathbf S_{in,11}
++
+\mathbf S_{in,12}\mathbf \Gamma_a
+\left(\mathbf I-\mathbf S_{in,22}\mathbf \Gamma_a\right)^{-1}
+\mathbf S_{in,21}.
+\label{eq:Gamma_in_charge}
+\end{equation}
+Cette écriture est équivalente à \eqref{eq:Gamma_in} et met en évidence le rôle de l'ouverture comme interface entre deux admittances : l'intérieur du cornet et l'espace libre.
+
+\subsection{Bilan de puissance}
+\label{subsec:bilan_puissance}
+
+Pour un cornet sans perte, la puissance moyenne entrant par le col se retrouve soit réfléchie vers le col, soit rayonnée dans le demi-espace extérieur :
+\begin{equation}
+P_{inc}=P_{ref}+P_{rad}.
+\label{eq:bilan_puissance}
+\end{equation}
+Les puissances incidente et réfléchie au col s'expriment à partir des ondes modales et des admittances du col :
+\begin{equation}
+P_{inc}
+=
+\frac12\mathrm{Re}\left[
+\left(\mathbf a^{+}\right)^{\dagger}
+\mathbf Y^{(1)}
+\mathbf a^{+}
+\right],
+\qquad
+P_{ref}
+=
+\frac12\mathrm{Re}\left[
+\left(\mathbf a^{-}\right)^{\dagger}
+\mathbf Y^{(1)}
+\mathbf a^{-}
+\right].
+\label{eq:Pinc_Pref}
+\end{equation}
+La puissance rayonnée s'obtient à partir du champ d'ouverture et de l'admittance de rayonnement :
+\begin{equation}
+P_{rad}
+=
+\frac12\mathrm{Re}\left[
+\mathbf V^{\dagger}\mathbf Y^{fs}\mathbf V
+\right].
+\label{eq:Prad}
+\end{equation}
+Dans \eqref{eq:Pinc_Pref}, seuls les modes propagatifs contribuent à la partie réelle : pour un mode évanescent, $Y_q$ est imaginaire pur et $\mathrm{Re}(Y_q)=0$. Ces modes stockent de l'énergie réactive au voisinage de l'ouverture et des discontinuités, sans transporter de puissance moyenne.
+
+La puissance rayonnée peut aussi être évaluée par intégration du vecteur de Poynting dans le champ lointain :
+\begin{equation}
+P_{rad}
+=
+\frac{1}{2\eta_0}
+\int_0^{2\pi}\int_0^{\pi/2}
+\left|\vec E_{ff}(r,\vartheta,\varphi)\right|^2
+r^2\sin\vartheta\,d\vartheta\,d\varphi,
+\label{eq:Prad_far}
+\end{equation}
+où l'intégration est restreinte au demi-espace $z>0$ à cause du baffle. La comparaison de \eqref{eq:Prad} et \eqref{eq:Prad_far} fournit une vérification indépendante du calcul du champ lointain.
+
+En pratique, on contrôle la convergence par l'erreur relative
+\begin{equation}
+\epsilon_P
+=
+\frac{\left|P_{inc}-P_{ref}-P_{rad}\right|}{P_{inc}}.
+\label{eq:erreur_puissance}
+\end{equation}
+Pour une résolution convergée, $\epsilon_P$ doit être inférieur à quelques $10^{-3}$, voire $10^{-4}$ lorsque les modes évanescents sont suffisamment nombreux. Un écart systématique révèle soit une troncature modale insuffisante, soit une erreur dans la matrice de rayonnement ou dans le raccordement.
+
+Si les parois du cornet ne sont pas parfaitement conductrices, il faut ajouter une puissance dissipée $P_{loss}$ et remplacer \eqref{eq:bilan_puissance} par $P_{inc}=P_{ref}+P_{rad}+P_{loss}$. Le formalisme reste inchangé ; seule la matrice S intérieure devient non unitaire.
+
+\begin{thebibliography}{9}
+
+\bibitem{love1901}
+A. E. H. Love,
+``The integration of the equations of propagation of electric waves,''
+\emph{Philosophical Transactions of the Royal Society of London. Series A},
+vol.~197, pp.~1--45, 1901.
+
+\bibitem{schelkunoff1936}
+S. A. Schelkunoff,
+``Some equivalence theorems of electromagnetics and their application to radiation problems,''
+\emph{Bell System Technical Journal},
+vol.~15, no.~1, pp.~92--112, 1936.
+
+\bibitem{harrington1961}
+R. F. Harrington,
+\emph{Time-Harmonic Electromagnetic Fields},
+McGraw-Hill, New York, 1961, chap.~3.
+
+\bibitem{balanis2016}
+C. A. Balanis,
+\emph{Antenna Theory: Analysis and Design},
+4th ed., Wiley, Hoboken, 2016, chap.~12.
+
+\end{thebibliography}
 
 \end{document}
