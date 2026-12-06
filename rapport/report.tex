@@ -6,6 +6,11 @@
 \usepackage{geometry}
 \usepackage{physics}
 \usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
 
 \geometry{hmargin=2.5cm,vmargin=3cm}
 
@@ -18,11 +23,137 @@
 \maketitle
 
 \begin{abstract}
-Ce rapport présente une formulation modale du calcul des champs électromagnétiques dans un guide d'onde circulaire, puis son extension aux discontinuités entre deux guides de rayons différents. Les modes TE et TM sont construits à partir des fonctions de Bessel, normalisés, et les conditions de continuité à l'interface sont projetées sur ces modes pour aboutir à une matrice de couplage. La matrice de répartition (matrice S) de l'interface est ensuite calculée, puis chaînée par le produit de Redheffer. Les conventions de signe, de normalisation et de propagation sont explicitées.
+Ce rapport présente une formulation modale du calcul des champs électromagnétiques dans un guide d'onde circulaire, puis son extension aux discontinuités entre deux guides de rayons différents. Les modes TE et TM sont construits à partir des fonctions de Bessel, normalisés, et les conditions de continuité à l'interface sont projetées sur ces modes pour aboutir à une matrice de couplage. La matrice de répartition (matrice S) de l'interface est ensuite calculée, puis chaînée par le produit de Redheffer. Le dernier chapitre étend cette formulation au rayonnement d'un cornet circulaire bafflé dans l'espace libre : l'intérieur modal est raccordé à une équation intégrale sur l'ouverture, résolue par une méthode des moments de Galerkin. Les conventions de signe, de normalisation et de propagation sont explicitées.
 \end{abstract}
 
 \tableofcontents
+
+% ==========================================================
+\chapter*{Notations et symboles}
+\addcontentsline{toc}{chapter}{Notations et symboles}
+% ==========================================================
+
+Ce chapitre rassemble les notations utilisées dans le rapport. Les vecteurs sont surmontés d'une flèche ($\vec E$) et les matrices sont en gras ($\mathbf S$). Les modes sont repérés par le multi-indice $q=(n,p,\mathrm{pol})$, où $n$ est l'ordre azimutal, $p$ l'ordre radial et $\mathrm{pol}\in\{\mathrm{TE},\mathrm{TM}\}$ la polarisation. Dans le chapitre 2, $m$ désigne le multi-indice des modes du guide 1 et $q$ celui des modes du guide 2. La table sera complétée au fur et à mesure de la rédaction du chapitre 4.
+
+\begin{longtable}{@{}l p{0.60\textwidth} l@{}}
+\toprule
+\textbf{Symbole} & \textbf{Signification} & \textbf{Unité}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbole} & \textbf{Signification} & \textbf{Unité}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+\multicolumn{3}{@{}l}{\textbf{\textit{Grandeurs fondamentales et milieu}}}\\
+\addlinespace
+$e^{i\omega t}$ & Convention temporelle ; ondes en $e^{-i\beta z}$ & --\\
+$\omega$ & Pulsation, $\omega=2\pi f$ & rad/s\\
+$f$ & Fréquence & Hz\\
+$\lambda$ & Longueur d'onde & m\\
+$\varepsilon$, $\mu$ & Permittivité et perméabilité du milieu & F/m, H/m\\
+$k$ & Nombre d'onde dans le milieu, $k=\omega\sqrt{\varepsilon\mu}$ & rad/m\\
+$k_0$ & Nombre d'onde de l'espace libre, $k_0=\omega\sqrt{\varepsilon_0\mu_0}$ & rad/m\\
+$\eta_0$ & Impédance d'onde de l'espace libre, $\eta_0=\sqrt{\mu_0/\varepsilon_0}$ & $\Omega$\\
+\addlinespace
+
+\multicolumn{3}{@{}l}{\textbf{\textit{Géométrie}}}\\
+\addlinespace
+$a$ & Rayon du guide 1 ; rayon du col (chap. 4) & m\\
+$b$ & Rayon du guide 2 ; rayon d'ouverture (chap. 4) & m\\
+$L$ & Longueur du cornet & m\\
+$r_h(z)$ & Profil intérieur du cornet, $r_h(-L)=a$, $r_h(0)=b$ & m\\
+$l_z$ & Longueur de la section droite de guide entre deux interfaces & m\\
+$S_1$, $S_2$ & Sections transverses des guides 1 et 2 & m$^2$\\
+$S_a$ & Surface (plan) d'ouverture du cornet & m$^2$\\
+$(r,\theta,z)$ & Coordonnées cylindriques d'axe $z$ & m, rad, m\\
+$\hat z$ & Vecteur unitaire de l'axe $z$ & --\\
+\addlinespace
+
+\multicolumn{3}{@{}l}{\textbf{\textit{Modes du guide circulaire}}}\\
+\addlinespace
+$n$, $p$ & Ordres azimutal et radial d'un mode & --\\
+$\mathrm{pol}$ & Polarisation, TE ou TM & --\\
+$q=(n,p,\mathrm{pol})$ & Multi-indice d'un mode du guide 2 ou du cornet & --\\
+$m=(n_m,p_m,\mathrm{pol}_m)$ & Multi-indice d'un mode du guide 1 & --\\
+$J_n$, $J'_n$ & Fonctions de Bessel $J_n$ et dérivée $J'_n$ & --\\
+$Y_n$ & Fonction de Neumann d'ordre $n$ & --\\
+$x_{np}$, $x'_{np}$ & Racines de $J_n$ (modes TM) et de $J'_n$ (modes TE) & --\\
+$k_{c,q}$ & Nombre d'onde transverse (coupure) du mode $q$ & rad/m\\
+$\beta_q$ & Constante de propagation guidée du mode $q$ & rad/m\\
+$\delta_z=\pm1$ & Sens de propagation ($+1$ vers $+z$, $-1$ vers $-z$) & --\\
+$\vec e_q$, $\vec h_q$ & Champs transverses modaux normés ; $\vec h_q=\hat z\times\vec e_q$ & m$^{-1}$\\
+$\widetilde{\vec e}_q$ & Profil modal non normalisé & --\\
+$N_q$ & Coefficient de normalisation du mode $q$ & --\\
+$\eta_n$ & Facteur azimutal ($\eta_0=2$, $\eta_n=1$ si $n>0$) & --\\
+$Y_q$ & Admittance modale du mode $q$ & S\\
+$E_0$ & Amplitude complexe du mode (forme compacte) & V\\
+\addlinespace
+
+\multicolumn{3}{@{}l}{\textbf{\textit{Ondes et matrices de répartition}}}\\
+\addlinespace
+$a_q^{\pm}$, $b_q^{\pm}$, $c_q^{\pm}$ & Amplitudes modales incidente ($+$) et réfléchie ($-$) & V\\
+$\mathbf a^{\pm}$, $\mathbf b^{\pm}$, $\mathbf c^{\pm}$ & Vecteurs des amplitudes modales & V\\
+$N_1$, $N_2$ & Nombres de modes retenus dans les guides 1 et 2 & --\\
+$N_a$ & Nombre de modes retenus à l'ouverture du cornet & --\\
+$M_{mq}$, $\mathbf M$ & Matrice de couplage modal entre les guides 1 et 2 & --\\
+$\mathbf Y^{(1)}$, $\mathbf Y^{(2)}$ & Matrices diagonales des admittances modales & S\\
+$\mathbf K$ & Matrice intermédiaire, $\mathbf K=\mathbf Y^{(1)}+\mathbf M\mathbf Y^{(2)}\mathbf M^{\top}$ & S\\
+$\mathbf S$, $\mathbf S_{ij}$ & Matrice de répartition d'une interface et ses blocs & --\\
+$\mathbf A$, $\mathbf B$ & Matrices S des interfaces A et B (chapitre 3) & --\\
+$\mathbf W$ & Matrice diagonale de propagation, $W_{qq}=e^{-i\beta_q l_z}$ & --\\
+$\mathbf I_{N_1}$, $\mathbf I_{N_2}$ & Matrices identité de taille $N_1$ et $N_2$ & --\\
+$\star$ & Produit étoile de Redheffer & --\\
+$\widetilde{\mathbf b}^{\pm}$ & Amplitudes après propagation vers l'interface voisine & V\\
+\addlinespace
+
+\multicolumn{3}{@{}l}{\textbf{\textit{Espace libre (chapitre 4)}}}\\
+\addlinespace
+$\vec E_a$ & Champ électrique tangentiel sur l'ouverture & V/m\\
+$V_q$, $\mathbf V$ & Coefficients et vecteur du champ d'ouverture & V\\
+$\vec M_s$, $\vec M_s^{eq}$ & Courants magnétiques équivalents (simple et doublé) & V/m\\
+$G_0$ & Fonction de Green scalaire de l'espace libre & m$^{-1}$\\
+$\overline{\overline{\mathbf G}}_{HM}$ & Fonction de Green dyadique donnant $\vec H$ à partir de $\vec M$ & --\\
+$\vec k_t$, $k_z$ & Vecteur d'onde transverse et composante axiale ($k_z^2+k_t^2=k_0^2$) & rad/m\\
+$\tilde{\vec e}_q$, $\tilde{\vec h}_q$ & Transformées de Fourier transverses des modes d'ouverture & --\\
+$\vec H^{fs}$ & Champ magnétique rayonné par l'ouverture dans l'espace libre & A/m\\
+$\vec H^{in}$ & Champ magnétique tangentiel côté intérieur à l'ouverture & A/m\\
+$\vec H^{inc}$ & Champ magnétique tangentiel incident à l'ouverture & A/m\\
+$\mathcal Y_{in}$, $\mathbf Y_{in}$ & Opérateur et matrice d'admittance d'entrée du cornet & S\\
+$\mathcal Y_{fs}$, $\mathbf Y^{fs}$ & Opérateur et matrice d'admittance de rayonnement & S\\
+$\mathbf S_{in}$ & Matrice S de l'intérieur du cornet & --\\
+$\vec E_{ff}$ & Champ électrique en zone lointaine & V/m\\
+$D$, $G$, $\eta_{rad}$ & Directivité, gain et rendement de rayonnement & --\\
+$\vartheta$, $\varphi$ & Angles d'observation (colatitude, azimut) & rad\\
+\end{longtable}
+
+\noindent\textit{Remarque.} En coordonnées cylindriques, $\theta$ désigne l'azimut. Pour éviter toute ambiguïté, les angles d'observation en zone lointaine sont notés $\vartheta$ (colatitude) et $\varphi$ (azimut).
+
 \newpage
+\section*{Acronymes}
+\addcontentsline{toc}{section}{Acronymes}
+
+\begin{longtable}{@{}l p{0.72\textwidth}@{}}
+\toprule
+\textbf{Acronyme} & \textbf{Signification}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Acronyme} & \textbf{Signification}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+TE & Transverse électrique ($E_z=0$)\\
+TM & Transverse magnétique ($H_z=0$)\\
+PEC & \textit{Perfect Electric Conductor} : conducteur électrique parfait\\
+MoM & \textit{Method of Moments} : méthode des moments\\
+GSM & \textit{Generalized Scattering Matrix} : matrice S généralisée\\
+fs & \textit{Free space} : espace libre\\
+ff & \textit{Far field} : champ lointain\\
+\end{longtable}
 
 % ==========================================================
 \chapter{Calcul des champs électromagnétiques dans un guide d'onde circulaire}
@@ -34,7 +165,7 @@ Les guides d'onde circulaires sont largement utilisés dans les systèmes hyperf
 
 Lorsqu'un guide est raccordé à un guide de rayon différent, la discontinuité de section couple les modes entre eux. La technique de raccordement de modes (\textit{mode matching}) permet de calculer la matrice de répartition de l'interface, puis de chaîner plusieurs interfaces à l'aide du produit de Redheffer.
 
-L'objectif de ce rapport est de construire pas à pas cette formulation : établissement des modes du guide circulaire, normalisation, projection des conditions de continuité, calcul de la matrice S d'une interface, puis prise en compte de la propagation entre interfaces.
+L'objectif de ce rapport est de construire pas à pas cette formulation : établissement des modes du guide circulaire, normalisation, projection des conditions de continuité, calcul de la matrice S d'une interface, puis prise en compte de la propagation entre interfaces. Le dernier chapitre étend l'analyse au rayonnement d'un cornet bafflé dans l'espace libre, en raccordant le modèle modal intérieur à une équation intégrale résolue par une méthode des moments.
 
 Partant des équations de Maxwell:
 
@@ -505,5 +636,555 @@ entre les interfaces A et B:
 \begin{equation}
  \widetilde{\mathbf{A}} = \begin{bmatrix} \mathbf{A}_{11} & \mathbf{A}_{12} \mathbf{W} \\ \mathbf{W} \mathbf{A}_{21} & \mathbf{W} \mathbf{A}_{22} \mathbf{W} \end{bmatrix}
 \end{equation}
+
+% ==========================================================
+\chapter{Rayonnement du cornet dans l'espace libre : raccordement modal--MoM}
+% ==========================================================
+
+Les chapitres précédents ont décrit la propagation dans un guide circulaire, puis le raccordement de deux guides de rayons différents. On aborde ici la dernière étape d'une antenne cornet : le passage du champ guidé au champ rayonné dans l'espace libre. Le cornet est supposé déboucher dans un plan métallique infini (le \emph{baffle}) percé de son ouverture. Cette idéalisation permet de remplacer le demi-espace extérieur par un problème équivalent en espace libre, tout en conservant une formulation intégrale sur l'ouverture. L'intérieur du cornet est décrit par la matrice S de la cascade du chapitre 3 ; l'extérieur par une équation intégrale dont l'inconnue est le champ électrique tangentiel d'ouverture. Le raccordement des deux descriptions fournit le champ d'ouverture, puis le champ lointain.
+
+\section{Position du problème et hypothèses}
+
+\subsection{Géométrie}
+
+On considère un cornet circulaire d'axe $z$, dont le col est situé en $z=-L$ et l'ouverture dans le plan $z=0$ (figure \ref{fig:horn_baffle}). Le col a pour rayon $a$ et l'ouverture pour rayon $b$, avec $a<b$. La paroi intérieure du cornet est décrite par un profil $r_h(z)$, tel que
+\begin{equation}
+r_h(-L)=a,
+\qquad
+r_h(0)=b.
+\label{eq:profil_cornet}
+\end{equation}
+Pour le calcul de l'intérieur, ce profil est approché par une succession de tronçons cylindriques : chaque jonction entre deux tronçons est traitée par la matrice S du chapitre 2, puis l'ensemble est chaîné par le produit de Redheffer du chapitre 3.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  % Axe
+  \draw[dashed] (-4.3,0) -- (4.3,0) node[right] {$z$};
+  % Parois du cornet
+  \draw[thick] (-3.2,0.9) -- (0,2.1);
+  \draw[thick] (-3.2,-0.9) -- (0,-2.1);
+  % Col
+  \draw[thick] (-3.2,-0.9) -- (-3.2,0.9);
+  % Baffle
+  \fill[pattern=north east lines,pattern color=gray!60] (0,2.1) rectangle (0.16,3.3);
+  \fill[pattern=north east lines,pattern color=gray!60] (0,-3.3) rectangle (0.16,-2.1);
+  \draw[thick] (0,2.1) -- (0,3.3);
+  \draw[thick] (0,-2.1) -- (0,-3.3);
+  % Ouverture
+  \draw[blue,very thick] (0,-2.1) -- (0,2.1);
+  % Champ d'ouverture
+  \foreach \y in {-1.7,-1.1,-0.5,0.1,0.7,1.3,1.9} {
+    \draw[->,blue] (0.05,\y) -- (0.45,\y);
+  }
+  % Rayonnement
+  \draw[->,blue] (1.2,0.25) -- (3.2,1.2);
+  \draw[->,blue] (1.2,-0.25) -- (3.2,-1.2);
+  \draw[->,blue] (1.2,0.6) -- (3.5,1.6);
+  % Labels
+  \node at (-1.55,0.45) {cornet};
+  \node at (2.45,2.35) {espace libre ($z>0$)};
+  \node[blue] at (0.35,-2.45) {$S_a$};
+  \node at (-0.95,2.95) {baffle PEC};
+  \draw[->] (-0.15,2.90) -- (0.02,2.75);
+  % Dimensions
+  \draw[<->] (-3.9,0) -- (-3.9,0.9) node[midway,left] {$a$};
+  \draw[<->] (0.85,0) -- (0.85,2.1) node[midway,right] {$b$};
+  \draw[<->] (-3.2,-2.6) -- (0,-2.6) node[midway,below] {$L$};
+\end{tikzpicture}
+\caption{Coupe du cornet circulaire bafflé. Le champ passe du guide intérieur à l'espace libre $z>0$ par l'ouverture $S_a$ ; le plan $z=0$ est un conducteur parfait hors de l'ouverture.}
+\label{fig:horn_baffle}
+\end{figure}
+
+L'espace est ainsi divisé en deux régions :
+\begin{itemize}
+  \item l'intérieur du cornet, $z<0$ et $r<r_h(z)$, où le champ est décrit par les modes du guide circulaire ;
+  \item le demi-espace extérieur $z>0$, rempli d'un milieu homogène, où le champ est rayonné.
+\end{itemize}
+Le plan $z=0$ est un conducteur électrique parfait (PEC) infini, sauf sur le disque d'ouverture
+\begin{equation}
+S_a=\left\{(r,\theta,0) : 0\le r\le b,\ 0\le\theta<2\pi\right\}.
+\label{eq:Sa}
+\end{equation}
+Ce plan constitue le baffle. Il est supposé infiniment mince.
+
+\subsection{Hypothèses}
+
+Le calcul repose sur les hypothèses suivantes.
+\begin{enumerate}
+  \item Les parois du cornet et le baffle sont des conducteurs électriques parfaits, sans épaisseur ni perte.
+  \item Le milieu est homogène, isotrope et sans perte. Pour alléger les notations, on suppose que le cornet et l'espace libre sont remplis du vide, de permittivité $\varepsilon_0$ et de perméabilité $\mu_0$ ; le formalisme reste valable pour un milieu diélectrique unique en remplaçant $\varepsilon_0,\mu_0$ par $\varepsilon,\mu$.
+  \item Le régime est harmonique, de convention temporelle $e^{i\omega t}$. Une onde se propageant vers $+z$ varie en $e^{-ik_0 z}$ dans l'espace libre et en $e^{-i\beta_q z}$ dans le guide.
+  \item Le champ est décomposé sur les modes TE et TM du guide circulaire. À l'ouverture, la série est tronquée à $N_a$ modes.
+  \item Le cornet est excité par une onde incidente venant du col, généralement le mode fondamental TE$_{11}$ ; l'excitation est décrite par le vecteur $\mathbf a^+$ au col. Aucune onde incidente ne vient de l'espace libre : il s'agit d'un problème de rayonnement.
+  \item Les courants sur la paroi extérieure du cornet sont négligés. Le baffle infini et l'ouverture constituent la seule discontinuité rayonnante.
+\end{enumerate}
+
+\subsection{Champ d'ouverture et inconnue du problème}
+
+Le champ électrique tangentiel au plan d'ouverture est la grandeur inconnue du raccordement. On le décompose sur les modes du guide circulaire de rayon $b$, pris à l'ouverture :
+\begin{equation}
+\vec E_a(r,\theta)=\sum_{q=1}^{N_a} V_q\,\vec e_q^{(a)}(r,\theta),
+\qquad (r,\theta)\in S_a,
+\label{eq:Ea_expansion}
+\end{equation}
+où les $\vec e_q^{(a)}$ sont les modes transverses normés sur $S_a$ :
+\begin{equation}
+\iint_{S_a}\vec e_p^{(a)}\cdot\vec e_q^{(a)}\,dS=\delta_{pq}.
+\label{eq:ortho_ouverture}
+\end{equation}
+Les coefficients $V_q$ sont complexes et rassemblés dans le vecteur
+\begin{equation}
+\mathbf V=\left(V_1,\dots,V_{N_a}\right)^{\top}.
+\label{eq:V_vecteur}
+\end{equation}
+Ils représentent la somme des ondes incidente et réfléchie à l'ouverture ; cette identification sera précisée lors du raccordement avec l'intérieur du cornet (section 4.6). Le champ $\vec E_a$ est tangent au plan $z=0$ ; hors de l'ouverture, la condition aux limites impose au contraire $\vec E_t=0$ sur le baffle.
+
+\section{Principe d'équivalence et courants équivalents}
+
+\subsection{Courant magnétique d'ouverture}
+
+Le principe d'équivalence permet de remplacer le champ sur une surface par des courants équivalents. On ferme l'ouverture $S_a$ par un conducteur électrique parfait et on représente le champ électrique qui y règne par un courant magnétique surfacique. En orientant la normale $\hat z$ de l'intérieur du cornet vers l'espace libre, ce courant s'écrit
+\begin{equation}
+\vec M_s(\vec r)=-\hat z\times\vec E_a(\vec r),
+\qquad \vec r\in S_a.
+\label{eq:Ms}
+\end{equation}
+En composantes cylindriques, avec $\vec E_a=E_{a,r}\,\hat r+E_{a,\theta}\,\hat\theta$, on obtient
+\begin{equation}
+\vec M_s=E_{a,\theta}\,\hat r-E_{a,r}\,\hat\theta.
+\label{eq:Ms_composantes}
+\end{equation}
+Le courant $\vec M_s$ est donc tangent à l'ouverture. Il rayonne le champ électromagnétique dans le demi-espace $z>0$ et permet de satisfaire la condition aux limites sur le baffle, où le champ électrique tangentiel doit s'annuler.
+
+\subsection{Baffle PEC et théorie des images}
+
+Le baffle impose $\vec E_t=0$ dans le plan $z=0$ hors de l'ouverture. Cette condition peut être prise en compte par la théorie des images. Pour un courant magnétique tangentiel à un plan conducteur parfait, l'image est de \emph{même sens}, contrairement à un courant électrique tangentiel, dont l'image est opposée. Dans le demi-espace $z>0$, le champ est donc celui du courant réel $\vec M_s$ et de son image, soit un courant équivalent doublé :
+\begin{equation}
+\vec M_s^{eq}(\vec r)=-2\,\hat z\times\vec E_a(\vec r)
+=2\,\vec M_s(\vec r),
+\qquad \vec r\in S_a.
+\label{eq:Ms_eq}
+\end{equation}
+La figure \ref{fig:images} illustre le passage du problème réel au problème équivalent. Le courant magnétique doublé rayonne en espace libre et reproduit, dans $z>0$, le champ du problème avec baffle.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  % (a) Problème réel
+  \begin{scope}
+    \draw[dashed] (-0.6,0) -- (4.1,0) node[right] {$z$};
+    \fill[pattern=north east lines,pattern color=gray!60] (0,1) rectangle (0.14,2.5);
+    \fill[pattern=north east lines,pattern color=gray!60] (0,-2.5) rectangle (0.14,-1);
+    \draw[thick] (0,1) -- (0,2.5);
+    \draw[thick] (0,-1) -- (0,-2.5);
+    \draw[blue,very thick] (0,-1) -- (0,1);
+    \foreach \y in {-0.75,-0.25,0.25,0.75} {
+      \draw[->,blue,thick] (0.06,\y) -- (0.06,\y+0.28);
+    }
+    \node[blue] at (0.55,0.75) {$\vec M_s$};
+    \node at (2.75,1.55) {espace libre};
+    \node at (1.15,2.85) {baffle PEC};
+    \draw[->] (0.45,2.72) -- (0.10,2.35);
+    \node at (0.45,-1.45) {$S_a$};
+    \node at (2.0,-2.95) {(a) Problème réel};
+  \end{scope}
+  % (b) Problème équivalent
+  \begin{scope}[xshift=8.2cm]
+    \draw[dashed] (-0.6,0) -- (4.1,0) node[right] {$z$};
+    \draw[blue,very thick] (0,-1) -- (0,1);
+    \foreach \y in {-0.75,-0.25,0.25,0.75} {
+      \draw[->,blue,thick] (0.04,\y) -- (0.04,\y+0.28);
+      \draw[->,blue,thick] (0.18,\y) -- (0.18,\y+0.28);
+    }
+    \node[blue] at (0.75,0.75) {$2\vec M_s$};
+    \node at (2.75,1.55) {espace libre};
+    \node at (2.0,-2.95) {(b) Problème équivalent};
+  \end{scope}
+\end{tikzpicture}
+\caption{Principe des images pour une ouverture bafflée. (a) Le baffle impose $\vec E_t=0$ hors de $S_a$. (b) Le courant magnétique est doublé et rayonne en espace libre.}
+\label{fig:images}
+\end{figure}
+
+\subsection{Problème équivalent}
+
+Le problème extérieur se ramène ainsi au rayonnement, dans l'espace libre tout entier, du courant magnétique $\vec M_s^{eq}$ porté par l'ouverture. Trois remarques précisent le statut de ce problème équivalent.
+\begin{enumerate}
+  \item La condition $\vec E_t=0$ sur le baffle est satisfaite par construction, puisque le courant doublé et son image réalisent le plan conducteur.
+  \item Aucun courant électrique équivalent n'est nécessaire. Sur l'ouverture, le courant électrique $\vec J_s=\hat z\times\vec H_a$ aurait une image de sens opposé dans le plan conducteur ; les deux contributions s'annulent. Seul le courant magnétique subsiste, avec un facteur deux.
+  \item Le problème équivalent ne décrit que le demi-espace $z>0$. L'intérieur du cornet, $z<0$, reste décrit par le modèle modal du chapitre 3, et le couplage entre les deux régions sera imposé par la continuité du champ magnétique tangentiel sur $S_a$ (section \ref{sec:equation_integrale}).
+\end{enumerate}
+
+\paragraph{Remarque.} Le facteur deux est essentiel : l'oublier diviserait par deux le champ rayonné et par quatre la puissance rayonnée. Le signe de $\vec M_s$ dépend de l'orientation choisie pour $\hat z$ ; avec la normale orientée de l'intérieur vers l'extérieur, on a bien $\vec M_s=-\hat z\times\vec E_a$. Si le champ d'ouverture est polarisé selon $\hat x$, le courant magnétique est polarisé selon $\hat y$, ce qui traduit la rotation d'un quart de tour entre $\vec E_a$ et $\vec M_s$.
+
+\section{Équation intégrale de raccordement}
+\label{sec:equation_integrale}
+
+Le champ dans l'espace libre est entièrement déterminé par le courant magnétique équivalent $\vec M_s^{eq}$ sur l'ouverture. Le champ dans l'intérieur est déterminé par le modèle modal et l'admittance d'entrée du cornet. Les deux descriptions sont raccordées en imposant la continuité du champ magnétique tangentiel sur $S_a$.
+
+\subsection{Fonction de Green et champ rayonné}
+
+Dans l'espace libre, la fonction de Green scalaire tridimensionnelle s'écrit
+\begin{equation}
+G_0(\vec r,\vec r')=\frac{e^{-ik_0R}}{4\pi R},
+\qquad
+R=\left|\vec r-\vec r'\right|.
+\label{eq:Green}
+\end{equation}
+Le potentiel vecteur magnétique associé à la distribution de courant magnétique est
+\begin{equation}
+\vec F(\vec r)=\int_{S_a}\vec M_s^{eq}(\vec r')\,
+G_0(\vec r,\vec r')\,dS',
+\label{eq:F}
+\end{equation}
+et les champs rayonnés s'en déduisent par
+\begin{equation}
+\vec E^{fs}(\vec r)=-\nabla\times\vec F(\vec r),
+\qquad
+\vec H^{fs}(\vec r)=\frac{1}{i\omega\mu_0}
+\left(k_0^2+\nabla\nabla\cdot\right)\vec F(\vec r).
+\label{eq:Efs_Hfs}
+\end{equation}
+En reportant l'expression \eqref{eq:Ms_eq} de $\vec M_s^{eq}$, on obtient directement
+\begin{equation}
+\vec E^{fs}(\vec r)=2\,\nabla\times\int_{S_a}
+\hat z\times\vec E_a(\vec r')\,
+G_0(\vec r,\vec r')\,dS',
+\label{eq:Efs_Ea}
+\end{equation}
+\begin{equation}
+\vec H^{fs}(\vec r)=-\frac{2}{i\omega\mu_0}
+\left(k_0^2+\nabla\nabla\cdot\right)\int_{S_a}
+\hat z\times\vec E_a(\vec r')\,
+G_0(\vec r,\vec r')\,dS'.
+\label{eq:Hfs_Ea}
+\end{equation}
+Ces expressions sont linéaires en $\vec E_a$. On note $\mathcal Y_{fs}$ l'opérateur intégral défini par
+\begin{equation}
+\vec H_t^{fs}\big|_{S_a}=\mathcal Y_{fs}\vec E_a,
+\label{eq:Yfs_operateur}
+\end{equation}
+où la composante tangentielle est prise sur l'ouverture et où le signe ainsi que le facteur deux de $\vec M_s^{eq}$ sont inclus dans $\mathcal Y_{fs}$. Le noyau de $\mathcal Y_{fs}$ est singulier lorsque $\vec r\to\vec r'$ ; son traitement est reporté à la section 4.5.
+
+\subsection{Champ magnétique côté intérieur}
+
+Le champ magnétique tangentiel à l'ouverture, vu de l'intérieur du cornet, s'écrit
+\begin{equation}
+\vec H_t^{in}=2\vec H_t^{inc}-\mathcal Y_{in}\vec E_a,
+\label{eq:Hin}
+\end{equation}
+où $\mathcal Y_{in}$ est l'opérateur d'admittance d'entrée du cornet vu de l'ouverture, avec le col terminé sur son impédance caractéristique, et $\vec H_t^{inc}$ le champ magnétique tangentiel incident associé à l'onde venant du col. Le facteur deux traduit la superposition de l'onde incidente et de l'onde réfléchie par le court-circuit de l'ouverture dans le problème auxiliaire. L'opérateur $\mathcal Y_{in}$ est représenté par une matrice dans la base des modes d'ouverture ; sa matrice sera construite à partir de la matrice S intérieure en section 4.6.
+
+\subsection{Continuité du champ magnétique tangentiel}
+
+Sur l'ouverture, le champ électrique tangentiel est continu par construction : il vaut $\vec E_a$ des deux côtés. Il reste à imposer la continuité du champ magnétique tangentiel :
+\begin{equation}
+\hat z\times\left[\vec H_t^{in}-\vec H_t^{fs}\right]=0
+\qquad\text{sur }S_a.
+\label{eq:continuite_H}
+\end{equation}
+Les deux champs sont évalués sur $S_a$ et orientés selon la même normale $+\hat z$, de l'intérieur vers l'extérieur. La continuité de $\vec E_t$ étant déjà assurée par l'utilisation du même champ d'ouverture dans les deux régions, l'équation \eqref{eq:continuite_H} constitue la condition de raccordement complète.
+
+\subsection{Forme opératorielle}
+
+En reportant \eqref{eq:Hin} et \eqref{eq:Yfs_operateur} dans \eqref{eq:continuite_H}, on obtient
+\begin{equation}
+\left(\mathcal Y_{in}+\mathcal Y_{fs}\right)\vec E_a
+=2\vec H_t^{inc}
+\qquad\text{sur }S_a.
+\label{eq:eq_integrale}
+\end{equation}
+L'équation \eqref{eq:eq_integrale} est l'équation intégrale de raccordement. C'est une équation de seconde espèce : l'inconnue $\vec E_a$ apparaît à la fois dans le terme local $\mathcal Y_{in}\vec E_a$ et sous l'intégrale de $\mathcal Y_{fs}\vec E_a$. L'opérateur $\mathcal Y_{in}$ est représenté par une matrice dans la base des modes d'ouverture, tandis que $\mathcal Y_{fs}$ est un opérateur intégral dont le noyau est régularisé par extraction de la singularité. La section 4.4 discrétise cette équation par une méthode de Galerkin modale ; la section 4.6 exprimera $\mathcal Y_{in}$ et $\vec H_t^{inc}$ à partir de la matrice S de l'intérieur du cornet.
+
+\paragraph{Remarque.} Le signe de $\mathcal Y_{fs}$ est fixé par la convention \eqref{eq:Ms} pour $\vec M_s$ et par l'orientation de $\hat z$. Avec la normale orientée de l'intérieur vers l'extérieur, le courant équivalent est $-\hat z\times\vec E_a$ et l'admittance de rayonnement s'ajoute à l'admittance d'entrée dans \eqref{eq:eq_integrale}. Une orientation opposée de $\hat z$ conduit à la même équation après changement simultané des signes des champs tangentiels et des admittances.
+
+\section{Discrétisation par méthode des moments}
+\label{sec:mom}
+
+L'équation intégrale \eqref{eq:eq_integrale} est résolue par une méthode de Galerkin modale : le champ d'ouverture est développé sur les modes du guide circulaire de rayon $b$, et la condition de continuité du champ magnétique est projetée sur les modes magnétiques associés. Cette approche conserve la structure modale du problème et permet de réutiliser directement les matrices de répartition du chapitre 3.
+
+\subsection{Base modale et fonctions de test}
+
+Le champ électrique tangentiel d'ouverture est développé sur les $N_a$ modes retenus du guide de rayon $b$ :
+\begin{equation}
+\vec E_a(r,\theta)=\sum_{q=1}^{N_a}V_q\,\vec e_q^{(a)}(r,\theta),
+\qquad
+\iint_{S_a}\vec e_p^{(a)}\cdot\vec e_q^{(a)}\,dS=\delta_{pq}.
+\label{eq:Ea_developpement}
+\end{equation}
+Les modes magnétiques associés sont définis par
+\begin{equation}
+\vec h_q^{(a)}=\hat z\times\vec e_q^{(a)},
+\qquad
+\iint_{S_a}\vec h_p^{(a)}\cdot\vec h_q^{(a)}\,dS=\delta_{pq}.
+\label{eq:hq_a}
+\end{equation}
+L'orthonormalité des $\vec h_q^{(a)}$ résulte de celle des $\vec e_q^{(a)}$ et de l'invariance de la norme par la rotation de $\pi/2$ autour de $\hat z$ qui définit $\vec h_q^{(a)}$. Les $\vec h_p^{(a)}$ servent de fonctions de test pour l'équation magnétique \eqref{eq:eq_integrale}. Ce choix est le dual du choix usuel qui consiste à tester l'équation électrique par les $\vec e_p^{(a)}$ ; il est cohérent avec la projection \eqref{eq:modal_H} du chapitre 2 et rend la matrice d'admittance diagonale dans le cas d'un guide uniforme.
+
+\subsection{Projection de Galerkin}
+
+On projette l'équation \eqref{eq:eq_integrale} sur chaque fonction de test $\vec h_p^{(a)}$ :
+\begin{equation}
+\iint_{S_a}\vec h_p^{(a)}\cdot
+\left[\left(\mathcal Y_{in}+\mathcal Y_{fs}\right)\vec E_a
+-2\vec H_t^{inc}\right]dS=0,
+\qquad p=1,\dots,N_a.
+\label{eq:projection}
+\end{equation}
+En utilisant le développement \eqref{eq:Ea_developpement} et la linéarité des opérateurs, on obtient le système
+\begin{equation}
+\sum_{q=1}^{N_a}\left(Y^{in}_{pq}+Y^{fs}_{pq}\right)V_q
+=2H^{inc}_p,
+\qquad p=1,\dots,N_a,
+\label{eq:systeme_indices}
+\end{equation}
+avec
+\begin{align}
+Y^{in}_{pq}&=\iint_{S_a}\vec h_p^{(a)}\cdot
+\mathcal Y_{in}\vec e_q^{(a)}\,dS,
+\label{eq:Yin_pq}\\
+Y^{fs}_{pq}&=\iint_{S_a}\vec h_p^{(a)}\cdot
+\mathcal Y_{fs}\vec e_q^{(a)}\,dS,
+\label{eq:Yfs_pq}\\
+H^{inc}_p&=\iint_{S_a}\vec h_p^{(a)}\cdot
+\vec H_t^{inc}\,dS.
+\label{eq:Hinc_p}
+\end{align}
+La matrice $\mathbf Y_{in}$ représente l'admittance d'entrée du cornet projetée sur les modes d'ouverture ; elle est construite à partir de la matrice S intérieure en section 4.6. La matrice $\mathbf Y^{fs}$ est l'admittance de rayonnement de l'espace libre, étudiée en section 4.5. Le vecteur $\mathbf H^{inc}$ contient les projections du champ magnétique incident.
+
+\subsection{Système matriciel}
+
+Sous forme matricielle, le système \eqref{eq:systeme_indices} s'écrit
+\begin{equation}
+\boxed{\left(\mathbf Y_{in}+\mathbf Y^{fs}\right)\mathbf V
+=2\mathbf H^{inc}}
+\label{eq:systeme_matriciel}
+\end{equation}
+où $\mathbf V=(V_1,\dots,V_{N_a})^{\top}$, $\mathbf H^{inc}=(H^{inc}_1,\dots,H^{inc}_{N_a})^{\top}$, et où $\mathbf Y_{in}$ et $\mathbf Y^{fs}$ sont des matrices $N_a\times N_a$. Le système est carré et de taille $N_a$ ; il se résout par inversion directe ou par décomposition LU.
+
+La matrice $\mathbf Y^{fs}$ est dense : chacun de ses éléments fait intervenir une double intégrale sur $S_a$ et le noyau de Green de l'espace libre. La matrice $\mathbf Y_{in}$, issue de la cascade de sections du chapitre 3, est également pleine à l'intérieur de chaque bloc azimutal, car les discontinuités du cornet couplent les modes radiaux. La structure en blocs décrite ci-dessous permet néanmoins de réduire fortement la taille des systèmes à inverser. La taille $N_a$ doit être choisie de manière à représenter correctement le champ d'ouverture, y compris sa partie réactive portée par les modes évanescents.
+
+\subsection{Découplage par ordre azimutal et polarisation}
+
+Le cornet, l'ouverture et le baffle sont de révolution autour de l'axe $z$. La fonction de Green de l'espace libre ne dépend que de la distance $|\vec r-\vec r'|$, donc de $\cos(\theta-\theta')$ et des rayons. Il en résulte que les éléments de matrice $Y^{fs}_{pq}$ sont nuls lorsque les ordres azimutaux des modes $p$ et $q$ diffèrent. Le même argument s'applique à $\mathbf Y_{in}$, construit à partir d'une cascade de sections circulaires concentriques.
+
+La matrice globale se décompose donc en blocs diagonaux par ordre azimutal $n$ :
+\begin{equation}
+\mathbf Y_{in}+\mathbf Y^{fs}
+=\bigoplus_{n=0}^{n_{\max}}\left(\mathbf Y_{in}^{(n)}+\mathbf Y^{fs,(n)}\right),
+\label{eq:blocs_n}
+\end{equation}
+où $n_{\max}$ est l'ordre azimutal maximal retenu, et le système \eqref{eq:systeme_matriciel} se résout séparément dans chaque bloc. Pour $n>0$, les polarisations en $\cos(n\theta)$ et $\sin(n\theta)$ sont dégénérées et découplées ; pour $n=0$, seule la polarisation axisymétrique existe. À l'intérieur d'un bloc $n$ donné, les modes TE et TM de même ordre azimutal restent couplés par $\mathbf Y^{fs}$ et par les discontinuités du cornet : le bloc contient donc l'ensemble des modes radiaux TE et TM retenus pour cet ordre.
+
+Pour une excitation par le mode fondamental TE$_{11}$ au col, seule la polarisation $\cos\theta$ (ou $\sin\theta$, selon l'orientation de la source) du bloc $n=1$ est excitée. La résolution se réduit alors à un système dont la taille est égale au nombre de modes radiaux TE et TM retenus pour $n=1$, ce qui représente l'essentiel du coût numérique. Les autres blocs ne sont excités que si le champ incident au col contient les ordres correspondants, ce qui n'est pas le cas pour une excitation monomodale.
+
+\subsection{Reconstruction des ondes d'ouverture et réflexion au col}
+
+La solution $\mathbf V$ donne le champ électrique total sur l'ouverture, mais ne distingue pas les ondes entrante et sortante. En notant $\mathbf c^{+}$ l'onde quittant le cornet par l'ouverture (se propageant vers $+z$) et $\mathbf c^{-}$ l'onde incidente sur le cornet depuis l'ouverture (se propageant vers $-z$), on a
+\begin{equation}
+\mathbf V=\mathbf c^{+}+\mathbf c^{-},
+\label{eq:V_c}
+\end{equation}
+conformément à la convention du chapitre 3. La relation entre $\mathbf c^{+}$ et $\mathbf c^{-}$ est donnée par la matrice S intérieure :
+\begin{equation}
+\begin{bmatrix}\mathbf a^{-}\\ \mathbf c^{+}\end{bmatrix}
+=
+\begin{bmatrix}\mathbf S_{in,11}&\mathbf S_{in,12}\\
+\mathbf S_{in,21}&\mathbf S_{in,22}\end{bmatrix}
+\begin{bmatrix}\mathbf a^{+}\\ \mathbf c^{-}\end{bmatrix},
+\label{eq:S_in_global}
+\end{equation}
+où $\mathbf a^{+}$ et $\mathbf a^{-}$ sont les ondes incidente et réfléchie au col. En éliminant $\mathbf c^{+}$ à l'aide de \eqref{eq:V_c}, on obtient
+\begin{equation}
+\mathbf c^{-}=\left(\mathbf I+\mathbf S_{in,22}\right)^{-1}
+\left(\mathbf V-\mathbf S_{in,21}\mathbf a^{+}\right),
+\qquad
+\mathbf c^{+}=\mathbf V-\mathbf c^{-},
+\label{eq:c_pm}
+\end{equation}
+puis la réflexion au col
+\begin{equation}
+\mathbf a^{-}=\mathbf S_{in,11}\mathbf a^{+}
++\mathbf S_{in,12}\mathbf c^{-}.
+\label{eq:a_moins}
+\end{equation}
+Le coefficient de réflexion au col, rapporté à l'onde incidente $\mathbf a^{+}$, s'obtient donc après résolution du système \eqref{eq:systeme_matriciel}. Les expressions explicites de $\mathbf S_{in}$ et de $\mathbf H^{inc}$ sont données en section 4.6.
+
+\section{Calcul de la matrice d'admittance de rayonnement}
+\label{sec:yfs}
+
+La matrice $\mathbf Y^{fs}$ est le seul terme du système \eqref{eq:systeme_matriciel} qui dépend de l'espace libre. Elle se calcule à partir du courant magnétique équivalent et de la fonction de Green de l'espace libre. On en donne d'abord la représentation intégrale, puis sa forme spectrale, le traitement de la singularité, les propriétés de symétrie et de passivité, et enfin les principes de la mise en œuvre numérique.
+
+\subsection{Représentation intégrale}
+
+Le champ magnétique rayonné par une distribution de courant magnétique $\vec M_s^{eq}$ sur $S_a$ s'écrit
+\begin{equation}
+\vec H^{fs}(\vec r)=\iint_{S_a}
+\overline{\overline{\mathbf G}}_{HM}(\vec r,\vec r')\cdot
+\vec M_s^{eq}(\vec r')\,dS',
+\label{eq:Hfs_G}
+\end{equation}
+où la fonction de Green dyadique donnant $\vec H$ à partir de $\vec M$ vaut
+\begin{equation}
+\overline{\overline{\mathbf G}}_{HM}(\vec r,\vec r')
+=\frac{1}{i\omega\mu_0}
+\left(k_0^2\,\overline{\overline{\mathbf I}}+\nabla\nabla\right)
+G_0(\vec r,\vec r').
+\label{eq:G_HM}
+\end{equation}
+En reportant $\vec M_s^{eq}=-2\hat z\times\vec E_a$ et la définition \eqref{eq:Yfs_pq} de $Y^{fs}_{pq}$, on obtient
+\begin{equation}
+Y^{fs}_{pq}=-2\iint_{S_a}\!\iint_{S_a}
+\vec h_p^{(a)}(\vec r)\cdot
+\overline{\overline{\mathbf G}}_{HM}(\vec r,\vec r')\cdot
+\left[\hat z\times\vec e_q^{(a)}(\vec r')\right]
+\,dS'\,dS.
+\label{eq:Yfs_integrale}
+\end{equation}
+Le noyau de \eqref{eq:Yfs_integrale} est singulier lorsque $\vec r\to\vec r'$ : le terme le plus singulier de $\overline{\overline{\mathbf G}}_{HM}$ se comporte comme $1/R^3$, où $R=|\vec r-\vec r'|$. L'intégrale \eqref{eq:Yfs_integrale} est donc entendue comme une partie finie, et sa régularisation est discutée en section 4.5.3.
+
+\subsection{Représentation spectrale}
+
+La fonction de Green scalaire admet la représentation de Weyl
+\begin{equation}
+G_0(\vec r,\vec r')=\frac{-i}{8\pi^2}
+\iint_{\mathbb R^2}\frac{1}{k_z}
+e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}
+e^{-ik_z|z-z'|}\,d^2k_t,
+\label{eq:Weyl}
+\end{equation}
+avec $\vec k_t=k_x\hat x+k_y\hat y$, $k_t=|\vec k_t|$ et
+\begin{equation}
+k_z=\sqrt{k_0^2-k_t^2},
+\label{eq:kz}
+\end{equation}
+la détermination étant choisie de sorte que $\mathrm{Im}\,k_z\le0$ : $k_z$ est réel pour $k_t<k_0$ (spectre propagatif) et vaut $-i\sqrt{k_t^2-k_0^2}$ pour $k_t>k_0$ (spectre évanescent), ce qui assure la décroissance de $e^{-ik_z z}$ dans le demi-espace $z>0$.
+
+En reportant \eqref{eq:Weyl} dans \eqref{eq:G_HM} et en évaluant les dérivées sur le plan de l'ouverture, le bloc tangentiel de la fonction de Green, dans le domaine spectral, fait apparaître le tenseur
+\begin{equation}
+\mathbf D_t(\vec k_t)=k_0^2\,\mathbf I_t-\vec k_t\otimes\vec k_t,
+\label{eq:Dt}
+\end{equation}
+où $\mathbf I_t=\hat x\hat x+\hat y\hat y$ est le projecteur tangentiel. La matrice d'admittance devient
+\begin{equation}
+Y^{fs}_{pq}=\frac{1}{4\pi^2\omega\mu_0}
+\iint_{\mathbb R^2}\frac{d^2k_t}{k_z}\,
+\tilde{\vec h}_p^{(a)}(-\vec k_t)\cdot
+\mathbf D_t(\vec k_t)\cdot
+\left[\hat z\times\tilde{\vec e}_q^{(a)}(\vec k_t)\right],
+\label{eq:Yfs_spectrale}
+\end{equation}
+où la transformée de Fourier transverse d'un champ d'ouverture est définie par
+\begin{equation}
+\tilde{\vec f}(\vec k_t)
+=\iint_{S_a}\vec f(\vec\rho)\,e^{-i\vec k_t\cdot\vec\rho}\,dS.
+\label{eq:TF_transverse}
+\end{equation}
+Pour les modes réels utilisés dans ce rapport, $\tilde{\vec h}_p^{(a)}(-\vec k_t)=\tilde{\vec h}_p^{(a)*}(\vec k_t)$ ; la formule \eqref{eq:Yfs_spectrale} peut donc aussi s'écrire avec le conjugué de la transformée du mode de test. La présence de $-\vec k_t$ dans le premier facteur et de $\vec k_t$ dans le second est la trace du changement de variable effectué pour faire apparaître la transformée du mode de test.
+La formule \eqref{eq:Yfs_spectrale} est exacte. Elle montre que $\mathbf Y^{fs}$ est une superposition de contributions planes, chaque composante spectrale $\vec k_t$ apportant la contribution $\mathbf D_t/k_z$.
+
+Le tenseur $\mathbf D_t$ se décompose en deux termes de nature différente :
+\begin{equation}
+\mathbf D_t=k_z^2\,\mathbf I_t
++k_t^2\left(\mathbf I_t-\hat{\vec k}_t\otimes\hat{\vec k}_t\right),
+\qquad
+\hat{\vec k}_t=\frac{\vec k_t}{k_t}.
+\label{eq:Dt_decomp}
+\end{equation}
+Le premier terme est isotrope et subsiste à l'incidence normale $k_t=0$ ; il décrit la partie du champ magnétique parallèle au courant magnétique. Le second est polarisé perpendiculairement à $\vec k_t$ et s'annule à l'incidence normale ; il porte la contribution de type TM, responsable du couplage entre modes TE et TM de même ordre azimutal.
+
+En coordonnées polaires $\vec k_t=k_t(\cos\psi\,\hat x+\sin\psi\,\hat y)$, l'élément de surface spectrale vaut $d^2k_t=k_t\,dk_t\,d\psi$. L'expansion de Jacobi--Anger
+\begin{equation}
+e^{-ik_t r\cos(\theta-\psi)}
+=\sum_{m=-\infty}^{\infty}(-i)^mJ_m(k_t r)\,e^{im(\theta-\psi)}
+\label{eq:Jacobi_Anger}
+\end{equation}
+montre que l'intégration sur $\theta$ sélectionne les ordres $m=\pm n$ pour un mode d'ordre azimutal $n$. Il en résulte la règle de sélection
+\begin{equation}
+Y^{fs}_{pq}=0
+\qquad\text{si }n_p\ne n_q,
+\label{eq:selection_n}
+\end{equation}
+déjà utilisée en section 4.4.4. Après intégration sur $\psi$, il reste une intégrale radiale unidimensionnelle
+\begin{equation}
+Y^{fs}_{pq}=\frac{\delta_{n_p n_q}}{2\pi\omega\mu_0}
+\int_0^\infty\frac{k_t\,dk_t}{k_z}\,
+\mathcal K_{pq}(k_t),
+\label{eq:Yfs_1D}
+\end{equation}
+avec
+\begin{equation}
+\mathcal K_{pq}(k_t)=\frac{1}{2\pi}\int_0^{2\pi}d\psi\,
+\tilde{\vec h}_p^{(a)}(-\vec k_t)\cdot
+\mathbf D_t(\vec k_t)\cdot
+\left[\hat z\times\tilde{\vec e}_q^{(a)}(\vec k_t)\right].
+\label{eq:Kpq}
+\end{equation}
+La quantité $\mathcal K_{pq}(k_t)$ est donc une forme bilinéaire explicite des transformées modales, dans laquelle $\vec k_t=k_t(\cos\psi\,\hat x+\sin\psi\,\hat y)$. Les composantes modales s'expriment au moyen des transformées de Hankel
+\begin{equation}
+\mathcal H_n[f](k_t)=\int_0^b f(r)\,J_n(k_t r)\,r\,dr,
+\label{eq:Hankel}
+\end{equation}
+et de leurs dérivées ; les relations de récurrence sur les fonctions de Bessel permettent de ramener $\mathcal K_{pq}$ à des combinaisons de $\mathcal H_n$ et de $J_n'$. La structure \eqref{eq:Yfs_1D} est celle qui est effectivement implémentée : une intégrale sur $k_t$, pour chaque couple de modes d'un même bloc azimutal.
+
+\subsection{Singularité et régularisation}
+
+Pour $k_t\to\infty$, $k_z\simeq-ik_t$ et le noyau spectral se comporte comme
+\begin{equation}
+\frac{\mathbf D_t}{k_z}
+=-ik_t\,\hat{\vec k}_t\otimes\hat{\vec k}_t
++\frac{ik_0^2}{k_t}
+\left(\mathbf I_t-\frac12\,\hat{\vec k}_t\otimes\hat{\vec k}_t\right)
++O\!\left(k_t^{-3}\right).
+\label{eq:asymptotique}
+\end{equation}
+Le premier terme produit une divergence quadratique et le second une divergence logarithmique dans l'intégrale \eqref{eq:Yfs_1D}. Ces termes sont indépendants de l'ouverture et correspondent à la partie statique du noyau, c'est-à-dire au comportement $1/R^3$ de la fonction de Green au voisinage de $\vec r=\vec r'$. Ils sont purement imaginaires : la partie divergente ne concerne donc que la susceptance (partie réactive), tandis que la conductance de rayonnement, portée par le spectre propagatif $k_t<k_0$, est finie.
+
+La régularisation consiste à retrancher ces termes asymptotiques dans l'intégrale spectrale et à ajouter leur contribution, calculée une fois pour toutes dans le domaine spatial. Après soustraction, l'intégrande décroît comme $k_t^{-3}$ (soit $k_t^{-2}$ après multiplication par $k_t\,dk_t$), et l'intégrale sur $k_t$ converge. Pour les termes diagonaux $p=q$, la contribution statique est évaluée au sens de la partie finie de Hadamard ; pour les termes hors diagonale, elle est régulière car $\vec r\ne\vec r'$ sur le support des modes. En pratique, on peut également calculer la partie statique par une quadrature adaptée en coordonnées polaires, en isolant le voisinage de $R=0$.
+
+\paragraph{Remarque.} La séparation entre partie propagative et partie évanescente est utile numériquement. La partie propagative $0\le k_t\le k_0$ donne directement $\mathrm{Re}(\mathbf Y^{fs})$ et ne nécessite aucune régularisation. La partie évanescente $k_t>k_0$ est purement imaginaire et porte la réactance de l'ouverture ; c'est elle qui requiert l'extraction de la singularité.
+
+\subsection{Symétrie, réciprocité et passivité}
+
+La fonction de Green de l'espace libre vérifie la relation de réciprocité
+\begin{equation}
+\overline{\overline{\mathbf G}}_{HM}(\vec r,\vec r')
+=\overline{\overline{\mathbf G}}_{HM}^{\top}(\vec r',\vec r).
+\label{eq:reciprocite_G}
+\end{equation}
+En reportant cette relation dans \eqref{eq:Yfs_integrale} et en utilisant l'orthonormalité des modes, on obtient la symétrie de la matrice d'admittance :
+\begin{equation}
+Y^{fs}_{pq}=Y^{fs}_{qp},
+\qquad\text{soit}\qquad
+\mathbf Y^{fs}=\left(\mathbf Y^{fs}\right)^{\top}.
+\label{eq:Yfs_symetrie}
+\end{equation}
+La matrice $\mathbf Y^{fs}$ est donc complexe symétrique, et non hermitienne : sa partie imaginaire représente la réactance de l'ouverture.
+
+La puissance rayonnée dans le demi-espace $z>0$ s'écrit
+\begin{equation}
+P_{rad}=\frac12\,\mathrm{Re}\left(\mathbf V^{\dagger}\mathbf Y^{fs}\mathbf V\right)
+=\frac12\,\mathbf V^{\dagger}\,\mathrm{Re}\!\left(\mathbf Y^{fs}\right)\mathbf V.
+\label{eq:Prad_Yfs}
+\end{equation}
+La passivité de l'espace libre impose $P_{rad}\ge0$ pour tout champ d'ouverture, d'où
+\begin{equation}
+\mathrm{Re}\!\left(\mathbf Y^{fs}\right)\succeq0.
+\label{eq:Yfs_passivite}
+\end{equation}
+La matrice $\mathrm{Re}(\mathbf Y^{fs})$ est la matrice de conductance de rayonnement ; elle est symétrique et positive. Cette propriété est un critère de validation numérique : une matrice de conductance présentant une valeur propre négative traduit une erreur de discrétisation ou de régularisation.
+
+\subsection{Mise en œuvre numérique}
+
+Le calcul effectif de $\mathbf Y^{fs}$ suit les étapes suivantes.
+
+\begin{enumerate}
+  \item \textbf{Transformées de Hankel.} Pour chaque mode d'ouverture retenu, on calcule les transformées \eqref{eq:Hankel} des profils radial et azimutal sur une grille de $k_t$. Les intégrales radiales sont évaluées par quadrature de Gauss--Legendre, avec un nombre de points adapté à l'oscillation de $J_n(k_t r)$.
+  \item \textbf{Intégrale spectrale.} L'intégrale \eqref{eq:Yfs_1D} est découpée en partie propagative $[0,k_0]$ et partie évanescente $[k_0,k_{\max}]$. La première est régulière ; la seconde est traitée par soustraction de la partie asymptotique \eqref{eq:asymptotique}. La borne $k_t=k_0$ est un point de branchement de $k_z$ : on y effectue un changement de variable (par exemple $k_t=k_0\sin\theta$ du côté propagatif) pour lisser le comportement en $1/\sqrt{|k_t-k_0|}$ de l'intégrande.
+  \item \textbf{Troncature.} La borne $k_{\max}$ est choisie de manière à rendre négligeable le reste de l'intégrande après soustraction. En pratique, $k_{\max}b$ de l'ordre de 20 à 40 suffit pour les modes usuels, mais ce seuil doit être vérifié par une étude de convergence. Le nombre de points doit être suffisant pour résoudre les oscillations de $J_n(k_t b)$, dont la période en $k_t$ est de l'ordre de $\pi/b$.
+  \item \textbf{Convergence.} On vérifie la convergence de $\mathbf Y^{fs}$ et du vecteur $\mathbf V$ en augmentant simultanément le nombre de modes $N_a$ et le nombre de points d'intégration. Les critères de symétrie \eqref{eq:Yfs_symetrie}, de positivité \eqref{eq:Yfs_passivite} et le bilan de puissance de la section 4.6 fournissent des contrôles indépendants.
+\end{enumerate}
+
+L'étude de convergence numérique détaillée, ainsi que l'évolution de $Y^{fs}_{11}$ avec le nombre de modes et de points, est présentée avec l'exemple du cornet en section 4.8.
 
 \end{document}
