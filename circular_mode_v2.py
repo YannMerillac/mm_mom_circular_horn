@@ -9,12 +9,28 @@ mu0 = 4 * np.pi * 1e-7
 eps0 = 1.0 / (c**2 * mu0)
 
 class CircularMode:
-    """Représente un mode TE ou TM dans un guide d'onde circulaire."""
-    def __init__(self, mode_type, m, n, radius, freq_hz):
+    """Représente un mode TE ou TM dans un guide d'onde circulaire.
+
+    Le paramètre ``parity`` fixe la dépendance azimutale du champ :
+    ``'sin'`` donne (sin m theta, cos m theta) pour les composantes
+    (r, theta) et ``'cos'`` la polarisation orthogonale.  Par défaut on
+    conserve la convention du rapport (TE en ``'sin'``, TM en ``'cos'``).
+
+    Pour une excitation linéaire selon y, on retient le couple
+    co-polarisé TE(sin, cos) et TM(sin, -cos) : les deux modes partagent
+    la même symétrie azimutale et sont donc couplés par les
+    discontinuités du cornet et par l'ouverture.  Le TM de parité
+    ``'cos'``, de dépendance (cos, sin), est la polarisation
+    orthogonale ; il est découplé pour une structure de révolution et
+    n'est pas retenu dans l'exemple du chapitre 4.
+    """
+    def __init__(self, mode_type, m, n, radius, freq_hz, parity=None):
         self.type = mode_type  # 'TE' ou 'TM'
         self.m = m
         self.n = n
         self.R = radius
+        self.parity = parity if parity is not None else (
+            'sin' if mode_type == 'TE' else 'cos')
         
         self.omega = 2 * np.pi * freq_hz
         self.k0 = self.omega / c
@@ -79,12 +95,18 @@ class CircularMode:
         cos_m_theta = np.cos(self.m * theta)
         sin_m_theta = np.sin(self.m * theta)
         array_zero = np.zeros_like(theta)
-        if self.type == "TE":
+        if self.type == "TE" and self.parity == "sin":
             field_e_t = np.array([sin_m_theta, cos_m_theta, array_zero]).T
             field_h_t = np.array([cos_m_theta, sin_m_theta, cos_m_theta]).T
-        else:
+        elif self.type == "TE":
+            field_e_t = np.array([cos_m_theta, -sin_m_theta, array_zero]).T
+            field_h_t = np.array([-sin_m_theta, cos_m_theta, cos_m_theta]).T
+        elif self.parity == "cos":
             field_e_t = np.array([cos_m_theta, sin_m_theta, cos_m_theta]).T
             field_h_t = np.array([sin_m_theta, cos_m_theta, array_zero]).T
+        else:
+            field_e_t = np.array([sin_m_theta, -cos_m_theta, sin_m_theta]).T
+            field_h_t = np.array([-cos_m_theta, sin_m_theta, array_zero]).T
         return field_e_t, field_h_t
     
     def field_z(self, z, dir_z):
@@ -247,10 +269,14 @@ def compute_coupling_matrix(modes1, modes2, a):
             def integrand_r(r):
                 er1, hr1 = m1.field_r(r)
                 er2, hr2 = m2.field_r(r)
-                return (coeff_t * er1[0]*er2[0] + coeff_t * er1[1] * er2[1]) * r
+                return (coeff_r * er1[0] * er2[0]
+                        + coeff_t * er1[1] * er2[1]) * r
             
             val, _ = integ.quad(integrand_r, 0, a)
-            M[i, j] = val * m2.norm ** 2
+            # Les champs de ``field_r``/``field_theta`` ne portent pas la
+            # constante de normalisation : l'élément de matrice est
+            # <e_i^(1), e_j^(2)> = N_i N_j int(e_i^u . e_j^u).
+            M[i, j] = val * m1.norm * m2.norm
             
     return M
 

@@ -87,7 +87,7 @@ $\delta_z=\pm1$ & Sens de propagation ($+1$ vers $+z$, $-1$ vers $-z$) & --\\
 $\vec e_q$, $\vec h_q$ & Champs transverses modaux normés ; $\vec h_q=\hat z\times\vec e_q$ & m$^{-1}$\\
 $\widetilde{\vec e}_q$ & Profil modal non normalisé & --\\
 $N_q$ & Coefficient de normalisation du mode $q$ & --\\
-$\eta_n$ & Facteur azimutal ($\eta_0=2$, $\eta_n=1$ si $n>0$) & --\\
+$\epsilon_n$ & Facteur de Neumann ($\epsilon_0=2$, $\epsilon_n=1$ si $n>0$) & --\\
 $Y_q$ & Admittance modale du mode $q$ & S\\
 $E_0$ & Amplitude complexe du mode (forme compacte) & V\\
 \addlinespace
@@ -129,7 +129,11 @@ $\mathbf S_{in}$ & Matrice S de l'intérieur du cornet & --\\
 $\mathbf \Gamma_{in}$, $\mathbf \Gamma_a$ & Matrices de réflexion au col et à l'ouverture & --\\
 $P_{inc}$, $P_{ref}$, $P_{rad}$ & Puissances incidente, réfléchie et rayonnée & W\\
 $\vec E_{ff}$ & Champ électrique en zone lointaine & V/m\\
+$\vec N$, $N_\vartheta$, $N_\varphi$ & Vecteur de rayonnement et ses composantes sphériques & V\,m\\
+$U$ & Intensité de rayonnement (puissance par unité d'angle solide) & W/sr\\
 $D$, $G$, $\eta_{rad}$ & Directivité, gain et rendement de rayonnement & --\\
+$A_{eff}$, $\eta_{ap}$ & Surface équivalente et rendement d'ouverture & m$^2$, --\\
+$XPD$ & Discrimination de polarisation & dB\\
 $\vartheta$, $\varphi$ & Angles d'observation (colatitude, azimut) & rad\\
 \end{longtable}
 
@@ -157,6 +161,7 @@ MoM & \textit{Method of Moments} : méthode des moments\\
 GSM & \textit{Generalized Scattering Matrix} : matrice S généralisée\\
 fs & \textit{Free space} : espace libre\\
 ff & \textit{Far field} : champ lointain\\
+XPD & \textit{Cross-polar discrimination} : discrimination de polarisation\\
 \end{longtable}
 
 % ==========================================================
@@ -300,6 +305,8 @@ Soit dans le plan transverse:
 \vec{H}_t = \frac{i \varepsilon \omega}{k_c ^ 2} \begin{pmatrix} -\frac{n}{r} J_n(r k_c)\sin(n \theta) \\ -k_c J'_n(r k_c)\cos(n \theta) \end{pmatrix} e^{-i\delta_z\beta z}
 \end{align}
 
+Pour $n>0$, chaque famille TE et TM possède deux polarisations dégénérées, obtenues l'une de l'autre par une rotation de $\pi/(2n)$ autour de l'axe. Les expressions ci-dessus correspondent au choix TE en $(\sin n\theta,\cos n\theta)$ et TM en $(\cos n\theta,\sin n\theta)$. Pour une excitation linéaire selon $\hat y$, il faut associer au mode TE$_{11}$ polarisé selon $\hat y$ le mode TM de même symétrie, obtenu en remplaçant $(\cos n\theta,\sin n\theta)$ par $(\sin n\theta,-\cos n\theta)$ dans les expressions vectorielles ci-dessus. C'est ce couple \emph{co-polarisé} qui est retenu au chapitre 4 ; la polarisation orthogonale, obtenue par rotation de $\pi/2$, reste découplée pour une structure de révolution.
+
 Dans la suite de ce rapport, on notera les champs sous la forme compacte suivante:
 
 \begin{align}
@@ -385,11 +392,11 @@ où $q=(n,p,\mathrm{pol})$ et $\widetilde{\vec{e}}_q$ désigne le profil non nor
 \begin{equation}
 N_q =
 \begin{cases}
-\left[\dfrac{\pi\eta_n}{2}x_{np}^{\prime2}\left(1-\dfrac{n^2}{x_{np}^{\prime2}}\right)J_n^2(x'_{np})\right]^{-1/2}, & \mathrm{pol}=\mathrm{TE},\\[3mm]
-\left[\dfrac{\pi\eta_n}{2}x_{np}^{2}J_n'^2(x_{np})\right]^{-1/2}, & \mathrm{pol}=\mathrm{TM},
+\left[\dfrac{\pi\epsilon_n}{2}x_{np}^{\prime2}\left(1-\dfrac{n^2}{x_{np}^{\prime2}}\right)J_n^2(x'_{np})\right]^{-1/2}, & \mathrm{pol}=\mathrm{TE},\\[3mm]
+\left[\dfrac{\pi\epsilon_n}{2}x_{np}^{2}J_n'^2(x_{np})\right]^{-1/2}, & \mathrm{pol}=\mathrm{TM},
 \end{cases}
 \end{equation}
-avec $\eta_0=2$ et $\eta_n=1$ pour $n>0$.
+avec $\epsilon_0=2$ et $\epsilon_n=1$ pour $n>0$ (facteur de Neumann).
 
 On projette la continuité de $\vec{E}_t$ sur les modes du guide 2 ($\vec{e}_q^{(2)}$) sur la surface $S_2$, en prolongeant $\vec{E}_t^{(1)}$ par zéro sur $S_2 \setminus S_1$ ; l'intégrale se réduit alors à $S_1$ :
 \begin{equation}
@@ -881,7 +888,30 @@ où la composante tangentielle est prise sur l'ouverture et où le signe ainsi q
 
 \subsection{Champ magnétique côté intérieur}
 
-Le champ magnétique tangentiel à l'ouverture, vu de l'intérieur du cornet, s'écrit
+\paragraph{Champ électrique et champ magnétique.}
+Le champ électrique tangentiel, continu à travers l'ouverture, vaut $\vec E_a$ des deux côtés et s'écrit
+\begin{equation}
+\vec E_t^{in}\big|_{S_a}
+=
+\vec E_t^{fs}\big|_{S_a}
+=
+\vec E_a
+=
+\sum_q V_q\,\vec e_q^{(a)},
+\qquad
+V_q=c_q^+ + c_q^-.
+\label{eq:Ea_somme}
+\end{equation}
+Le champ magnétique, en revanche, fait intervenir la différence des ondes aller et retour, car elles se propagent en sens opposés :
+\begin{equation}
+\vec H_t^{in}\big|_{S_a}
+=
+\sum_q Y_q^{(a)}\left(c_q^+ - c_q^-\right)\vec h_q^{(a)}.
+\label{eq:Hin_somme}
+\end{equation}
+L'expression \eqref{eq:Hin} s'obtient en éliminant $c_q^-$ à l'aide de la matrice S intérieure ; elle n'est donc pas une autre expression du champ électrique, mais la réduction du champ magnétique intérieur à une condition aux limites sur l'ouverture.
+
+Sous forme opératorielle, ce champ magnétique tangentiel s'écrit
 \begin{equation}
 \vec H_t^{in}=2\vec H_t^{inc}-\mathcal Y_{in}\vec E_a,
 \label{eq:Hin}
@@ -1001,9 +1031,11 @@ La matrice globale se décompose donc en blocs diagonaux par ordre azimutal $n$ 
 =\bigoplus_{n=0}^{n_{\max}}\left(\mathbf Y_{in}^{(n)}+\mathbf Y^{fs,(n)}\right),
 \label{eq:blocs_n}
 \end{equation}
-où $n_{\max}$ est l'ordre azimutal maximal retenu, et le système \eqref{eq:systeme_matriciel} se résout séparément dans chaque bloc. Pour $n>0$, les polarisations en $\cos(n\theta)$ et $\sin(n\theta)$ sont dégénérées et découplées ; pour $n=0$, seule la polarisation axisymétrique existe. À l'intérieur d'un bloc $n$ donné, les modes TE et TM de même ordre azimutal restent couplés par $\mathbf Y^{fs}$ et par les discontinuités du cornet : le bloc contient donc l'ensemble des modes radiaux TE et TM retenus pour cet ordre.
+où $n_{\max}$ est l'ordre azimutal maximal retenu, et le système \eqref{eq:systeme_matriciel} se résout séparément dans chaque bloc. Pour $n>0$, les polarisations en $\cos(n\theta)$ et $\sin(n\theta)$ sont dégénérées et découplées ; pour $n=0$, seule la polarisation axisymétrique existe. À l'intérieur d'un bloc $n$ donné, les modes TE et TM de même parité azimutale (donc co-polarisés) sont couplés par les discontinuités du cornet, donc par $\mathbf Y_{in}$, et par l'ouverture, donc par $\mathbf Y^{fs}$. La matrice $\mathbf Y^{fs}$, calculée sans hypothèse de découplage, présente des termes croisés TE-TM co-polarisés non nuls (section~\ref{subsec:Yfs_numerique}) ; elle couple également les modes radiaux d'une même famille.
 
-Pour une excitation par le mode fondamental TE$_{11}$ au col, seule la polarisation $\cos\theta$ (ou $\sin\theta$, selon l'orientation de la source) du bloc $n=1$ est excitée. La résolution se réduit alors à un système dont la taille est égale au nombre de modes radiaux TE et TM retenus pour $n=1$, ce qui représente l'essentiel du coût numérique. Les autres blocs ne sont excités que si le champ incident au col contient les ordres correspondants, ce qui n'est pas le cas pour une excitation monomodale.
+En revanche, les modes de polarisations orthogonales, dont les dépendances azimutales sont décalées de $\pi/(2n)$, ne se couplent pas. Le bloc contient donc l'ensemble des modes radiaux TE et TM co-polarisés retenus pour cet ordre.
+
+Pour une excitation par le mode TE$_{11}$ au col, seule la polarisation $(\sin\theta,\cos\theta)$ (ou son orthogonale, selon l'orientation de la source) du bloc $n=1$ est excitée. La résolution se réduit alors à un système dont la taille est égale au nombre de modes radiaux TE et TM co-polarisés retenus pour $n=1$, ce qui représente l'essentiel du coût numérique. Les autres blocs ne sont excités que si le champ incident au col contient les ordres correspondants, ce qui n'est pas le cas pour une excitation monomodale.
 
 \subsection{Reconstruction des ondes d'ouverture et réflexion au col}
 
@@ -1087,7 +1119,24 @@ k_z=\sqrt{k_0^2-k_t^2},
 \end{equation}
 la détermination étant choisie de sorte que $\mathrm{Im}\,k_z\le0$ : $k_z$ est réel pour $k_t<k_0$ (spectre propagatif) et vaut $-i\sqrt{k_t^2-k_0^2}$ pour $k_t>k_0$ (spectre évanescent), ce qui assure la décroissance de $e^{-ik_z z}$ dans le demi-espace $z>0$. Ce choix de branche traduit l'absence d'onde incidente venant de l'espace libre (hypothèse 5) : seule la solution sortante est retenue.
 
-En reportant \eqref{eq:Weyl} dans \eqref{eq:G_HM} et en évaluant les dérivées sur le plan de l'ouverture, le bloc tangentiel de la fonction de Green, dans le domaine spectral, fait apparaître le tenseur
+Le report de \eqref{eq:Weyl} dans \eqref{eq:G_HM} s'effectue sous l'intégrale spectrale. Le courant équivalent $\vec M_s^{eq}$ et les fonctions de test $\vec h_p=\hat z\times\vec e_p$ étant tangents à l'ouverture, seuls les éléments $G_{ab}$ de la dyade avec $a,b\in\{x,y\}$ contribuent à la forme bilinéaire $\vec h_p\cdot\overline{\overline{\mathbf G}}_{HM}\cdot\vec M_s^{eq}$ ; les blocs faisant intervenir l'indice $z$ multiplient une composante nulle. Il suffit donc d'évaluer le bloc tangentiel
+\begin{equation}
+\left[\overline{\overline{\mathbf G}}_{HM}\right]_{ab}
+=\frac{1}{i\omega\mu_0}
+\left(k_0^2\delta_{ab}+\partial_a\partial_b\right)G_0,
+\qquad a,b\in\{x,y\}.
+\label{eq:GHM_tt}
+\end{equation}
+Sur le plan de l'ouverture, on prend la limite $z\to0^+$ avec $z'=0$, du côté vers lequel le champ est rayonné ; la dérivée de $|z-z'|$ vaut alors $+1$, de sorte que $\partial_z\to-ik_z$, tandis que les dérivées tangentielles agissent sur l'exponentielle transverse et donnent $\partial_a\to ik_a$. En reportant \eqref{eq:Weyl} dans \eqref{eq:GHM_tt}, il vient
+\begin{equation}
+\left[\overline{\overline{\mathbf G}}_{HM}\right]_{ab}
+=-\frac{1}{8\pi^2\omega\mu_0}
+\iint_{\mathbb R^2}
+\frac{k_0^2\delta_{ab}-k_a k_b}{k_z}\,
+e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2k_t.
+\label{eq:GHM_tt_spectrale}
+\end{equation}
+Le choix de la limite $z\to0^+$ fixe la branche sortante de $k_z$. Le terme distributif $\delta(z-z')$, qui apparaîtrait dans une dérivation au sens des distributions, représente le champ propre de la source ; il ne contribue pas au champ pour $z\ne z'$ et est absorbé par la partie finie introduite en section 4.5.3. Le bloc spectral \eqref{eq:GHM_tt_spectrale} fait ainsi apparaître le tenseur
 \begin{equation}
 \mathbf D_t(\vec k_t)=k_0^2\,\mathbf I_t-\vec k_t\otimes\vec k_t,
 \label{eq:Dt}
@@ -1107,7 +1156,8 @@ où la transformée de Fourier transverse d'un champ d'ouverture est définie pa
 =\iint_{S_a}\vec f(\vec\rho)\,e^{-i\vec k_t\cdot\vec\rho}\,dS.
 \label{eq:TF_transverse}
 \end{equation}
-Pour les modes réels utilisés dans ce rapport, $\tilde{\vec h}_p^{(a)}(-\vec k_t)=\tilde{\vec h}_p^{(a)*}(\vec k_t)$ ; la formule \eqref{eq:Yfs_spectrale} peut donc aussi s'écrire avec le conjugué de la transformée du mode de test. La présence de $-\vec k_t$ dans le premier facteur et de $\vec k_t$ dans le second est la trace du changement de variable effectué pour faire apparaître la transformée du mode de test.
+Le préfacteur de \eqref{eq:Yfs_spectrale} résulte de la combinaison du $-i/(8\pi^2)$ de \eqref{eq:Weyl}, du $1/(i\omega\mu_0)$ de \eqref{eq:G_HM} et du facteur $-2$ de $\vec M_s^{eq}$ ; leur produit vaut $1/(4\pi^2\omega\mu_0)$. Les deux intégrales de surface donnent les transformées transverses des modes, celle de $\vec h_p$ étant évaluée en $-\vec k_t$ parce que l'exponentielle de \eqref{eq:Weyl} porte le signe $+i\vec k_t\cdot\vec\rho$, opposé à celui de la définition \eqref{eq:TF_transverse}.
+Pour les modes réels utilisés dans ce rapport, $\tilde{\vec h}_p^{(a)}(-\vec k_t)=\tilde{\vec h}_p^{(a)*}(\vec k_t)$ ; la formule \eqref{eq:Yfs_spectrale} peut donc aussi s'écrire avec le conjugué de la transformée du mode de test.
 La formule \eqref{eq:Yfs_spectrale} est exacte. Elle montre que $\mathbf Y^{fs}$ est une superposition de contributions planes, chaque composante spectrale $\vec k_t$ apportant la contribution $\mathbf D_t/k_z$.
 
 Le tenseur $\mathbf D_t$ se décompose en deux termes de nature différente :
@@ -1118,7 +1168,7 @@ Le tenseur $\mathbf D_t$ se décompose en deux termes de nature différente :
 \hat{\vec k}_t=\frac{\vec k_t}{k_t}.
 \label{eq:Dt_decomp}
 \end{equation}
-Le premier terme est isotrope et subsiste à l'incidence normale $k_t=0$ ; il décrit la partie du champ magnétique parallèle au courant magnétique. Le second est polarisé perpendiculairement à $\vec k_t$ et s'annule à l'incidence normale ; il porte la contribution de type TM, responsable du couplage entre modes TE et TM de même ordre azimutal.
+Le premier terme est isotrope et subsiste à l'incidence normale $k_t=0$ ; il décrit la partie du champ magnétique parallèle au courant magnétique. Le second est polarisé perpendiculairement à $\vec k_t$ et s'annule à l'incidence normale ; il porte la contribution de type TM. Il couple les modes radiaux d'une même famille et, pour une polarisation linéaire donnée, les modes TE et TM co-polarisés ; les modes de polarisations orthogonales restent découplés (section~\ref{subsec:Yfs_numerique}).
 
 En coordonnées polaires $\vec k_t=k_t(\cos\psi\,\hat x+\sin\psi\,\hat y)$, l'élément de surface spectrale vaut $d^2k_t=k_t\,dk_t\,d\psi$. L'expansion de Jacobi--Anger
 \begin{equation}
@@ -1165,11 +1215,13 @@ Pour $k_t\to\infty$, $k_z\simeq-ik_t$ et le noyau spectral se comporte comme
 +O\!\left(k_t^{-3}\right).
 \label{eq:asymptotique}
 \end{equation}
-Le premier terme produit une divergence quadratique et le second une divergence logarithmique dans l'intégrale \eqref{eq:Yfs_1D}. Ces termes sont indépendants de l'ouverture et correspondent à la partie statique du noyau, c'est-à-dire au comportement $1/R^3$ de la fonction de Green au voisinage de $\vec r=\vec r'$. Ils sont purement imaginaires : la partie divergente ne concerne donc que la susceptance (partie réactive), tandis que la conductance de rayonnement, portée par le spectre propagatif $k_t<k_0$, est finie.
+Si l'on remplaçait les transformées modales par leur valeur à l'origine, le premier terme produirait une divergence quadratique en $k_t$ et le second une divergence linéaire. Dans l'intégrale complète, la discontinuité du profil au bord de l'ouverture (portée par la composante $e_r$ des modes TE et TM) et les compensations entre composantes radiale et azimutale font décroître les transformées au moins comme $k_t^{-2}$ ; le produit des deux transformées décroît alors comme $k_t^{-4}$, le noyau comme $k_t^{-2}$, et l'intégrale $\int k_t\,dk_t/k_z\,\mathcal K_{pq}$ converge. La représentation spectrale fournit donc directement la partie finie de l'intégrale spatiale.
 
-La régularisation consiste à retrancher ces termes asymptotiques dans l'intégrale spectrale et à ajouter leur contribution, calculée une fois pour toutes dans le domaine spatial. Après soustraction, l'intégrande décroît comme $k_t^{-3}$ (soit $k_t^{-2}$ après multiplication par $k_t\,dk_t$), et l'intégrale sur $k_t$ converge. Pour les termes diagonaux $p=q$, la contribution statique est évaluée au sens de la partie finie de Hadamard ; pour les termes hors diagonale, elle est régulière car $\vec r\ne\vec r'$ sur le support des modes. En pratique, on peut également calculer la partie statique par une quadrature adaptée en coordonnées polaires, en isolant le voisinage de $R=0$.
+Ces termes sont indépendants de l'ouverture et correspondent à la partie statique du noyau, c'est-à-dire au comportement $1/R^3$ de la fonction de Green au voisinage de $\vec r=\vec r'$. Ils sont purement imaginaires : la divergence apparente ne concerne donc que la susceptance (partie réactive), tandis que la conductance de rayonnement, portée par le spectre propagatif $k_t<k_0$, est finie.
 
-\paragraph{Remarque.} La séparation entre partie propagative et partie évanescente est utile numériquement. La partie propagative $0\le k_t\le k_0$ donne directement $\mathrm{Re}(\mathbf Y^{fs})$ et ne nécessite aucune régularisation. La partie évanescente $k_t>k_0$ est purement imaginaire et porte la réactance de l'ouverture ; c'est elle qui requiert l'extraction de la singularité.
+La régularisation éventuelle consiste à retrancher ces termes asymptotiques dans l'intégrale spectrale et à ajouter leur contribution, calculée une fois pour toutes dans le domaine spatial. Après soustraction, l'intégrande décroît plus vite et la convergence est accélérée. Pour les termes diagonaux $p=q$, la contribution statique est évaluée au sens de la partie finie de Hadamard ; pour les termes hors diagonale, elle est régulière car $\vec r\ne\vec r'$ sur le support des modes. Dans l'implémentation décrite en section~\ref{subsec:Yfs_numerique}, la soustraction n'est pas nécessaire pour les modes considérés : la quadrature directe converge, et la décroissance est vérifiée numériquement.
+
+\paragraph{Remarque.} La séparation entre partie propagative et partie évanescente est utile numériquement. La partie propagative $0\le k_t\le k_0$ donne directement $\mathrm{Re}(\mathbf Y^{fs})$ et ne nécessite aucune régularisation. La partie évanescente $k_t>k_0$ est purement imaginaire et porte la réactance de l'ouverture ; sa convergence est contrôlée par la décroissance du noyau et par la troncature $u_{\max}$ de la section~\ref{subsec:Yfs_numerique}.
 
 \subsection{Symétrie, réciprocité et passivité}
 
@@ -1201,18 +1253,254 @@ La passivité de l'espace libre impose $P_{rad}\ge0$ pour tout champ d'ouverture
 \end{equation}
 La matrice $\mathrm{Re}(\mathbf Y^{fs})$ est la matrice de conductance de rayonnement ; elle est symétrique et positive. Cette propriété est un critère de validation numérique : une matrice de conductance présentant une valeur propre négative traduit une erreur de discrétisation ou de régularisation.
 
-\subsection{Mise en œuvre numérique}
+\subsection{Calcul effectif des termes de $\mathbf Y^{fs}$}
+\label{subsec:Yfs_numerique}
 
-Le calcul effectif de $\mathbf Y^{fs}$ suit les étapes suivantes.
+La formule spectrale \eqref{eq:Yfs_1D} ramène chaque terme de la matrice à une intégrale unidimensionnelle sur $k_t$. Cette section détaille les étapes réellement mises en œuvre : construction des transformées modales au moyen de transformées de Hankel, assemblage du noyau $\mathcal K_{pq}$, quadrature de la partie propagative, quadrature de la partie évanescente, puis contrôles numériques. Le code correspondant est regroupé dans le fichier \texttt{free\_space\_\allowbreak admittance.py}, qui ne dépend que de NumPy et SciPy.
 
+Deux points expliquent la structure des formules qui suivent. D'une part, la transformée de Fourier d'un mode n'est pas scalaire : le passage des composantes cylindriques $(e_r,e_\varphi)$ aux composantes cartésiennes $(e_x,e_y)$, combiné à l'exponentielle $e^{-ik_tr\cos(\theta-\psi)}$, mélange les ordres azimutaux $n+1$ et $n-1$. C'est l'origine des quatre transformées de Hankel par mode. D'autre part, le noyau $\mathcal K_{pq}$ est une forme bilinéaire en ces transformées, dans laquelle le tenseur $\mathbf D_t$ projette sur le plan transverse ; l'intégrale sur $\psi$ moyenne cette forme et se calcule exactement par la règle du trapèze dès que $N_\psi>2n+2$.
+
+\subsubsection{Transformées de Hankel des modes}
+
+Pour un mode $q=(n,p,\mathrm{pol})$ de l'ouverture, les composantes transverses normalisées s'écrivent
+\begin{equation}
+\vec e_q(r,\theta)=N_q\left[f_{q,r}(r)\sin n\theta\,\hat r+f_{q,\varphi}(r)\cos n\theta\,\hat\varphi\right]
+\quad(\mathrm{TE}),
+\label{eq:Yfs_mode_TE}
+\end{equation}
+\begin{equation}
+\vec e_q(r,\theta)=N_q\left[f_{q,r}(r)\sin n\theta\,\hat r-f_{q,\varphi}(r)\cos n\theta\,\hat\varphi\right]
+\quad(\mathrm{TM}),
+\label{eq:Yfs_mode_TM}
+\end{equation}
+avec les profils radiaux
+\begin{equation}
+f_{q,r}=\frac{n}{r}J_n(k_c r),\qquad
+f_{q,\varphi}=k_c J_n'(k_c r)\qquad(\mathrm{TE}),
+\label{eq:Yfs_profils_TE}
+\end{equation}
+\begin{equation}
+f_{q,r}=-k_c J_n'(k_c r),\qquad
+f_{q,\varphi}=\frac{n}{r}J_n(k_c r)\qquad(\mathrm{TM}).
+\label{eq:Yfs_profils_TM}
+\end{equation}
+Le coefficient $N_q$ assure $\iint_{S_a}\vec e_q\cdot\vec e_q\,dS=1$, soit
+\begin{equation}
+N_q^{-2}=\epsilon_n\pi\int_0^b\left[f_{q,r}^2(r)+f_{q,\varphi}^2(r)\right]r\,dr,
+\label{eq:Yfs_normalisation}
+\end{equation}
+où $\epsilon_n$ est le facteur de Neumann introduit au chapitre 2. Cette expression est équivalente à la formule analytique de normalisation ; elle est évaluée numériquement par quadrature, ce qui évite de traiter séparément les limites $r\to0$ et les ordres $n=0$.
+
+La transformée de Fourier transverse \eqref{eq:TF_transverse} s'écrit, en coordonnées polaires $\vec k_t=k_t(\cos\psi,\sin\psi)$,
+\begin{equation}
+\tilde{\vec e}_q(\vec k_t)=\int_0^b r\,dr\int_0^{2\pi}d\theta\,
+\vec e_q(r,\theta)\,e^{-ik_t r\cos(\theta-\psi)}.
+\label{eq:Yfs_TF_polaire}
+\end{equation}
+L'expansion de Jacobi--Anger \eqref{eq:Jacobi_Anger} et l'intégration sur $\theta$ ramènent cette transformée à des transformées de Hankel $\mathcal H_{n\pm1}$ définies par \eqref{eq:Hankel}. Pour $n\ge1$, on obtient pour les modes TE
+\begin{align}
+\tilde e_{q,x}&=\pi N_q\Big[(-i)^{n+1}
+\big(\mathcal H_{n+1}[f_{q,r}]-\mathcal H_{n+1}[f_{q,\varphi}]\big)
+\sin((n+1)\psi)\notag\\
+&\qquad+(-i)^{n-1}
+\big(\mathcal H_{n-1}[f_{q,r}]+\mathcal H_{n-1}[f_{q,\varphi}]\big)
+\sin((n-1)\psi)\Big],
+\label{eq:Yfs_tildeE_TE_x}\\[1mm]
+\tilde e_{q,y}&=\pi N_q\Big[(-i)^{n+1}
+\big(\mathcal H_{n+1}[f_{q,\varphi}]-\mathcal H_{n+1}[f_{q,r}]\big)
+\cos((n+1)\psi)\notag\\
+&\qquad+(-i)^{n-1}
+\big(\mathcal H_{n-1}[f_{q,\varphi}]+\mathcal H_{n-1}[f_{q,r}]\big)
+\cos((n-1)\psi)\Big],
+\label{eq:Yfs_tildeE_TE_y}
+\end{align}
+et pour les modes TM co-polarisés
+\begin{align}
+\tilde e_{q,x}&=\pi N_q\Big[(-i)^{n+1}
+\big(\mathcal H_{n+1}[f_{q,r}]+\mathcal H_{n+1}[f_{q,\varphi}]\big)
+\sin((n+1)\psi)\notag\\
+&\qquad+(-i)^{n-1}
+\big(\mathcal H_{n-1}[f_{q,r}]-\mathcal H_{n-1}[f_{q,\varphi}]\big)
+\sin((n-1)\psi)\Big],
+\label{eq:Yfs_tildeE_TM_x}\\[1mm]
+\tilde e_{q,y}&=\pi N_q\Big[-(-i)^{n+1}
+\big(\mathcal H_{n+1}[f_{q,r}]+\mathcal H_{n+1}[f_{q,\varphi}]\big)
+\cos((n+1)\psi)\notag\\
+&\qquad+(-i)^{n-1}
+\big(\mathcal H_{n-1}[f_{q,r}]-\mathcal H_{n-1}[f_{q,\varphi}]\big)
+\cos((n-1)\psi)\Big].
+\label{eq:Yfs_tildeE_TM_y}
+\end{align}
+Ces formules s'obtiennent à partir de \eqref{eq:Yfs_tildeE_TE_x}--\eqref{eq:Yfs_tildeE_TE_y} en remplaçant $f_{q,\varphi}$ par $-f_{q,\varphi}$, ce qui traduit le signe de $E_\theta$ dans \eqref{eq:Yfs_mode_TM}. La polarisation TM orthogonale, définie par $(\cos n\theta,\sin n\theta)$, s'en déduit par la rotation de $\pi/(2n)$ et n'est pas retenue dans l'exemple ; elle ne se couple pas aux modes TE de la polarisation choisie.
+Pour $n=0$, les formules précédentes dégénèrent car les ordres $n+1$ et $n-1$ coïncident en valeur absolue ; un passage à la limite donne
+\begin{equation}
+\tilde{\vec e}_q=2\pi i N_q\mathcal H_1[f_{q,\varphi}]
+\left(\sin\psi\,\hat x-\cos\psi\,\hat y\right)
+\quad(\mathrm{TE}_{0p}),
+\label{eq:Yfs_tildeE_n0_TE}
+\end{equation}
+\begin{equation}
+\tilde{\vec e}_q=-2\pi i N_q\mathcal H_1[f_{q,r}]
+\left(\cos\psi\,\hat x+\sin\psi\,\hat y\right)
+\quad(\mathrm{TM}_{0p}).
+\label{eq:Yfs_tildeE_n0_TM}
+\end{equation}
+Les équations \eqref{eq:Yfs_tildeE_TE_x}--\eqref{eq:Yfs_tildeE_n0_TM} sont exactes. Elles ne font intervenir que quatre transformées de Hankel par mode et par valeur de $k_t$ : $\mathcal H_{n+1}[f_{q,r}]$, $\mathcal H_{n+1}[f_{q,\varphi}]$, $\mathcal H_{n-1}[f_{q,r}]$ et $\mathcal H_{n-1}[f_{q,\varphi}]$. Les intégrales radiales sont évaluées par Gauss--Legendre sur $[0,b]$ ; le nombre de points $N_r$ doit résoudre les oscillations de $J_{n\pm1}(k_t r)$, dont la période en $r$ est $2\pi/k_t$.
+
+\subsubsection{Noyau spectral et intégration azimutale}
+
+En reportant \eqref{eq:Yfs_TF_polaire} dans \eqref{eq:Yfs_spectrale} et en utilisant $\tilde{\vec e}_p(-\vec k_t)=\tilde{\vec e}_p^*(\vec k_t)$ pour des modes réels, le noyau \eqref{eq:Kpq} devient
+\begin{equation}
+\mathcal K_{pq}(k_t)=\frac{1}{2\pi}\int_0^{2\pi}\Big[
+k_0^2\,\tilde{\vec e}_p^*\cdot\tilde{\vec e}_q
+-\big(\vec k_t\cdot[\hat z\times\tilde{\vec e}_p^*]\big)
+\big(\vec k_t\cdot[\hat z\times\tilde{\vec e}_q]\big)
+\Big]d\psi.
+\label{eq:Yfs_Kpratique}
+\end{equation}
+Cette forme est celle qui est implémentée. Elle ne nécessite que les composantes cartésiennes des transformées et le vecteur $\vec k_t=k_t(\cos\psi,\sin\psi)$. L'intégrale azimutale est évaluée par la règle du trapèze avec $N_\psi=128$ points. L'intégrande est un polynôme trigonométrique de degré au plus $2n+2$ ; la règle du trapèze est donc exacte dès que $N_\psi>2n+2$, et la valeur $128$ offre une marge confortable pour les ordres usuels. Le coût de cette étape est $O(N_\psi N_a^2)$ par valeur de $k_t$.
+
+\subsubsection{Partie propagative}
+
+Pour $0\le k_t\le k_0$, $k_z$ est réel et l'intégrale \eqref{eq:Yfs_1D} donne directement $\mathrm{Re}(\mathbf Y^{fs})$. Le changement de variable $k_t=k_0\sin\alpha$, $\alpha\in[0,\pi/2]$, fournit
+\begin{equation}
+\mathbf Y^{fs}_{\mathrm{prop}}
+=\frac{1}{2\pi\omega\mu_0}
+\int_0^{\pi/2}k_0\sin\alpha\,
+\mathcal K(k_0\sin\alpha)\,d\alpha.
+\label{eq:Yfs_prop_alpha}
+\end{equation}
+Le facteur $k_t\,dk_t/k_z$ s'est simplifié en $k_0\sin\alpha\,d\alpha$ : la singularité apparente $k_z\to0$ à $k_t=k_0$ est absorbée par le changement de variable, et l'intégrande reste fini aux deux bornes. La quadrature est une Gauss--Legendre à $N_\alpha=240$ points. La partie propagative est réelle ; elle constitue la conductance de rayonnement.
+
+\subsubsection{Partie évanescente}
+
+Pour $k_t>k_0$, on pose $k_z=-iq$ avec $q=\sqrt{k_t^2-k_0^2}$, puis $k_t=k_0\cosh u$, $u\ge0$. Il vient $q=k_0\sinh u$, $dk_t=k_0\sinh u\,du$, et
+\begin{equation}
+\mathbf Y^{fs}_{\mathrm{evan}}
+=\frac{i}{2\pi\omega\mu_0}
+\int_0^{u_{\max}}k_0\cosh u\,
+\mathcal K(k_0\cosh u)\,du.
+\label{eq:Yfs_evan_u}
+\end{equation}
+Cette contribution est purement imaginaire. Pour les modes dont le profil présente une discontinuité au bord, $\mathcal K(k_t)=O(k_t^{-2})$ et l'intégrande décroît comme $e^{-u}$ ; la borne $u_{\max}=4$, soit $k_t\le k_0\cosh4\simeq27k_0$, suffit à rendre le reste négligeable pour l'exemple traité. La quadrature est une Gauss--Legendre à $N_u=400$ points. La décroissance est vérifiée en augmentant $u_{\max}$ : le passage de $4$ à $5$ modifie la partie imaginaire de moins de $0{,}1\,\%$.
+
+Lorsque le profil est moins régulier, ou lorsque $k_{\max}$ est limité, on peut retrancher les termes asymptotiques \eqref{eq:asymptotique} et ajouter leur contribution statique. Cette accélération n'est pas nécessaire pour les modes et l'ouverture considérés ; elle est laissée en option dans le code.
+
+\subsubsection{Assemblage, coût et contrôles}
+
+Pour un bloc azimutal $n$ donné, l'algorithme est le suivant.
 \begin{enumerate}
-  \item \textbf{Transformées de Hankel.} Pour chaque mode d'ouverture retenu, on calcule les transformées \eqref{eq:Hankel} des profils radial et azimutal sur une grille de $k_t$. Les intégrales radiales sont évaluées par quadrature de Gauss--Legendre, avec un nombre de points adapté à l'oscillation de $J_n(k_t r)$.
-  \item \textbf{Intégrale spectrale.} L'intégrale \eqref{eq:Yfs_1D} est découpée en partie propagative $[0,k_0]$ et partie évanescente $[k_0,k_{\max}]$. La première est régulière ; la seconde est traitée par soustraction de la partie asymptotique \eqref{eq:asymptotique}. La borne $k_t=k_0$ est un point de branchement de $k_z$ : on y effectue un changement de variable (par exemple $k_t=k_0\sin\theta$ du côté propagatif) pour lisser le comportement en $1/\sqrt{|k_t-k_0|}$ de l'intégrande.
-  \item \textbf{Troncature.} La borne $k_{\max}$ est choisie de manière à rendre négligeable le reste de l'intégrande après soustraction. En pratique, $k_{\max}b$ de l'ordre de 20 à 40 suffit pour les modes usuels, mais ce seuil doit être vérifié par une étude de convergence. Le nombre de points doit être suffisant pour résoudre les oscillations de $J_n(k_t b)$, dont la période en $k_t$ est de l'ordre de $\pi/b$.
-  \item \textbf{Convergence.} On vérifie la convergence de $\mathbf Y^{fs}$ et du vecteur $\mathbf V$ en augmentant simultanément le nombre de modes $N_a$ et le nombre de points d'intégration. Les critères de symétrie \eqref{eq:Yfs_symetrie}, de positivité \eqref{eq:Yfs_passivite} et le bilan de puissance de la section 4.6 fournissent des contrôles indépendants.
+  \item Calculer les profils radiaux normalisés \eqref{eq:Yfs_profils_TE}--\eqref{eq:Yfs_normalisation} et les quatre transformées de Hankel de chaque mode sur la grille de $k_t$.
+  \item Pour chaque $k_t$, évaluer les transformées \eqref{eq:Yfs_tildeE_TE_x}--\eqref{eq:Yfs_tildeE_n0_TM} pour chaque mode et chaque $\psi$, puis le noyau \eqref{eq:Yfs_Kpratique}.
+  \item Intégrer sur $\alpha$ par \eqref{eq:Yfs_prop_alpha} et sur $u$ par \eqref{eq:Yfs_evan_u}.
+  \item Assembler $\mathbf Y^{fs}=\mathbf Y^{fs}_{\mathrm{prop}}+\mathbf Y^{fs}_{\mathrm{evan}}$.
 \end{enumerate}
+Le coût dominant est $O(N_\alpha N_\psi N_a^2)$ pour l'assemblage du noyau et $O(N_\alpha N_r N_a)$ pour les transformées de Hankel ; avec $N_a=6$, $N_\alpha=240$, $N_\psi=128$ et $N_r=600$, le calcul complet prend quelques secondes sur un ordinateur portable.
 
-L'étude de convergence numérique détaillée, ainsi que l'évolution de $Y^{fs}_{11}$ avec le nombre de modes et de points, est présentée avec l'exemple du cornet en section 4.8.
+Les contrôles suivants sont systématiquement effectués.
+\begin{itemize}
+  \item \textbf{Symétrie.} La relation \eqref{eq:Yfs_symetrie} est vérifiée en calculant $\|\mathbf Y^{fs}-(\mathbf Y^{fs})^{\top}\|_\infty$.
+  \item \textbf{Passivité.} La plus petite valeur propre de $\mathrm{Re}(\mathbf Y^{fs})$ doit être positive, conformément à \eqref{eq:Yfs_passivite}.
+  \item \textbf{Champ lointain.} La conductance de rayonnement est recalculée indépendamment par intégration du champ lointain,
+  \begin{equation}
+  G^{ff}_{pq}=\frac{k_0^2}{4\pi^2\eta_0}
+  \int_0^{2\pi}d\varphi\int_0^{\pi/2}\sin\vartheta\,d\vartheta
+  \left[
+  \cos^2\vartheta\,\tilde{\vec e}_p^*\cdot\tilde{\vec e}_q
+  +\sin^2\vartheta\,\tilde e_{p,k}^*\tilde e_{q,k}
+  \right],
+  \label{eq:Gff}
+  \end{equation}
+  avec $\tilde e_{q,k}=\hat k\cdot\tilde{\vec e}_q(k_0\sin\vartheta,\varphi)$ et $\hat k=(\cos\varphi,\sin\varphi)$. L'égalité $\mathrm{Re}(\mathbf Y^{fs})=\mathbf G^{ff}$ fournit un contrôle indépendant de la formule spectrale.
+  \item \textbf{Convergence.} On augmente successivement $N_\psi$, $N_\alpha$, $N_r$ et $u_{\max}$ et on vérifie la stabilité des éléments de matrice.
+  \item \textbf{Polarisations.} Les termes croisés entre polarisations orthogonales doivent être nuls à la précision machine.
+
+  Dans la polarisation co-polarisée retenue, les blocs TE-TM ne sont pas nuls : ils sont contrôlés par la symétrie de $\mathbf Y^{fs}$ et par l'égalité avec $\mathbf G^{ff}$, qui couple elle aussi TE et TM.
+\end{itemize}
+
+\subsubsection{Validation numérique à 30 GHz}
+
+L'ouverture de rayon $b=15$ mm est considérée à $30$ GHz. On retient quatre modes du bloc $n=1$ : TE$_{11}$, TE$_{12}$, TM$_{11}$ et TM$_{12}$. Le tableau~\ref{tab:Yfs_diag} donne les éléments diagonaux de $\mathbf Y^{fs}$ et les compare aux admittances modales $Y_q$ du guide d'ouverture.
+
+\begin{table}[htbp]
+\centering
+\caption{Éléments diagonaux de $\mathbf Y^{fs}$ à $30$ GHz pour l'ouverture $b=15$ mm (bloc $n=1$). Les admittances sont en mS.}
+\label{tab:Yfs_diag}
+\begin{tabular}{lcccc}
+\toprule
+Mode & $Y_q$ & $\mathrm{Re}(Y^{fs}_{qq})$ & $\mathrm{Im}(Y^{fs}_{qq})$ & $\mathrm{Re}(Y^{fs}_{qq})/Y_q$\\
+\midrule
+TE$_{11}$ & 2.6033 & 2.6180 & 0.0559 & 1.006\\
+TE$_{12}$ & 2.1896 & 2.1899 & $-0.0231$ & 1.000\\
+TM$_{11}$ & 2.9050 & 2.9565 & 0.1759 & 1.018\\
+TM$_{12}$ & 3.9717 & 4.1598 & 0.3785 & 1.047\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La matrice complète, dans l'ordre (TE$_{11}$, TE$_{12}$, TM$_{11}$, TM$_{12}$), vaut
+\begin{equation}
+\mathrm{Re}(\mathbf Y^{fs})=10^{-3}
+\begin{pmatrix}
+2.6180 & -0.0041 & 0.0276 & -0.0531\\
+-0.0041 & 2.1899 & -0.0082 & 0.0157\\
+0.0276 & -0.0082 & 2.9565 & -0.0988\\
+-0.0531 & 0.0157 & -0.0988 & 4.1598
+\end{pmatrix}\ \mathrm{S},
+\label{eq:Yfs_Re_exemple}
+\end{equation}
+\begin{equation}
+\mathrm{Im}(\mathbf Y^{fs})=10^{-3}
+\begin{pmatrix}
+0.0559 & -0.0077 & 0.1020 & -0.1454\\
+-0.0077 & -0.0231 & -0.0301 & 0.0429\\
+0.1020 & -0.0301 & 0.1759 & -0.2532\\
+-0.1454 & 0.0429 & -0.2532 & 0.3785
+\end{pmatrix}\ \mathrm{S}.
+\label{eq:Yfs_Im_exemple}
+\end{equation}
+Les termes croisés entre modes de polarisations orthogonales sont inférieurs à $10^{-15}$ mS. En revanche, dans la polarisation co-polarisée retenue, les blocs TE-TM ne sont pas nuls : les éléments $Y^{fs}_{\mathrm{TE}_{11},\mathrm{TM}_{11}}$ et $Y^{fs}_{\mathrm{TE}_{11},\mathrm{TM}_{12}}$ valent respectivement $0{,}0276-0{,}1020i$ mS et $-0{,}0531+0{,}1454i$ mS. Ces couplages, du même ordre que les couplages radiaux TE$_{11}$-TE$_{12}$ et TM$_{11}$-TM$_{12}$, traduisent la contribution de type TM du tenseur $\mathbf D_t$ et ne peuvent être négligés dans le système de Galerkin.
+
+Le tableau~\ref{tab:Yfs_bandes} décompose deux de ces termes par bandes spectrales. La partie propagative, intégrée sur $\alpha$, fournit la conductance ; la partie évanescente, intégrée sur $u$, fournit la susceptance. Pour le terme diagonal TE$_{11}$-TE$_{11}$, plus de $90\,\%$ de $\mathrm{Re}(Y^{fs})$ provient de $k_t<0{,}5k_0$, c'est-à-dire du spectre proche de l'incidence normale. Le terme croisé TE$_{11}$-TM$_{11}$ résulte au contraire d'une compensation entre contributions négatives à faible $k_t$ et positives à grand $k_t$ : sa valeur finale, petite devant les termes diagonaux, est la différence de contributions plusieurs fois plus grandes. C'est cette compensation qui rend le couplage TE-TM sensible à la précision des transformées de Hankel et de la quadrature azimutale.
+
+\begin{table}[htbp]
+\centering
+\caption{Décomposition spectrale de deux termes de $\mathbf Y^{fs}$ à $30$ GHz (mS). Les bandes sont repérées par $\alpha$ pour le spectre propagatif et par $u$ pour le spectre évanescent.}
+\label{tab:Yfs_bandes}
+\begin{tabular}{lccc}
+\toprule
+\multicolumn{4}{c}{Partie propagative, $k_t=k_0\sin\alpha$}\\
+\midrule
+$\alpha$ (deg) & $k_t/k_0$ & $\mathrm{Re}\,Y^{fs}_{\mathrm{TE}_{11},\mathrm{TE}_{11}}$
+& $\mathrm{Re}\,Y^{fs}_{\mathrm{TE}_{11},\mathrm{TM}_{11}}$\\
+\midrule
+$0$--$15$   & $0$--$0{,}259$ & $1{,}8660$ & $-0{,}2523$\\
+$15$--$30$  & $0{,}259$--$0{,}500$ & $0{,}5760$ & $-0{,}1375$\\
+$30$--$45$  & $0{,}500$--$0{,}707$ & $0{,}0888$ & $0{,}2582$\\
+$45$--$90$  & $0{,}707$--$1{,}000$ & $0{,}0873$ & $0{,}1592$\\
+\midrule
+Total       & & $2{,}6180$ & $0{,}0276$\\
+\midrule
+\multicolumn{4}{c}{Partie évanescente, $k_t=k_0\cosh u$}\\
+\midrule
+$u$ & $k_t/k_0$ & $\mathrm{Im}\,Y^{fs}_{\mathrm{TE}_{11},\mathrm{TE}_{11}}$
+& $\mathrm{Im}\,Y^{fs}_{\mathrm{TE}_{11},\mathrm{TM}_{11}}$\\
+\midrule
+$0$--$1$ & $1{,}000$--$1{,}543$ & $0{,}0388$ & $0{,}0717$\\
+$1$--$2$ & $1{,}543$--$3{,}762$ & $0{,}0148$ & $0{,}0262$\\
+$2$--$3$ & $3{,}762$--$10{,}07$ & $0{,}0021$ & $0{,}0037$\\
+$3$--$4$ & $10{,}07$--$27{,}31$ & $0{,}0002$ & $0{,}0004$\\
+\midrule
+Total    & & $0{,}0559$ & $0{,}1020$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La matrice $\mathrm{Re}(\mathbf Y^{fs})$ est symétrique et définie positive ; sa plus petite valeur propre vaut $2.19\times10^{-3}$ S. La comparaison avec la conductance de champ lointain \eqref{eq:Gff} donne un écart maximal de $2.9\times10^{-17}$ S, soit la précision machine. La symétrie est vérifiée à $1.4\times10^{-19}$ S. La convergence est atteinte dès $N_\psi=32$, $N_\alpha=120$, $N_r=400$ et $u_{\max}=4$ : les éléments réels sont stables sur six chiffres significatifs et les éléments imaginaires à mieux que $3\times10^{-4}$ mS lorsqu'on double ces paramètres.
+
+Le rapport $\mathrm{Re}(Y^{fs}_{qq})/Y_q$ est voisin de l'unité : il vaut $1{,}006$ pour TE$_{11}$, $1{,}000$ pour TE$_{12}$, $1{,}018$ pour TM$_{11}$ et $1{,}047$ pour TM$_{12}$. L'admittance de rayonnement de l'ouverture est donc très proche de l'admittance modale du guide, ce qui traduit un bon accord de l'ouverture avec le demi-espace. L'écart à l'unité mesure le désaccord réactif et résistif ; il est cohérent avec le très faible coefficient de réflexion du cornet calculé en section~\ref{sec:exemple_numerique}. Ce rapport dépend de la forme du champ et de la fréquence : il s'écarte de $1$ lorsque l'ouverture est surdimensionnée ou lorsque le mode est proche de la coupure. Le contrôle décisif reste l'égalité avec $G^{ff}_{qq}$, vérifiée à la précision machine.
+
+Le fichier \texttt{free\_space\_\allowbreak admittance.py} expose la classe \texttt{ApertureMode} (profils et normalisation), la classe \texttt{FreeSpaceAdmittance} (transformées de Hankel, noyau, quadratures, matrice et validation par le champ lointain) et la fonction \texttt{\_demo()} qui reproduit les valeurs du tableau~\ref{tab:Yfs_diag} et des équations \eqref{eq:Yfs_Re_exemple}--\eqref{eq:Yfs_Im_exemple}.
 
 \section{Raccordement avec l'intérieur du cornet}
 \label{sec:raccordement_interieur}
@@ -1509,6 +1797,422 @@ En pratique, on contrôle la convergence par l'erreur relative
 Pour une résolution convergée, $\epsilon_P$ doit être inférieur à quelques $10^{-3}$, voire $10^{-4}$ lorsque les modes évanescents sont suffisamment nombreux. Un écart systématique révèle soit une troncature modale insuffisante, soit une erreur dans la matrice de rayonnement ou dans le raccordement.
 
 Si les parois du cornet ne sont pas parfaitement conductrices, il faut ajouter une puissance dissipée $P_{loss}$ et remplacer \eqref{eq:bilan_puissance} par $P_{inc}=P_{ref}+P_{rad}+P_{loss}$. Le formalisme reste inchangé ; seule la matrice S intérieure devient non unitaire.
+
+\section{Champ lointain, directivité et gain}
+\label{sec:champ_lointain}
+
+\subsection{Intégrale de rayonnement}
+
+Le champ électrique extérieur a été obtenu en \eqref{eq:Efs_Ea} sous forme d'une intégrale portant sur le champ d'ouverture. Pour caractériser l'antenne, on s'intéresse au champ à grande distance, dans la zone de rayonnement. On pose $\vec r=r\hat r$ et l'on utilise l'approximation de Fraunhofer
+\begin{equation}
+R=\left|\vec r-\vec r'\right|\simeq r-\hat r\cdot\vec r',
+\qquad
+\frac{1}{R}\simeq\frac{1}{r},
+\label{eq:approx_Fraunhofer}
+\end{equation}
+valable pour $r\gg k_0b^2$ et $r\gg b$. La fonction de Green devient alors
+\begin{equation}
+G_0(\vec r,\vec r')
+\simeq
+\frac{e^{-ik_0r}}{4\pi r}\,
+e^{ik_0\hat r\cdot\vec r'}.
+\label{eq:Green_ff}
+\end{equation}
+Dans l'opérateur $\nabla\times$, la dérivée agit principalement sur le facteur de phase $e^{-ik_0r}$ ; les dérivées portant sur l'amplitude et sur $e^{ik_0\hat r\cdot\vec r'}$ sont d'ordre $1/r$ et donnent des termes négligeables devant le terme principal. On peut donc remplacer $\nabla$ par $-ik_0\hat r$, et \eqref{eq:Efs_Ea} fournit
+\begin{equation}
+\vec E_{ff}(\vartheta,\varphi)
+=
+ik_0\,\frac{e^{-ik_0r}}{4\pi r}\,
+\hat r\times\vec N(\vartheta,\varphi),
+\label{eq:E_ff}
+\end{equation}
+avec le \emph{vecteur de rayonnement}
+\begin{equation}
+\vec N(\vartheta,\varphi)
+=
+\iint_{S_a}\vec M_s^{eq}(\vec r')\,
+e^{ik_0\hat r\cdot\vec r'}\,dS'.
+\label{eq:N_rayonnement}
+\end{equation}
+En utilisant $\vec M_s^{eq}=-2\hat z\times\vec E_a$ et, sur l'ouverture, $\hat r\cdot\vec r'=\rho'\sin\vartheta\cos(\varphi-\theta')$, il vient
+\begin{equation}
+\vec N(\vartheta,\varphi)
+=
+-2\int_0^b\!\!\int_0^{2\pi}
+\hat z\times\vec E_a(\rho',\theta')\,
+e^{ik_0\rho'\sin\vartheta\cos(\varphi-\theta')}\,
+\rho'\,d\rho'\,d\theta'.
+\label{eq:N_Ea}
+\end{equation}
+Le champ \eqref{eq:E_ff} est transversal, $\hat r\cdot\vec E_{ff}=0$, et décroît en $1/r$. Le champ magnétique lointain s'en déduit par
+\begin{equation}
+\vec H_{ff}=\frac{1}{\eta_0}\,\hat r\times\vec E_{ff}.
+\label{eq:H_ff}
+\end{equation}
+L'intensité de rayonnement, c'est-à-dire la puissance rayonnée par unité d'angle solide, vaut
+\begin{equation}
+U(\vartheta,\varphi)
+=
+\frac{r^2}{2\eta_0}\left|\vec E_{ff}\right|^2
+=
+\frac{k_0^2}{32\pi^2\eta_0}
+\left|\hat r\times\vec N(\vartheta,\varphi)\right|^2,
+\label{eq:U}
+\end{equation}
+qui est bien indépendante de $r$. Le vecteur $\vec N$ contient donc toute l'information sur le diagramme ; le facteur de phase $e^{-ik_0r}$ et la décroissance $1/r$ n'interviennent que dans le niveau absolu du champ.
+
+\subsection{Composantes sphériques et réduction de Hankel}
+
+On décompose $\vec N$ dans la base sphérique locale :
+\begin{equation}
+\vec N=N_\vartheta\,\hat{\vartheta}+N_\varphi\,\hat{\varphi}+N_r\,\hat r,
+\qquad
+N_\vartheta=\vec N\cdot\hat{\vartheta},
+\quad
+N_\varphi=\vec N\cdot\hat{\varphi}.
+\label{eq:N_spherique}
+\end{equation}
+Comme $\hat r\times\vec N=N_\vartheta\hat\varphi-N_\varphi\hat\vartheta$, les composantes du champ lointain s'écrivent
+\begin{equation}
+E_\vartheta=-ik_0\frac{e^{-ik_0r}}{4\pi r}N_\varphi,
+\qquad
+E_\varphi=ik_0\frac{e^{-ik_0r}}{4\pi r}N_\vartheta.
+\label{eq:Etheta_Ephi}
+\end{equation}
+La composante $N_r$ ne contribue pas, ce qui traduit la transversalité du champ.
+
+Pour exprimer $N_\vartheta$ et $N_\varphi$, on note que le courant équivalent \eqref{eq:Ms_eq} a pour composantes cylindriques
+\begin{equation}
+\vec M_s^{eq}=2\left(E_{a,\theta}\,\hat r-E_{a,r}\,\hat\theta\right).
+\label{eq:M_eq_cyl}
+\end{equation}
+Les produits scalaires avec les vecteurs sphériques valent
+\begin{align}
+\hat r_{\mathrm{cyl}}\cdot\hat\vartheta&=\cos\vartheta\cos(\varphi-\theta),
+&
+\hat\theta_{\mathrm{cyl}}\cdot\hat\vartheta&=\cos\vartheta\sin(\varphi-\theta),
+\notag\\
+\hat r_{\mathrm{cyl}}\cdot\hat\varphi&=-\sin(\varphi-\theta),
+&
+\hat\theta_{\mathrm{cyl}}\cdot\hat\varphi&=\cos(\varphi-\theta).
+\label{eq:produits_spheriques}
+\end{align}
+En reportant dans \eqref{eq:N_Ea}, on obtient
+\begin{align}
+N_\vartheta&=2\cos\vartheta\int_0^b\!\!\int_0^{2\pi}
+\left[E_{a,\theta}\cos(\varphi-\theta)-E_{a,r}\sin(\varphi-\theta)\right]
+e^{i\xi\rho\cos(\varphi-\theta)}\,\rho\,d\rho\,d\theta,
+\label{eq:Ntheta}\\
+N_\varphi&=-2\int_0^b\!\!\int_0^{2\pi}
+\left[E_{a,\theta}\sin(\varphi-\theta)+E_{a,r}\cos(\varphi-\theta)\right]
+e^{i\xi\rho\cos(\varphi-\theta)}\,\rho\,d\rho\,d\theta,
+\label{eq:Nvarphi}
+\end{align}
+où l'on a posé
+\begin{equation}
+\xi=k_0\sin\vartheta.
+\label{eq:xi}
+\end{equation}
+
+L'intégrale angulaire se réduit à des fonctions de Bessel. L'expansion de Jacobi--Anger, déjà utilisée en \eqref{eq:Jacobi_Anger}, s'écrit ici, avec le signe $+i$,
+\begin{equation}
+e^{i\xi\rho\cos(\varphi-\theta)}
+=\sum_{m=-\infty}^{\infty}i^mJ_m(\xi\rho)\,e^{im(\varphi-\theta)}.
+\label{eq:Jacobi_Anger_ff}
+\end{equation}
+Les modes d'ouverture ont une dépendance azimutale en $\cos n\theta$ ou $\sin n\theta$. L'intégration sur $\theta$ sélectionne donc les ordres $m=\pm n$ et, par les produits $\cos(\varphi-\theta)$ et $\sin(\varphi-\theta)$, les combinaisons d'ordres $n-1$ et $n+1$. Il reste une intégrale radiale qui est une transformée de Hankel
+\begin{equation}
+\mathcal H_n[f](\xi)=\int_0^b f(\rho)\,J_n(\xi\rho)\,\rho\,d\rho,
+\label{eq:Hankel_ff}
+\end{equation}
+évaluée en $\xi=k_0\sin\vartheta$. Pour un mode d'ordre azimutal $n$, le champ lointain fait donc intervenir les ordres de Hankel $n-1$ et $n+1$ ; le mode fondamental TE$_{11}$ ($n=1$) se réduit aux ordres $0$ et $2$. Le diagramme est ainsi obtenu sans intégrale bidimensionnelle : pour chaque direction $(\vartheta,\varphi)$, le calcul se ramène à des transformées de Hankel unidimensionnelles des profils radiaux des modes, ce qui est l'analogue, dans le domaine angulaire, de la réduction \eqref{eq:Yfs_1D} de la matrice d'admittance.
+
+\paragraph{Plans principaux.}
+Pour une polarisation linéaire, on appelle \emph{plan E} le plan défini par l'axe $z$ et la direction du champ électrique au centre de l'ouverture, et \emph{plan H} le plan orthogonal. Pour le mode TE$_{11}$ de la base du chapitre 1, dont le champ au centre est porté par $\hat y$, le plan E est le plan $\varphi=\pi/2$ et le plan H le plan $\varphi=0$ ; la polarisation orthogonale s'obtient en tournant l'azimut de $\pi/2$. Dans ces deux plans, les formules \eqref{eq:Ntheta}--\eqref{eq:Nvarphi} se simplifient. Pour $\varphi=\pi/2$,
+\begin{equation}
+N_\vartheta=-2\cos\vartheta\int_{S_a}E_{a,x}\,e^{i\xi\rho\sin\theta}\,dS,
+\qquad
+N_\varphi=-2\int_{S_a}E_{a,y}\,e^{i\xi\rho\sin\theta}\,dS,
+\label{eq:N_planE}
+\end{equation}
+et pour $\varphi=0$,
+\begin{equation}
+N_\vartheta=2\cos\vartheta\int_{S_a}E_{a,y}\,e^{i\xi\rho\cos\theta}\,dS,
+\qquad
+N_\varphi=-2\int_{S_a}E_{a,x}\,e^{i\xi\rho\cos\theta}\,dS.
+\label{eq:N_planH}
+\end{equation}
+Ces expressions montrent que, dans le plan E, la composante principale $E_\vartheta$ est proportionnelle à l'intégrale de $E_{a,y}$, tandis que la composante croisée $E_\varphi$ est proportionnelle à celle de $E_{a,x}$, affectée du facteur $\cos\vartheta$. Le plan H présente la structure duale. Pour une ouverture symétrique par rapport au plan E, $E_{a,x}$ est impaire et son intégrale s'annule : la polarisation croisée disparaît dans les deux plans principaux.
+
+\subsection{Directivité et gain}
+
+La directivité compare l'intensité rayonnée dans une direction à celle d'une source isotrope qui rayonnerait la même puissance totale :
+\begin{equation}
+D(\vartheta,\varphi)=\frac{4\pi U(\vartheta,\varphi)}{P_{rad}}.
+\label{eq:directivite}
+\end{equation}
+En utilisant \eqref{eq:U} et en normalisant par l'intégrale du diagramme,
+\begin{equation}
+D(\vartheta,\varphi)
+=
+\frac{4\pi\left|\hat r\times\vec N(\vartheta,\varphi)\right|^2}
+{\displaystyle\int_0^{2\pi}\!\!\int_0^{\pi/2}
+\left|\hat r\times\vec N(\vartheta',\varphi')\right|^2
+\sin\vartheta'\,d\vartheta'\,d\varphi'},
+\label{eq:directivite_N}
+\end{equation}
+où l'intégration est restreinte au demi-espace $z>0$ à cause du baffle. De façon équivalente, en introduisant $P_{rad}$ de \eqref{eq:Prad},
+\begin{equation}
+D(\vartheta,\varphi)
+=
+\frac{k_0^2}{8\pi\eta_0}\,
+\frac{\left|\hat r\times\vec N(\vartheta,\varphi)\right|^2}{P_{rad}}.
+\label{eq:directivite_Prad}
+\end{equation}
+La directivité maximale, ou gain directif, est
+\begin{equation}
+D_{max}=\max_{\vartheta,\varphi}D(\vartheta,\varphi).
+\label{eq:Dmax}
+\end{equation}
+Le gain réalisé tient compte des pertes et du rendement de rayonnement :
+\begin{equation}
+G(\vartheta,\varphi)=\eta_{rad}\,D(\vartheta,\varphi),
+\qquad
+\eta_{rad}=\frac{P_{rad}}{P_{inc}},
+\label{eq:gain}
+\end{equation}
+avec $P_{inc}$ et $P_{rad}$ donnés en \eqref{eq:Pinc_Pref} et \eqref{eq:Prad}. Pour une antenne sans perte, $\eta_{rad}=1$ et $G=D$. Les gains et directivités sont couramment exprimés en décibels,
+\begin{equation}
+D_{\mathrm{dB}}=10\log_{10}D,
+\qquad
+G_{\mathrm{dB}}=10\log_{10}G.
+\label{eq:gain_dB}
+\end{equation}
+On définit aussi la surface équivalente et le rendement d'ouverture
+\begin{equation}
+A_{eff}=\frac{\lambda_0^2}{4\pi}G,
+\qquad
+\eta_{ap}=\frac{\lambda_0^2D_{max}}{4\pi^2b^2},
+\label{eq:Aeff_etap}
+\end{equation}
+où $\lambda_0=2\pi/k_0$ et $\pi b^2$ est l'aire géométrique de l'ouverture. Le rendement d'ouverture mesure l'écart entre le gain directif obtenu et celui d'une ouverture uniformément illuminée de même surface ; il est inférieur à l'unité et diminue lorsque l'illumination est fortement apodisée. L'égalité entre $P_{rad}$ de \eqref{eq:Prad} et l'intégrale de \eqref{eq:U} sur le demi-espace constitue le bilan de puissance \eqref{eq:bilan_puissance} : elle fournit un contrôle indépendant du calcul du champ lointain.
+
+\subsection{Polarisation}
+
+Pour une antenne à polarisation linéaire, on définit la direction nominale de polarisation $\hat u$ (par exemple $\hat y$ pour le mode TE$_{11}$ de la base du chapitre 1). En observation, la composante copolaire est la projection de $\hat u$ sur le plan transverse à $\hat r$ :
+\begin{equation}
+\hat e_{co}=\frac{\hat u-(\hat u\cdot\hat r)\hat r}
+{\left|\hat u-(\hat u\cdot\hat r)\hat r\right|},
+\qquad
+\hat e_{cross}=\hat r\times\hat e_{co}.
+\label{eq:copolar_cross}
+\end{equation}
+Les composantes copolaire et contrapolaire du champ lointain sont alors
+\begin{equation}
+E_{co}=\vec E_{ff}\cdot\hat e_{co},
+\qquad
+E_{cross}=\vec E_{ff}\cdot\hat e_{cross},
+\label{eq:Eco_Ecross}
+\end{equation}
+et la discrimination de polarisation, définie comme le rapport de la composante copolaire à la composante contrapolaire, vaut
+\begin{equation}
+XPD=20\log_{10}\frac{\left|E_{co}\right|}{\left|E_{cross}\right|}.
+\label{eq:XPD}
+\end{equation}
+Dans le plan E ($\varphi=\pi/2$), $\hat e_{co}=\hat\vartheta$ et $\hat e_{cross}=\hat\varphi$ ; dans le plan H ($\varphi=0$), $\hat e_{co}=\hat\varphi$ et $\hat e_{cross}=-\hat\vartheta$. La composante croisée mesure donc $|E_\varphi|$ dans le plan E et $|E_\vartheta|$ dans le plan H. Pour l'ouverture TE$_{11}$ symétrique, elle s'annule dans les deux plans principaux et reste faible hors de ceux-ci tant que l'illumination conserve la symétrie de révolution de la base modale. Une polarisation circulaire, obtenue en superposant deux modes TE$_{11}$ orthogonaux en quadrature, se caractériserait plutôt par un rapport axial.
+
+\section{Exemple numérique et validation}
+\label{sec:exemple_numerique}
+
+\subsection{Géométrie et discrétisation}
+
+Le cornet étudié possède un col de rayon $a=4{,}2$ mm, une ouverture de rayon $b=15$ mm et une longueur $L=50$ mm. Son profil intérieur est celui du code de référence,
+\begin{equation}
+r_h(z)=a+(b-a)\left(\frac{z}{L}\right)^{1{,}5},
+\qquad 0\le z\le L,
+\label{eq:profil_exemple}
+\end{equation}
+qui présente une courbure infinie au col et se raccorde tangentiellement à l'ouverture. À $30$ GHz, la longueur d'onde vaut $\lambda_0=9{,}993$ mm et $k_0=628{,}3$ rad/m. Le col est monomode TE$_{11}$ : les fréquences de coupure de TE$_{11}$, TE$_{12}$ et TM$_{11}$ y valent respectivement $20{,}9$, $41{,}2$ et $43{,}6$ GHz. À l'ouverture, les modes TE$_{11}$, TE$_{12}$, TE$_{13}$, TM$_{11}$ et TM$_{12}$ sont propagatifs, tandis que TE$_{14}$ et TM$_{13}$ sont au voisinage ou au-dessous de leur coupure.
+
+L'intérieur est décrit par $N_s=48$ tronçons cylindriques et $48$ jonctions traitées par le produit de Redheffer du chapitre 3. Chaque tronçon retient $N_a=12$ modes ($6$ TE et $6$ TM) de l'ordre azimutal $n=1$, tous de la polarisation co-polarisée définie en \eqref{eq:Yfs_mode_TE}--\eqref{eq:Yfs_mode_TM}. Cette troncature inclut les modes évanescents du col, indispensables à la description du champ réactif local, et les modes propagatifs de l'ouverture. La matrice $\mathbf Y^{fs}$ est évaluée avec $N_r=600$, $N_\psi=128$, $N_\alpha=240$ et $N_u=400$ points, pour $u_{\max}=4$. Le calcul complet, cascade intérieure, assemblage de $\mathbf Y^{fs}$ et résolution du système de Galerkin, dure environ $35$ s sur un ordinateur portable.
+
+\subsection{Sélection modale et convergence}
+
+Deux paramètres gouvernent la précision : le nombre $N_s$ de sections et le nombre $N_a$ de modes par section. Le tableau~\ref{tab:conv_sections} montre la convergence en $N_s$ à $N_a=12$ modes. Le coefficient de réflexion se stabilise autour de $-39{,}4$ dB dès $N_s=48$, et la directivité varie de moins de $0{,}02$ dB entre $48$ et $96$ sections. Les premières valeurs, obtenues avec trop peu de sections, surestiment la réflexion et sous-estiment la directivité : la marche d'escalier ne reproduit alors ni la courbure du col ni le front d'onde à l'ouverture.
+
+\begin{table}[htbp]
+\centering
+\caption{Convergence en nombre de sections à $30$ GHz, $N_a=12$ modes.}
+\label{tab:conv_sections}
+\begin{tabular}{rccc}
+\toprule
+$N_s$ & $|\Gamma|$ (dB) & $D_{max}$ (dBi) & $\eta_{rad}$\\
+\midrule
+8  & $-11{,}5$ & 16{,}46 & 0{,}9299\\
+12 & $-25{,}8$ & 17{,}58 & 0{,}9974\\
+18 & $-38{,}2$ & 17{,}90 & 0{,}99985\\
+24 & $-37{,}3$ & 17{,}89 & 0{,}99981\\
+36 & $-39{,}1$ & 17{,}97 & 0{,}99988\\
+48 & $-39{,}4$ & 18{,}01 & 0{,}99989\\
+64 & $-39{,}4$ & 18{,}04 & 0{,}99989\\
+96 & $-39{,}3$ & 18{,}06 & 0{,}99988\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Le tableau~\ref{tab:conv_modes} donne la convergence en nombre de modes à $N_s=48$ sections. La directivité est stable à $0{,}04$ dB près au-delà de $12$ modes, tandis que $|\Gamma|$ varie encore de plusieurs décibels : les modes évanescents du col, excités par la discontinuité de courbure, apportent une contribution réactive qui converge lentement. La valeur $|\Gamma|\simeq-39{,}4$ dB obtenue à $12$ modes doit donc être considérée comme une estimation à quelques décibels, et non comme une valeur exacte. La valeur convergée, extrapolée à partir des $24$ modes calculés, est de l'ordre de $-38$ dB. Cette sensibilité est une limite de la discrétisation en marches d'escalier, discutée en section~\ref{subsec:limites}.
+
+\begin{table}[htbp]
+\centering
+\caption{Convergence en nombre de modes à $30$ GHz, $N_s=48$ sections. $N_a$ compte les modes TE et TM.}
+\label{tab:conv_modes}
+\begin{tabular}{rccc}
+\toprule
+$N_a$ & $|\Gamma|$ (dB) & $D_{max}$ (dBi) & $\eta_{rad}$\\
+\midrule
+4  & $-56{,}7$ & 18{,}15 & 0{,}99995\\
+6  & $-42{,}4$ & 18{,}07 & 0{,}99994\\
+8  & $-40{,}7$ & 18{,}04 & 0{,}99993\\
+10 & $-39{,}9$ & 18{,}02 & 0{,}99991\\
+12 & $-39{,}4$ & 18{,}01 & 0{,}99989\\
+16 & $-38{,}8$ & 18{,}00 & 0{,}99987\\
+20 & $-38{,}4$ & 17{,}99 & 0{,}99985\\
+24 & $-38{,}0$ & 17{,}98 & 0{,}99984\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Résultats à 30 GHz}
+
+Avec la troncature retenue ($N_s=48$, $N_a=12$), le coefficient de réflexion du mode TE$_{11}$ au col vaut
+\begin{equation}
+\begin{aligned}
+\Gamma&=-9{,}718\times10^{-3}-4{,}474\times10^{-3}\,i,\\
+|\Gamma|&=1{,}070\times10^{-2}\quad(-39{,}41\ \mathrm{dB}),
+\qquad
+\arg\Gamma=-155{,}3^\circ.
+\end{aligned}
+\label{eq:Gamma_exemple}
+\end{equation}
+Le champ d'ouverture est donné par les coefficients du tableau~\ref{tab:V_sortie}. Les modes TE$_{11}$ et TM$_{11}$ dominent ; les modes d'ordre radial supérieur, ainsi que les modes évanescents à l'ouverture, restent faibles mais nécessaires à la précision du champ réactif.
+
+\begin{table}[htbp]
+\centering
+\caption{Coefficients du champ d'ouverture à $30$ GHz, $N_s=48$, $N_a=12$.}
+\label{tab:V_sortie}
+\begin{tabular}{lcc@{\hspace{2em}}lcc}
+\toprule
+Mode & $|V_q|$ & $\arg V_q$ (deg) & Mode & $|V_q|$ & $\arg V_q$ (deg)\\
+\midrule
+TE$_{11}$ & 0{,}79495 & $-162{,}82$ & TM$_{11}$ & 0{,}24378 & $85{,}44$\\
+TE$_{12}$ & 0{,}15098 & $-83{,}20$  & TM$_{12}$ & 0{,}06504 & $-135{,}77$\\
+TE$_{13}$ & 0{,}03158 & $52{,}67$   & TM$_{13}$ & 0{,}05150 & $56{,}54$\\
+TE$_{14}$ & 0{,}01756 & $-135{,}49$ & TM$_{14}$ & 0{,}03185 & $-124{,}66$\\
+TE$_{15}$ & 0{,}00872 & $42{,}09$   & TM$_{15}$ & 0{,}02263 & $55{,}00$\\
+TE$_{16}$ & 0{,}00501 & $-140{,}99$ & TM$_{16}$ & 0{,}01691 & $-126{,}80$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Le groupe des modes TE transporte $89{,}6\,\%$ de la puissance rayonnée, le groupe TM $8{,}8\,\%$ et le terme croisé TE-TM $1{,}6\,\%$. La conversion TE$_{11}\to$TM$_{11}$ le long du divergent n'est donc pas négligeable : elle réduit la directivité d'environ $0{,}45$ dB par rapport à un calcul qui omettrait les modes TM co-polarisés. Le bilan de puissance donne
+\begin{equation}
+P_{inc}=9{,}5142\times10^{-4}\ \mathrm{W},
+\qquad
+P_{ref}=1{,}0889\times10^{-7}\ \mathrm{W},
+\qquad
+P_{rad}=9{,}5132\times10^{-4}\ \mathrm{W},
+\label{eq:P_exemple}
+\end{equation}
+soit $\eta_{rad}=P_{rad}/P_{inc}=0{,}999886$ et un défaut de bilan
+\begin{equation}
+\epsilon_P=\frac{|P_{inc}-P_{ref}-P_{rad}|}{P_{inc}}=3{,}4\times10^{-16}.
+\label{eq:epsP_exemple}
+\end{equation}
+La quasi-totalité de la puissance incidente est rayonnée ; la faible réflexion est cohérente avec $|\Gamma|^2=1{,}14\times10^{-4}$.
+
+La directivité maximale, obtenue sur l'axe $\vartheta=0$, vaut
+\begin{equation}
+\begin{aligned}
+D_{max}&=63{,}26\quad(18{,}01\ \mathrm{dBi}),\\
+\eta_{ap}&=\frac{\lambda_0^2D_{max}}{4\pi^2b^2}=0{,}711,
+\qquad
+A_{eff}=\frac{\lambda_0^2D_{max}}{4\pi}=5{,}03\times10^{-4}\ \mathrm{m^2}.
+\end{aligned}
+\label{eq:D_exemple}
+\end{equation}
+Le gain maximal, $G_{max}=\eta_{rad}D_{max}$, vaut $18{,}01$ dBi, soit pratiquement la directivité. Le rendement d'ouverture de $0{,}711$ traduit l'apodisation du champ et la phase non uniforme à l'ouverture.
+
+La figure~\ref{fig:patterns} montre les coupes principales. La largeur à mi-puissance vaut $21{,}2^\circ$ dans le plan E ($\varphi=90^\circ$) et $24{,}9^\circ$ dans le plan H ($\varphi=0^\circ$). Dans le plan E, le premier minimum se situe à $50{,}3^\circ$ ($-29{,}5$ dB) et le premier lobe latéral, à $64{,}4^\circ$, est à $-24{,}8$ dB. Dans le plan H, le diagramme décroît de façon monotone jusqu'au plan de masse et ne présente pas de lobe latéral avant l'incidence rasante. La dissymétrie entre les deux plans provient de la polarisation linéaire de l'ouverture : le champ est nul aux bords $x=\pm b$ et non nul aux bords $y=\pm b$, ce qui donne une illumination plus large dans le plan H.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{fig_patterns.pdf}
+\caption{Coupes E et H de la directivité normalisée à $30$ GHz. La ligne pointillée repère le niveau $-3$ dB.}
+\label{fig:patterns}
+\end{figure}
+
+La figure~\ref{fig:aperture} présente l'amplitude et la phase du champ d'ouverture reconstruit. L'amplitude décroît d'environ $6{,}9$ dB du centre au bord $y=\pm b$ dans le plan E, et s'annule aux bords $x=\pm b$. La phase varie d'environ $80^\circ$ entre le centre et le bord, ce qui correspond à la courbure du front d'onde sphérique du cornet et explique une partie du rendement d'ouverture. Le vecteur $\mathbf V$ du tableau~\ref{tab:V_sortie} contient cette information : les modes d'ordre radial élevé, de phase opposée, corrigent la phase au bord.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_aperture.pdf}
+\caption{Champ d'ouverture à $30$ GHz : amplitude normalisée $|\vec E_a|$ (gauche) et phase de $E_y$ (droite).}
+\label{fig:aperture}
+\end{figure}
+
+Le balayage en fréquence de $26$ à $40$ GHz est représenté sur la figure~\ref{fig:sweep}. Le coefficient de réflexion reste inférieur à $-31$ dB sur toute la bande et passe par un minimum de $-42{,}3$ dB à $40$ GHz. La directivité croît de $16{,}8$ à $20{,}0$ dBi lorsque la fréquence augmente, car l'ouverture électrique $b/\lambda_0$ augmente ; le rendement d'ouverture décroît corrélativement de $0{,}715$ à $0{,}635$, la phase d'ouverture devenant plus défavorable. Le rendement de rayonnement reste supérieur à $0{,}999$ sur toute la bande.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_sweep.pdf}
+\caption{Balayage en fréquence : coefficient de réflexion (gauche), directivité maximale et rendement d'ouverture (droite).}
+\label{fig:sweep}
+\end{figure}
+
+\subsection{Validation}
+
+Plusieurs contrôles indépendants ont été effectués.
+
+\paragraph{Bilan de puissance.} La relation $P_{inc}=P_{ref}+P_{rad}$ est vérifiée à $3{,}4\times10^{-16}$ près, soit la précision machine, sur l'ensemble des cas calculés. Elle valide simultanément la cascade intérieure, le raccordement à l'ouverture et le calcul de $\mathbf Y^{fs}$.
+
+\paragraph{Champ lointain.} La puissance rayonnée recalculée à partir de la matrice de conductance de champ lointain \eqref{eq:Gff},
+\begin{equation}
+P_{ff}=\frac12\mathbf V^{\dagger}\mathbf G^{ff}\mathbf V,
+\label{eq:Pff_exemple}
+\end{equation}
+coïncide avec $P_{rad}$ à $1{,}8\times10^{-15}$ près. L'intégrale directe du diagramme sur la grille de la figure~\ref{fig:patterns} donne le même résultat à $1{,}7\times10^{-5}$ près ; l'écart est dû à la quadrature uniforme en $\vartheta$ et disparaît avec une quadrature de Gauss--Legendre. Ce contrôle est indépendant de la formule spectrale : il vérifie la cohérence entre $\mathbf Y^{fs}$ et le champ lointain.
+
+\paragraph{Réflexion au col.} Le coefficient $\Gamma$ calculé par la formule directe \eqref{eq:Gamma_in} et par la formule de charge \eqref{eq:Gamma_in_charge}, qui passe par $\mathbf \Gamma_a$ et la matrice $\mathbf S_{in}$, coïncide à $1{,}2\times10^{-16}$ près. Cette égalité vérifie la cohérence entre la résolution globale et l'interprétation en termes d'impédance de charge.
+
+\paragraph{Réciprocité et passivité.} La matrice $\mathbf Y_{in}$ est symétrique à $3{,}9\times10^{-17}$ près et $\mathbf Y^{fs}$ à $1{,}4\times10^{-19}$ près. La matrice $\mathrm{Re}(\mathbf Y^{fs})$ est positive ; pour le bloc de quatre modes propagatifs du tableau~\ref{tab:Yfs_diag}, sa plus petite valeur propre vaut $2{,}19\times10^{-3}$ S. Pour le jeu complet de $12$ modes, la plus petite valeur propre tombe à $8{,}4\times10^{-12}$ S : elle correspond aux modes évanescents à l'ouverture, qui ne rayonnent pas et pour lesquels $\mathrm{Re}(\mathbf Y^{fs})$ est intrinsèquement singulière. Cette quasi-singularité ne dégrade pas la résolution : la matrice $\mathbf Y_{in}+\mathbf Y^{fs}$ est bien conditionnée, avec un nombre de condition voisin de $70$, car $\mathbf Y_{in}$ apporte la partie réactive des modes évanescents.
+
+\paragraph{Jonction et normalisation.} La matrice de couplage $\mathbf M$ du chapitre 3, avec la normalisation $N_mN_q$ des modes, a été testée sur une jonction dont tous les modes sont propagatifs : la matrice $\mathbf S$ vérifie $\mathbf S^{\dagger}\mathbf Y\mathbf S=\mathbf Y$ à $8{,}7\times10^{-19}$ près et la réciprocité $\mathbf Y_1\mathbf S_{12}=\mathbf S_{21}^{\top}\mathbf Y_2$ à $4{,}3\times10^{-19}$ près. Ce test valide la normalisation et l'assemblage des blocs TE-TM co-polarisés.
+
+\paragraph{Effet des modes TM.} À nombre de modes TE égal, l'omission des modes TM co-polarisés donne $|\Gamma|=-46{,}4$ dB et $D_{max}=18{,}46$ dBi, contre $-39{,}4$ dB et $18{,}01$ dBi pour le modèle complet à $6$ TE $+$ $6$ TM. L'écart de $0{,}45$ dB sur la directivité et de $7$ dB sur la réflexion montre que les modes TM, bien que minoritaires en puissance, ne peuvent être omis dans une modélisation quantitative.
+
+\subsection{Limites}
+\label{subsec:limites}
+
+Les résultats précédents doivent être lus avec les limitations suivantes.
+
+\begin{itemize}
+  \item \textbf{Baffle infini.} Le plan conducteur est supposé infini. Un baffle fini, ou un cornet ouvert sans plan conducteur, produirait des diffractions d'arête et un rayonnement vers l'arrière qui ne sont pas décrits ici. Cette idéalisation est acceptable lorsque le diamètre du plan conducteur est grand devant $\lambda_0$ et que l'on s'intéresse au lobe principal.
+  \item \textbf{Discrétisation en marches d'escalier.} Le profil \eqref{eq:profil_exemple} est approché par $48$ tronçons cylindriques. La courbure infinie au col et la variation de pente à l'ouverture créent des réflexions numériques qui expliquent la dispersion de $|\Gamma|$ avec $N_s$ et $N_a$. La directivité est stable, mais le coefficient de réflexion ne l'est qu'à quelques décibels. Une description par sections coniques, ou un maillage adapté au col, améliorerait ce point.
+  \item \textbf{Troncature modale.} Le calcul retient $12$ modes par section. Les modes d'ordre radial supérieur, évanescents au col, apportent une contribution réactive non négligeable à la réflexion. La convergence de $|\Gamma|$ est lente ; la valeur de $-39{,}4$ dB est une estimation, et la valeur extrapolée est de l'ordre de $-38$ dB.
+  \item \textbf{Conducteurs parfaits.} Les pertes ohmiques dans les parois et le rayonnement par les courants de paroi extérieure sont négligés. Le rendement de rayonnement calculé, supérieur à $0{,}999$, est donc une borne supérieure.
+  \item \textbf{Ordre azimutal et polarisation.} Seul le bloc $n=1$ et une polarisation linéaire sont excités. Les ordres azimutaux supérieurs, qui pourraient être excités par un défaut d'axisymétrie, ne sont pas pris en compte. La composante croisée est nulle dans les plans principaux par symétrie, mais elle n'a pas été évaluée hors de ces plans.
+  \item \textbf{Modes évanescents à l'ouverture.} Leur présence rend $\mathrm{Re}(\mathbf Y^{fs})$ quasi singulière. Le système reste bien conditionné grâce à $\mathbf Y_{in}$, mais une troncature plus large exige une attention particulière au conditionnement et à la précision de la quadrature.
+\end{itemize}
+
+\section{Conclusion du chapitre}
+
+Ce chapitre a établi une formulation complète du rayonnement d'un cornet circulaire bafflé, en raccordant la description modale de l'intérieur à une équation intégrale sur l'ouverture. Le point central est la matrice d'admittance de rayonnement $\mathbf Y^{fs}$, obtenue à partir de la représentation de Weyl de la fonction de Green et ramenée à des transformées de Hankel des modes d'ouverture. La section~\ref{subsec:Yfs_numerique} a détaillé le calcul effectif de ses termes : profils normalisés, transformées de Hankel, noyau spectral, quadrature propagative et évanescente, puis contrôles de symétrie, de passivité et d'égalité avec la conductance de champ lointain.
+
+Le raccordement avec l'intérieur du cornet s'effectue par la matrice $\mathbf S_{in}$ du chapitre 3 et l'admittance d'entrée $\mathbf Y_{in}$. Le système de Galerkin $(\mathbf Y_{in}+\mathbf Y^{fs})\mathbf V=2\mathbf H^{inc}$ fournit le champ d'ouverture, dont on déduit la réflexion au col, le bilan de puissance, le diagramme et le gain. L'exemple à $30$ GHz, avec $a=4{,}2$ mm, $b=15$ mm et $L=50$ mm, donne une réflexion de $-39{,}4$ dB, une directivité de $18{,}01$ dBi, un rendement d'ouverture de $0{,}711$ et une largeur à mi-puissance de $21{,}2^\circ$ dans le plan E et $24{,}9^\circ$ dans le plan H. Les modes TM co-polarisés, excités par la conversion le long du divergent, portent environ $8{,}8\,\%$ de la puissance et réduisent la directivité de $0{,}45$ dB ; leur prise en compte est indispensable à une description quantitative.
+
+Les perspectives immédiates sont l'utilisation d'un baffle fini, la prise en compte des courants de paroi extérieure et des pertes, et une validation par un code plein ondes. Une description plus régulière du profil, par sections coniques ou par un maillage adapté, permettrait de réduire l'incertitude sur le coefficient de réflexion. Enfin, la formulation se généralise naturellement aux cornets corrugués et aux ouvertures non circulaires, à condition de disposer des transformées de Hankel adaptées à la géométrie.
+
+
 
 \begin{thebibliography}{9}
 
