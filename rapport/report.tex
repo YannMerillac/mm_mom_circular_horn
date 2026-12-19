@@ -1104,22 +1104,88 @@ Le noyau de \eqref{eq:Yfs_integrale} est singulier lorsque $\vec r\to\vec r'$ : 
 
 \subsection{Représentation spectrale}
 
-La fonction de Green scalaire admet la représentation de Weyl
+Le calcul se déroule en cinq étapes. On écrit d'abord la fonction de Green scalaire comme une intégrale spectrale (représentation de Weyl). On en déduit la dyade magnétique, puis son bloc tangentiel, seules les composantes tangentielles contribuant à la forme bilinéaire. On reporte ensuite ce bloc dans la définition de $Y^{fs}_{pq}$, ce qui factorise les deux intégrales de surface en transformées de Fourier. On intègre enfin sur l'angle azimutal $\psi$, ce qui donne la règle de sélection $n_p=n_q$, et il reste une intégrale unidimensionnelle sur $k_t$.
+
+\subsubsection{Fonction de Green scalaire et représentation de Weyl}
+
+La fonction de Green scalaire de l'espace libre est la solution sortante de l'équation de Helmholtz
+\begin{equation}
+\left(\nabla^2+k_0^2\right)G_0(\vec r,\vec r')
+=-\delta(\vec r-\vec r').
+\label{eq:Green_helmholtz}
+\end{equation}
+On la décompose en transformée de Fourier transverse par rapport à $\vec\rho=(x,y)$ :
+\begin{equation}
+G_0(\vec\rho,z;\vec\rho',z')
+=\frac{1}{(2\pi)^2}\int_{\mathbb R^2}
+\hat G(\vec k_t;z,z')\,
+e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2k_t ,
+\label{eq:Green_FT}
+\end{equation}
+avec $\vec k_t=k_x\hat x+k_y\hat y$. En reportant \eqref{eq:Green_FT} dans \eqref{eq:Green_helmholtz} et en utilisant
+\begin{equation}
+\nabla^2=\partial_z^2-k_t^2,
+\qquad
+k_z^2=k_0^2-k_t^2,
+\label{eq:kz}
+\end{equation}
+il vient, pour chaque $\vec k_t$,
+\begin{equation}
+\left(\partial_z^2+k_z^2\right)\hat G(\vec k_t;z,z')
+=-\delta(z-z').
+\label{eq:Green_1D}
+\end{equation}
+La solution qui ne contient que l'onde sortante, pour $z>z'$, s'écrit
+\begin{equation}
+\hat G(\vec k_t;z,z')
+=\frac{e^{-ik_z|z-z'|}}{2ik_z}.
+\label{eq:Green_1D_solution}
+\end{equation}
+En effet, pour $z\ne z'$, cette expression vérifie l'équation homogène ; sa dérivée première présente le saut $-1$ requis à $z=z'$, et la racine $k_z$ est choisie de sorte que l'onde décroisse ou se propage vers $+z$. En reportant \eqref{eq:Green_1D_solution} dans \eqref{eq:Green_FT}, on obtient la représentation de Weyl
 \begin{equation}
 G_0(\vec r,\vec r')=\frac{-i}{8\pi^2}
 \iint_{\mathbb R^2}\frac{1}{k_z}
 e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}
-e^{-ik_z|z-z'|}\,d^2k_t,
+e^{-ik_z|z-z'|}\,d^2k_t .
 \label{eq:Weyl}
 \end{equation}
-avec $\vec k_t=k_x\hat x+k_y\hat y$, $k_t=|\vec k_t|$ et
-\begin{equation}
-k_z=\sqrt{k_0^2-k_t^2},
-\label{eq:kz}
-\end{equation}
-la détermination étant choisie de sorte que $\mathrm{Im}\,k_z\le0$ : $k_z$ est réel pour $k_t<k_0$ (spectre propagatif) et vaut $-i\sqrt{k_t^2-k_0^2}$ pour $k_t>k_0$ (spectre évanescent), ce qui assure la décroissance de $e^{-ik_z z}$ dans le demi-espace $z>0$. Ce choix de branche traduit l'absence d'onde incidente venant de l'espace libre (hypothèse 5) : seule la solution sortante est retenue.
+La détermination de $k_z$ est celle qui donne $\mathrm{Im}\,k_z\le0$ : pour $k_t<k_0$, $k_z$ est réel et l'onde est propagative ; pour $k_t>k_0$, on pose $k_z=-i\sqrt{k_t^2-k_0^2}$, de sorte que $e^{-ik_zz}=e^{-\sqrt{k_t^2-k_0^2}\,z}$ décroît dans le demi-espace $z>0$. Ce choix traduit l'absence d'onde incidente venant de l'espace libre (hypothèse 5) : seule la solution sortante est retenue. Le détail de cette dérivation — transformée de Fourier du laplacien, transformée de la distribution de Dirac, condition de saut et vérification directe — est donné dans l'annexe~\ref{annex:Weyl}.
 
-Le report de \eqref{eq:Weyl} dans \eqref{eq:G_HM} s'effectue sous l'intégrale spectrale. Le courant équivalent $\vec M_s^{eq}$ et les fonctions de test $\vec h_p=\hat z\times\vec e_p$ étant tangents à l'ouverture, seuls les éléments $G_{ab}$ de la dyade avec $a,b\in\{x,y\}$ contribuent à la forme bilinéaire $\vec h_p\cdot\overline{\overline{\mathbf G}}_{HM}\cdot\vec M_s^{eq}$ ; les blocs faisant intervenir l'indice $z$ multiplient une composante nulle. Il suffit donc d'évaluer le bloc tangentiel
+\subsubsection{Dyade magnétique et bloc tangentiel}
+
+Le champ magnétique rayonné par le courant magnétique équivalent s'écrit
+\begin{equation}
+\vec H^{fs}(\vec r)
+=\frac{1}{i\omega\mu_0}
+\left(k_0^2+\nabla\nabla\cdot\right)
+\int_{S_a}\vec M_s^{eq}(\vec r')\,
+G_0(\vec r,\vec r')\,dS',
+\label{eq:Hfs_F}
+\end{equation}
+soit, en composantes cartésiennes,
+\begin{equation}
+H_a^{fs}(\vec r)
+=\frac{1}{i\omega\mu_0}
+\sum_b\left(k_0^2\delta_{ab}+\partial_a\partial_b\right)
+\int_{S_a}M_{s,b}^{eq}(\vec r')\,
+G_0(\vec r,\vec r')\,dS'.
+\label{eq:Hfs_composantes}
+\end{equation}
+La fonction de Green dyadique associée est donc
+\begin{equation}
+\overline{\overline{\mathbf G}}_{HM}(\vec r,\vec r')
+=\frac{1}{i\omega\mu_0}
+\left(k_0^2\,\overline{\overline{\mathbf I}}+\nabla\nabla\right)
+G_0(\vec r,\vec r').
+\label{eq:G_HM_rappel}
+\end{equation}
+Sur l'ouverture, le courant équivalent $\vec M_s^{eq}=-2\hat z\times\vec E_a$ et les fonctions de test $\vec h_p=\hat z\times\vec e_p$ sont tangents. Par conséquent, dans la forme bilinéaire
+\begin{equation}
+\vec h_p\cdot\overline{\overline{\mathbf G}}_{HM}\cdot\vec M_s^{eq}
+=\sum_{a,b}h_{p,a}\,G_{ab}\,M_{s,b}^{eq},
+\label{eq:forme_bilineaire}
+\end{equation}
+seuls les indices $a,b\in\{x,y\}$ contribuent : les composantes $h_{p,z}$ et $M_{s,z}^{eq}$ sont nulles. Il suffit donc d'évaluer le bloc tangentiel
 \begin{equation}
 \left[\overline{\overline{\mathbf G}}_{HM}\right]_{ab}
 =\frac{1}{i\omega\mu_0}
@@ -1127,82 +1193,187 @@ Le report de \eqref{eq:Weyl} dans \eqref{eq:G_HM} s'effectue sous l'intégrale s
 \qquad a,b\in\{x,y\}.
 \label{eq:GHM_tt}
 \end{equation}
-Sur le plan de l'ouverture, on prend la limite $z\to0^+$ avec $z'=0$, du côté vers lequel le champ est rayonné ; la dérivée de $|z-z'|$ vaut alors $+1$, de sorte que $\partial_z\to-ik_z$, tandis que les dérivées tangentielles agissent sur l'exponentielle transverse et donnent $\partial_a\to ik_a$. En reportant \eqref{eq:Weyl} dans \eqref{eq:GHM_tt}, il vient
+Sur le plan de l'ouverture, on prend la limite $z\to0^+$ avec $z'=0$, du côté vers lequel le champ est rayonné. La dérivée de $|z-z'|$ vaut alors $+1$, de sorte que
+\begin{equation}
+\partial_zG_0=-ik_zG_0,
+\qquad
+\partial_aG_0=ik_aG_0
+\quad(a=x,y).
+\label{eq:derivees_G}
+\end{equation}
+Les dérivées tangentielles successives donnent donc
+\begin{equation}
+\partial_a\partial_bG_0=(ik_a)(ik_b)G_0=-k_ak_bG_0,
+\qquad a,b\in\{x,y\}.
+\label{eq:derivees_ab}
+\end{equation}
+En reportant \eqref{eq:Weyl} dans \eqref{eq:GHM_tt}, il vient
 \begin{equation}
 \left[\overline{\overline{\mathbf G}}_{HM}\right]_{ab}
 =-\frac{1}{8\pi^2\omega\mu_0}
 \iint_{\mathbb R^2}
-\frac{k_0^2\delta_{ab}-k_a k_b}{k_z}\,
-e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2k_t.
+\frac{k_0^2\delta_{ab}-k_ak_b}{k_z}\,
+e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2k_t .
 \label{eq:GHM_tt_spectrale}
 \end{equation}
-Le choix de la limite $z\to0^+$ fixe la branche sortante de $k_z$. Le terme distributif $\delta(z-z')$, qui apparaîtrait dans une dérivation au sens des distributions, représente le champ propre de la source ; il ne contribue pas au champ pour $z\ne z'$ et est absorbé par la partie finie introduite en section 4.5.3. Le bloc spectral \eqref{eq:GHM_tt_spectrale} fait ainsi apparaître le tenseur
+Le signe global de \eqref{eq:GHM_tt_spectrale} résulte de la combinaison du facteur $-i/(8\pi^2)$ de \eqref{eq:Weyl} et du facteur $1/(i\omega\mu_0)$ de \eqref{eq:G_HM_rappel} : leur produit vaut $-1/(8\pi^2\omega\mu_0)$.
+
+\paragraph{Terme distributif.} La dérivée seconde en $z$ de l'exponentielle fait apparaître, au sens des distributions,
 \begin{equation}
-\mathbf D_t(\vec k_t)=k_0^2\,\mathbf I_t-\vec k_t\otimes\vec k_t,
-\label{eq:Dt}
+\partial_z^2e^{-ik_z|z-z'|}
+=-k_z^2e^{-ik_z|z-z'|}
+-2ik_z\,\delta(z-z')\,e^{-ik_z|z-z'|}.
+\label{eq:delta_z}
 \end{equation}
-où $\mathbf I_t=\hat x\hat x+\hat y\hat y$ est le projecteur tangentiel. La matrice d'admittance devient
+Le terme en $\delta(z-z')$ appartient au bloc $G_{zz}$ de la dyade. Comme $M_{s,z}^{eq}=0$ et $h_{p,z}=0$, il est multiplié par zéro dans la forme bilinéaire et ne contribue pas à $Y^{fs}$. Le bloc tangentiel \eqref{eq:GHM_tt_spectrale} ne contient donc pas ce terme distributif. Il reste cependant singulier lorsque $\vec r\to\vec r'$, à cause du comportement en $1/R^3$ de la fonction de Green ; cette singularité est traitée en section~4.5.3.
+
+\subsubsection{Passage à la matrice d'admittance}
+
+La matrice d'admittance de rayonnement est définie par
 \begin{equation}
-Y^{fs}_{pq}=\frac{1}{4\pi^2\omega\mu_0}
-\iint_{\mathbb R^2}\frac{d^2k_t}{k_z}\,
-\tilde{\vec h}_p^{(a)}(-\vec k_t)\cdot
-\mathbf D_t(\vec k_t)\cdot
-\left[\hat z\times\tilde{\vec e}_q^{(a)}(\vec k_t)\right],
-\label{eq:Yfs_spectrale}
+Y^{fs}_{pq}
+=\iint_{S_a}\vec h_p^{(a)}(\vec r)\cdot
+\vec H_t^{fs}\left[\vec e_q^{(a)}\right](\vec r)\,dS,
+\label{eq:Yfs_pq_rappel}
 \end{equation}
-où la transformée de Fourier transverse d'un champ d'ouverture est définie par
+où $\vec H_t^{fs}[\vec e_q]$ est le champ magnétique tangentiel produit par le champ d'ouverture $\vec e_q$. En utilisant $\vec M_s^{eq}=-2\hat z\times\vec E_a$ et le développement $\vec E_a=\sum_qV_q\vec e_q^{(a)}$, on obtient
+\begin{equation}
+Y^{fs}_{pq}
+=-2\iint_{S_a}\!\iint_{S_a}
+\vec h_p^{(a)}(\vec r)\cdot
+\overline{\overline{\mathbf G}}_{HM}(\vec r,\vec r')\cdot
+\left[\hat z\times\vec e_q^{(a)}(\vec r')\right]
+\,dS'\,dS .
+\label{eq:Yfs_integrale_rappel}
+\end{equation}
+Le facteur $-2$ contient le signe du courant équivalent et le doublement par l'image dans le plan conducteur.
+
+On reporte \eqref{eq:GHM_tt_spectrale} dans \eqref{eq:Yfs_integrale_rappel}. Les deux intégrales de surface se factorisent : celle qui porte sur $\vec r$ donne la transformée de $\vec h_p$, celle qui porte sur $\vec r'$ donne la transformée de $\hat z\times\vec e_q$. Avec la convention
 \begin{equation}
 \tilde{\vec f}(\vec k_t)
-=\iint_{S_a}\vec f(\vec\rho)\,e^{-i\vec k_t\cdot\vec\rho}\,dS.
+=\iint_{S_a}\vec f(\vec\rho)\,e^{-i\vec k_t\cdot\vec\rho}\,dS,
 \label{eq:TF_transverse}
 \end{equation}
-Le préfacteur de \eqref{eq:Yfs_spectrale} résulte de la combinaison du $-i/(8\pi^2)$ de \eqref{eq:Weyl}, du $1/(i\omega\mu_0)$ de \eqref{eq:G_HM} et du facteur $-2$ de $\vec M_s^{eq}$ ; leur produit vaut $1/(4\pi^2\omega\mu_0)$. Les deux intégrales de surface donnent les transformées transverses des modes, celle de $\vec h_p$ étant évaluée en $-\vec k_t$ parce que l'exponentielle de \eqref{eq:Weyl} porte le signe $+i\vec k_t\cdot\vec\rho$, opposé à celui de la définition \eqref{eq:TF_transverse}.
-Pour les modes réels utilisés dans ce rapport, $\tilde{\vec h}_p^{(a)}(-\vec k_t)=\tilde{\vec h}_p^{(a)*}(\vec k_t)$ ; la formule \eqref{eq:Yfs_spectrale} peut donc aussi s'écrire avec le conjugué de la transformée du mode de test.
+l'exponentielle $e^{+i\vec k_t\cdot\vec\rho}$ de \eqref{eq:GHM_tt_spectrale} évalue la transformée de $\vec h_p$ en $-\vec k_t$, tandis que l'exponentielle $e^{-i\vec k_t\cdot\vec\rho'}$ évalue celle de $\vec e_q$ en $+\vec k_t$. Il vient
+\begin{equation}
+\begin{aligned}
+Y^{fs}_{pq}
+&=\frac{1}{4\pi^2\omega\mu_0}
+\int_{\mathbb R^2}\frac{d^2k_t}{k_z}\,
+\tilde{\vec h}_p^{(a)}(-\vec k_t)\cdot
+\mathbf D_t(\vec k_t)\\
+&\qquad\qquad\cdot
+\left[\hat z\times\tilde{\vec e}_q^{(a)}(\vec k_t)\right],
+\end{aligned}
+\label{eq:Yfs_spectrale}
+\end{equation}
+avec le tenseur
+\begin{equation}
+\mathbf D_t(\vec k_t)=k_0^2\,\mathbf I_t-\vec k_t\otimes\vec k_t,
+\qquad
+\mathbf I_t=\hat x\hat x+\hat y\hat y.
+\label{eq:Dt}
+\end{equation}
+Le préfacteur de \eqref{eq:Yfs_spectrale} s'obtient explicitement à partir de \eqref{eq:Yfs_integrale_rappel} et \eqref{eq:GHM_tt_spectrale} :
+\begin{equation}
+(-2)\times\left(-\frac{1}{8\pi^2\omega\mu_0}\right)
+=\frac{1}{4\pi^2\omega\mu_0}.
+\label{eq:prefacteur_Yfs}
+\end{equation}
 La formule \eqref{eq:Yfs_spectrale} est exacte. Elle montre que $\mathbf Y^{fs}$ est une superposition de contributions planes, chaque composante spectrale $\vec k_t$ apportant la contribution $\mathbf D_t/k_z$.
 
-Le tenseur $\mathbf D_t$ se décompose en deux termes de nature différente :
+Pour les modes réels utilisés dans ce rapport, la transformée vérifie
 \begin{equation}
-\mathbf D_t=k_z^2\,\mathbf I_t
-+k_t^2\left(\mathbf I_t-\hat{\vec k}_t\otimes\hat{\vec k}_t\right),
+\tilde{\vec e}_q(-\vec k_t)=\tilde{\vec e}_q^*(\vec k_t),
 \qquad
-\hat{\vec k}_t=\frac{\vec k_t}{k_t}.
-\label{eq:Dt_decomp}
+\tilde{\vec h}_p(-\vec k_t)=\hat z\times\tilde{\vec e}_p^*(\vec k_t),
+\label{eq:conjugaison_transformee}
 \end{equation}
-Le premier terme est isotrope et subsiste à l'incidence normale $k_t=0$ ; il décrit la partie du champ magnétique parallèle au courant magnétique. Le second est polarisé perpendiculairement à $\vec k_t$ et s'annule à l'incidence normale ; il porte la contribution de type TM. Il couple les modes radiaux d'une même famille et, pour une polarisation linéaire donnée, les modes TE et TM co-polarisés ; les modes de polarisations orthogonales restent découplés (section~\ref{subsec:Yfs_numerique}).
+car les profils radiaux et les dépendances angulaires sont réels. La formule \eqref{eq:Yfs_spectrale} peut donc aussi s'écrire avec la conjuguée de la transformée du mode de test :
+\begin{equation}
+Y^{fs}_{pq}
+=\frac{1}{4\pi^2\omega\mu_0}
+\int_{\mathbb R^2}\frac{d^2k_t}{k_z}\,
+\left[\hat z\times\tilde{\vec e}_p^{(a)*}(\vec k_t)\right]\cdot
+\mathbf D_t(\vec k_t)\cdot
+\left[\hat z\times\tilde{\vec e}_q^{(a)}(\vec k_t)\right].
+\label{eq:Yfs_spectrale_conjuguee}
+\end{equation}
+C'est cette forme, équivalente à \eqref{eq:Yfs_spectrale}, qui est utilisée dans le code.
+
+\subsubsection{Intégration azimutale et règle de sélection}
 
 En coordonnées polaires $\vec k_t=k_t(\cos\psi\,\hat x+\sin\psi\,\hat y)$, l'élément de surface spectrale vaut $d^2k_t=k_t\,dk_t\,d\psi$. L'expansion de Jacobi--Anger
 \begin{equation}
-e^{-ik_t r\cos(\theta-\psi)}
-=\sum_{m=-\infty}^{\infty}(-i)^mJ_m(k_t r)\,e^{im(\theta-\psi)}
+e^{-ik_tr\cos(\theta-\psi)}
+=\sum_{m=-\infty}^{\infty}(-i)^mJ_m(k_tr)\,e^{im(\theta-\psi)}
 \label{eq:Jacobi_Anger}
 \end{equation}
-montre que l'intégration sur $\theta$ sélectionne les ordres $m=\pm n$ pour un mode d'ordre azimutal $n$. Il en résulte la règle de sélection
+permet d'effectuer l'intégration angulaire sur l'ouverture. Pour un mode dont la dépendance azimutale est en $e^{\pm in\theta}$, l'intégrale
+\begin{equation}
+\int_0^{2\pi}e^{\pm in\theta}e^{im\theta}\,d\theta
+=2\pi\,\delta_{m,\mp n}
+\label{eq:selection_theta}
+\end{equation}
+montre que seuls les ordres $m=\pm n$ contribuent. Les combinaisons $\sin(n\theta)$ et $\cos(n\theta)$ sont des combinaisons linéaires de $e^{\pm in\theta}$ ; elles conduisent à la même règle. Pour deux modes $p$ et $q$, l'orthogonalité azimutale donne donc
 \begin{equation}
 Y^{fs}_{pq}=0
 \qquad\text{si }n_p\ne n_q,
 \label{eq:selection_n}
 \end{equation}
-déjà utilisée en section 4.4.4. Après intégration sur $\psi$, il reste une intégrale radiale unidimensionnelle
+résultat déjà utilisé en section~4.4.4.
+
+Après intégration sur $\psi$, il reste une intégrale radiale unidimensionnelle. On définit le noyau
 \begin{equation}
-Y^{fs}_{pq}=\frac{\delta_{n_p n_q}}{2\pi\omega\mu_0}
-\int_0^\infty\frac{k_t\,dk_t}{k_z}\,
-\mathcal K_{pq}(k_t),
-\label{eq:Yfs_1D}
-\end{equation}
-avec
-\begin{equation}
-\mathcal K_{pq}(k_t)=\frac{1}{2\pi}\int_0^{2\pi}d\psi\,
+\begin{aligned}
+\mathcal K_{pq}(k_t)
+&=\frac{1}{2\pi}\int_0^{2\pi}
 \tilde{\vec h}_p^{(a)}(-\vec k_t)\cdot
 \mathbf D_t(\vec k_t)\cdot
-\left[\hat z\times\tilde{\vec e}_q^{(a)}(\vec k_t)\right].
+\left[\hat z\times\tilde{\vec e}_q^{(a)}(\vec k_t)\right]d\psi\\
+&=\frac{1}{2\pi}\int_0^{2\pi}
+\left[\hat z\times\tilde{\vec e}_p^{(a)*}(\vec k_t)\right]\cdot
+\mathbf D_t(\vec k_t)\cdot
+\left[\hat z\times\tilde{\vec e}_q^{(a)}(\vec k_t)\right]d\psi .
+\end{aligned}
 \label{eq:Kpq}
 \end{equation}
-La quantité $\mathcal K_{pq}(k_t)$ est donc une forme bilinéaire explicite des transformées modales, dans laquelle $\vec k_t=k_t(\cos\psi\,\hat x+\sin\psi\,\hat y)$. Les composantes modales s'expriment au moyen des transformées de Hankel
+Les transformées de Hankel qui interviennent dans l'évaluation des composantes modales sont définies par
 \begin{equation}
-\mathcal H_n[f](k_t)=\int_0^b f(r)\,J_n(k_t r)\,r\,dr,
+\mathcal H_n[f](k_t)=\int_0^b f(r)\,J_n(k_tr)\,r\,dr .
 \label{eq:Hankel}
 \end{equation}
-et de leurs dérivées ; les relations de récurrence sur les fonctions de Bessel permettent de ramener $\mathcal K_{pq}$ à des combinaisons de $\mathcal H_n$ et de $J_n'$. La structure \eqref{eq:Yfs_1D} est celle qui est effectivement implémentée : une intégrale sur $k_t$, pour chaque couple de modes d'un même bloc azimutal.
+La matrice d'admittance s'écrit alors
+\begin{equation}
+Y^{fs}_{pq}
+=\frac{\delta_{n_pn_q}}{2\pi\omega\mu_0}
+\int_0^\infty\frac{k_t\,dk_t}{k_z}\,
+\mathcal K_{pq}(k_t).
+\label{eq:Yfs_1D}
+\end{equation}
+Le facteur $1/(2\pi\omega\mu_0)$ de \eqref{eq:Yfs_1D} provient de la combinaison du $1/(4\pi^2\omega\mu_0)$ de \eqref{eq:Yfs_spectrale} et du $2\pi$ produit par l'intégration sur $\psi$ dans la définition \eqref{eq:Kpq}. La structure \eqref{eq:Yfs_1D} est celle qui est effectivement implémentée : une intégrale sur $k_t$, pour chaque couple de modes d'un même bloc azimutal.
+
+\subsubsection{Décomposition du tenseur $\mathbf D_t$}
+
+Le tenseur $\mathbf D_t$ se décompose en deux termes de nature différente. En écrivant $k_0^2=k_z^2+k_t^2$ et $\vec k_t\otimes\vec k_t=k_t^2\,\hat{\vec k}_t\otimes\hat{\vec k}_t$, avec $\hat{\vec k}_t=\vec k_t/k_t$, on obtient
+\begin{equation}
+\mathbf D_t
+=k_z^2\,\mathbf I_t
++k_t^2\left(\mathbf I_t-\hat{\vec k}_t\otimes\hat{\vec k}_t\right).
+\label{eq:Dt_decomp}
+\end{equation}
+Le premier terme est isotrope et subsiste à l'incidence normale $k_t=0$ ; il décrit la partie du champ magnétique parallèle au courant magnétique. Le second est polarisé perpendiculairement à $\vec k_t$ et s'annule à l'incidence normale ; il porte la contribution de type TM. Les valeurs propres de $\mathbf D_t$ sont immédiates :
+\begin{equation}
+\mathbf D_t\,\hat{\vec k}_t=k_z^2\,\hat{\vec k}_t,
+\qquad
+\mathbf D_t\,\hat{\vec p}_t=k_0^2\,\hat{\vec p}_t,
+\qquad
+\hat{\vec p}_t=\hat z\times\hat{\vec k}_t.
+\label{eq:Dt_valeurs_propres}
+\end{equation}
+Ainsi, la composante du champ magnétique parallèle à $\vec k_t$ est pondérée par $k_z^2$, tandis que la composante perpendiculaire est pondérée par $k_0^2$. C'est cette anisotropie qui couple les modes TE et TM co-polarisés : elle mélange, dans le plan transverse, les composantes radiale et azimutale des transformées modales. Les modes de polarisations orthogonales, dont les dépendances azimutales sont décalées de $\pi/(2n)$, restent découplés.
+
+La formule \eqref{eq:Yfs_1D}, jointe à \eqref{eq:Kpq} et \eqref{eq:Dt_decomp}, contient donc toute l'information nécessaire au calcul de $\mathbf Y^{fs}$ : les profils modaux et leur normalisation déterminent les transformées, le tenseur $\mathbf D_t$ fixe le couplage entre composantes, et l'intégrale sur $k_t$ somme les contributions propagatives et évanescentes. La section~4.5.4 détaille la construction effective des transformées de Hankel, la quadrature et les contrôles numériques.
 
 \subsection{Singularité et régularisation}
 
@@ -2213,6 +2384,487 @@ Le raccordement avec l'intérieur du cornet s'effectue par la matrice $\mathbf S
 Les perspectives immédiates sont l'utilisation d'un baffle fini, la prise en compte des courants de paroi extérieure et des pertes, et une validation par un code plein ondes. Une description plus régulière du profil, par sections coniques ou par un maillage adapté, permettrait de réduire l'incertitude sur le coefficient de réflexion. Enfin, la formulation se généralise naturellement aux cornets corrugués et aux ouvertures non circulaires, à condition de disposer des transformées de Hankel adaptées à la géométrie.
 
 
+
+\appendix
+
+% ==========================================================
+\chapter{Détails de calcul de la section 4.5}
+\label{annex:calculs45}
+% ==========================================================
+
+Ce chapitre reprend, pas à pas, les calculs dont les résultats sont utilisés dans la section~4.5. L'objectif est de rendre explicites les intermédiaires algébriques et les arguments de distribution qui y sont résumés. On commence par la représentation de Weyl de la fonction de Green scalaire et par l'équation différentielle qui gouverne sa transformée transverse, c'est-à-dire les équations~\eqref{eq:Green_FT} à~\eqref{eq:Weyl}. Les étapes suivantes de la section~4.5 — dyade magnétique, bloc tangentiel, factorisation des intégrales de surface et intégration azimutale — seront détaillées de la même manière dans les sections suivantes de cette annexe.
+
+\section{Représentation de Weyl et équation différentielle pour $\hat G$}
+\label{annex:Weyl}
+
+\subsection{Point de départ et conventions}
+\label{annex:point_depart}
+
+On note $\vec r=(\vec\rho,z)$ avec $\vec\rho=x\hat x+y\hat y$, et de même $\vec r'=(\vec\rho',z')$. La fonction de Green scalaire de l'espace libre, notée $G_0$, est définie comme la solution de l'équation de Helmholtz
+\begin{equation}
+\left(\nabla^2+k_0^2\right)G_0(\vec r,\vec r')
+=-\delta(\vec r-\vec r'),
+\label{eq:annex_helmholtz}
+\end{equation}
+qui vérifie la condition de rayonnement à l'infini. Cette condition sélectionne l'onde sortante : il n'y a pas d'onde incidente venant de l'infini. Le nombre d'onde $k_0=\omega\sqrt{\varepsilon_0\mu_0}$ est réel et positif dans l'espace libre sans pertes. La solution explicite est
+\begin{equation}
+G_0(\vec r,\vec r')=\frac{e^{-ik_0R}}{4\pi R},
+\qquad
+R=|\vec r-\vec r'|=\sqrt{|\vec\rho-\vec\rho'|^2+(z-z')^2}.
+\label{eq:annex_G0_spatiale}
+\end{equation}
+C'est cette fonction, ou plutôt sa transformée de Fourier transverse, qui est utilisée dans la section~4.5. La dérivation qui suit part de \eqref{eq:annex_helmholtz} et retrouve \eqref{eq:annex_G0_spatiale} sous forme spectrale, sans supposer connue la forme \eqref{eq:annex_G0_spatiale}.
+
+\subsection{Transformée de Fourier transverse}
+\label{annex:TF_transverse}
+
+Pour une fonction $f(\vec\rho,z)$ assez régulière et décroissante à l'infini, on pose
+\begin{equation}
+\tilde f(\vec k_t,z)
+=\iint_{\mathbb R^2}f(\vec\rho,z)\,e^{-i\vec k_t\cdot\vec\rho}\,d^2\rho,
+\qquad
+\vec k_t=k_x\hat x+k_y\hat y,
+\label{eq:annex_TF}
+\end{equation}
+avec la formule inverse
+\begin{equation}
+f(\vec\rho,z)
+=\frac{1}{(2\pi)^2}\iint_{\mathbb R^2}\tilde f(\vec k_t,z)\,e^{i\vec k_t\cdot\vec\rho}\,d^2k_t .
+\label{eq:annex_TF_inverse}
+\end{equation}
+On vérifie \eqref{eq:annex_TF_inverse} en reportant \eqref{eq:annex_TF} dans son membre de droite :
+\begin{equation}
+\frac{1}{(2\pi)^2}\iint_{\mathbb R^2}\tilde f(\vec k_t,z)\,e^{i\vec k_t\cdot\vec\rho}\,d^2k_t
+=
+\iint_{\mathbb R^2}f(\vec\rho',z)
+\left[
+\frac{1}{(2\pi)^2}\iint_{\mathbb R^2}
+e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2k_t
+\right]d^2\rho' .
+\label{eq:annex_verif_inverse}
+\end{equation}
+La parenthèse vaut $\delta(\vec\rho-\vec\rho')$, d'après l'identité
+\begin{equation}
+\frac{1}{(2\pi)^2}\iint_{\mathbb R^2}
+e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2k_t
+=\delta(\vec\rho-\vec\rho'),
+\label{eq:annex_delta_2d}
+\end{equation}
+si bien que le membre de droite se réduit à $f(\vec\rho,z)$.
+
+La fonction de Green ne dépend de $\vec\rho$ et de $\vec\rho'$ que par la différence $\vec\rho-\vec\rho'$, parce que l'espace libre est invariant par translation dans le plan transverse. On peut donc écrire
+\begin{equation}
+G_0(\vec\rho,z;\vec\rho',z')
+=\frac{1}{(2\pi)^2}\iint_{\mathbb R^2}
+\hat G(\vec k_t;z,z')\,
+e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2k_t,
+\label{eq:annex_Green_FT}
+\end{equation}
+avec
+\begin{equation}
+\hat G(\vec k_t;z,z')
+=\iint_{\mathbb R^2}
+G_0(\vec\rho,z;\vec\rho',z')\,
+e^{-i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2(\rho-\rho').
+\label{eq:annex_hatG_def}
+\end{equation}
+L'équation \eqref{eq:annex_Green_FT} est exactement l'équation \eqref{eq:Green_FT} de la section~4.5.2.
+
+Au sens strict, l'intégrale \eqref{eq:annex_hatG_def} n'est pas absolument convergente. Pour $z\ne z'$ fixés, on a en effet $|G_0|\sim1/(4\pi|\vec\rho-\vec\rho'|)$ lorsque $|\vec\rho-\vec\rho'|\to\infty$, et l'intégrale $\int d^2\rho/|\vec\rho|$ diverge logarithmiquement. La transformée est donc entendue au sens des distributions tempérées $\mathcal S'$. En pratique, on peut régulariser en remplaçant $G_0$ par $G_0\,e^{-\varepsilon|\vec\rho-\vec\rho'|}$ et en faisant tendre $\varepsilon\to0^+$ ; le résultat ne dépend pas de la régularisation. Les intégrales spectrales finales, elles, sont convergentes comme intégrales impropres, comme le montre la section~\ref{annex:branche}.
+
+\subsection{Action du laplacien sur une onde plane}
+\label{annex:laplacien}
+
+Calculons l'action de $\nabla^2=\partial_x^2+\partial_y^2+\partial_z^2$ sur chaque exponentielle de \eqref{eq:annex_Green_FT}. Pour $\vec k_t$ fixé, posons
+\begin{equation}
+\phi_{\vec k_t}(\vec\rho)=e^{i\vec k_t\cdot\vec\rho}
+=e^{i(k_xx+k_yy)}.
+\label{eq:annex_onde_plane}
+\end{equation}
+Les dérivées première et seconde en $x$ valent
+\begin{equation}
+\partial_x\phi_{\vec k_t}=ik_x\phi_{\vec k_t},
+\qquad
+\partial_x^2\phi_{\vec k_t}=(ik_x)^2\phi_{\vec k_t}=-k_x^2\phi_{\vec k_t},
+\label{eq:annex_derivee_x}
+\end{equation}
+et de même
+\begin{equation}
+\partial_y\phi_{\vec k_t}=ik_y\phi_{\vec k_t},
+\qquad
+\partial_y^2\phi_{\vec k_t}=(ik_y)^2\phi_{\vec k_t}=-k_y^2\phi_{\vec k_t}.
+\label{eq:annex_derivee_y}
+\end{equation}
+En additionnant \eqref{eq:annex_derivee_x} et \eqref{eq:annex_derivee_y}, il vient
+\begin{equation}
+\left(\partial_x^2+\partial_y^2\right)\phi_{\vec k_t}
+=-(k_x^2+k_y^2)\phi_{\vec k_t}
+=-k_t^2\phi_{\vec k_t},
+\qquad
+k_t^2=k_x^2+k_y^2.
+\label{eq:annex_laplacien_transverse}
+\end{equation}
+La dérivée en $z$ ne porte que sur $\hat G$, tandis que les dérivées transverses ne portent que sur l'exponentielle. En appliquant $\nabla^2$ à \eqref{eq:annex_Green_FT}, on obtient donc
+\begin{equation}
+\nabla^2G_0
+=\frac{1}{(2\pi)^2}\iint_{\mathbb R^2}
+\left[
+\partial_z^2\hat G(\vec k_t;z,z')
+-k_t^2\hat G(\vec k_t;z,z')
+\right]
+e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2k_t .
+\label{eq:annex_nabla2_G}
+\end{equation}
+En ajoutant $k_0^2G_0$, dont la transformée est $k_0^2\hat G$, on obtient
+\begin{equation}
+\left(\nabla^2+k_0^2\right)G_0
+=\frac{1}{(2\pi)^2}\iint_{\mathbb R^2}
+\left[
+\partial_z^2\hat G
++\left(k_0^2-k_t^2\right)\hat G
+\right]
+e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2k_t .
+\label{eq:annex_helmholtz_spectral}
+\end{equation}
+On pose alors
+\begin{equation}
+k_z^2=k_0^2-k_t^2=k_0^2-k_x^2-k_y^2.
+\label{eq:annex_kz}
+\end{equation}
+La quantité $k_z$ est pour l'instant une racine carrée algébrique ; le choix de la branche est discuté en section~\ref{annex:branche}.
+
+\subsection{Transformée de la distribution de Dirac}
+\label{annex:delta}
+
+Le second membre de \eqref{eq:annex_helmholtz} est la distribution de Dirac en trois dimensions. Elle se factorise en
+\begin{equation}
+\delta(\vec r-\vec r')
+=\delta(\vec\rho-\vec\rho')\,\delta(z-z'),
+\qquad
+\delta(\vec\rho-\vec\rho')=\delta(x-x')\delta(y-y').
+\label{eq:annex_delta_factorisee}
+\end{equation}
+La transformée de Fourier transverse de $\delta(\vec\rho-\vec\rho')$ vaut l'unité :
+\begin{equation}
+\iint_{\mathbb R^2}\delta(\vec\rho-\vec\rho')\,
+e^{-i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2(\rho-\rho')=1.
+\label{eq:annex_TF_delta}
+\end{equation}
+En effet, seule la valeur en $\vec\rho=\vec\rho'$ contribue, et l'exponentielle y vaut $1$. La formule inverse correspondante est l'identité \eqref{eq:annex_delta_2d}. En multipliant \eqref{eq:annex_delta_2d} par $\delta(z-z')$, on obtient la représentation spectrale du Dirac tridimensionnel :
+\begin{equation}
+\delta(\vec r-\vec r')
+=\frac{1}{(2\pi)^2}\iint_{\mathbb R^2}
+\delta(z-z')\,
+e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2k_t .
+\label{eq:annex_delta_3d_spectral}
+\end{equation}
+
+\subsection{Équation différentielle pour $\hat G$}
+\label{annex:EDO}
+
+On reporte \eqref{eq:annex_helmholtz_spectral} et \eqref{eq:annex_delta_3d_spectral} dans \eqref{eq:annex_helmholtz}. Les deux membres sont des intégrales de Fourier transverses de même noyau $e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}$ :
+\begin{equation}
+\frac{1}{(2\pi)^2}\iint_{\mathbb R^2}
+\left[
+\partial_z^2\hat G
++k_z^2\hat G
+\right]
+e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2k_t
+=
+-\frac{1}{(2\pi)^2}\iint_{\mathbb R^2}
+\delta(z-z')\,
+e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2k_t .
+\label{eq:annex_egalite_integrales}
+\end{equation}
+La transformée de Fourier transverse est injective sur les distributions tempérées : deux distributions qui ont même transformée sont égales. Pour le voir explicitement, multiplions \eqref{eq:annex_egalite_integrales} par $e^{-i\vec k_t'\cdot(\vec\rho-\vec\rho')}$ et intégrons sur $\vec\rho-\vec\rho'$. En utilisant
+\begin{equation}
+\frac{1}{(2\pi)^2}\iint_{\mathbb R^2}
+e^{i(\vec k_t-\vec k_t')\cdot(\vec\rho-\vec\rho')}\,d^2(\rho-\rho')
+=\delta(\vec k_t-\vec k_t'),
+\label{eq:annex_delta_k}
+\end{equation}
+le membre de gauche devient
+\begin{equation}
+\iint_{\mathbb R^2}
+\left[
+\partial_z^2\hat G(\vec k_t;z,z')+k_z^2\hat G(\vec k_t;z,z')
+\right]
+\delta(\vec k_t-\vec k_t')\,d^2k_t
+=
+\partial_z^2\hat G(\vec k_t';z,z')+k_z'^2\hat G(\vec k_t';z,z'),
+\label{eq:annex_membre_gauche}
+\end{equation}
+tandis que le membre de droite devient $-\delta(z-z')$. En renommant $\vec k_t'$ en $\vec k_t$, on obtient
+\begin{equation}
+\left(\partial_z^2+k_z^2\right)\hat G(\vec k_t;z,z')
+=-\delta(z-z').
+\label{eq:annex_EDO}
+\end{equation}
+C'est l'équation \eqref{eq:Green_1D} de la section~4.5.2. Elle est valable pour chaque $\vec k_t$ fixé, au sens des distributions en $z$.
+
+\subsection{Résolution : condition de saut et solution sortante}
+\label{annex:solution_EDO}
+
+Pour $z\ne z'$, le second membre de \eqref{eq:annex_EDO} est nul et l'équation devient homogène :
+\begin{equation}
+\left(\partial_z^2+k_z^2\right)\hat G=0,
+\qquad z\ne z'.
+\label{eq:annex_EDO_homogene}
+\end{equation}
+C'est une équation différentielle linéaire du second ordre à coefficients constants. Sa solution générale est une combinaison de $e^{-ik_zz}$ et de $e^{+ik_zz}$ :
+\begin{equation}
+\hat G(\vec k_t;z,z')=
+\begin{cases}
+A\,e^{-ik_zz}+B\,e^{+ik_zz}, & z>z',\\[2pt]
+C\,e^{-ik_zz}+D\,e^{+ik_zz}, & z<z'.
+\end{cases}
+\label{eq:annex_solution_generale}
+\end{equation}
+La condition de rayonnement impose qu'aucune onde ne vienne de $z=+\infty$ ni de $z=-\infty$. Avec la convention temporelle $e^{i\omega t}$, une onde $e^{-ik_zz}$ se propage vers les $z$ croissants lorsque $k_z>0$, et $e^{+ik_zz}$ vers les $z$ décroissants. Pour $z>z'$, on ne garde donc que $e^{-ik_zz}$ ; pour $z<z'$, on ne garde que $e^{+ik_zz}$. Ainsi $B=0$ et $C=0$, et
+\begin{equation}
+\hat G(\vec k_t;z,z')=
+\begin{cases}
+A\,e^{-ik_zz}, & z>z',\\
+D\,e^{+ik_zz}, & z<z'.
+\end{cases}
+\label{eq:annex_solution_sortante}
+\end{equation}
+
+La fonction de Green est continue en $z=z'$ : l'équation \eqref{eq:annex_EDO} ne contient qu'une dérivée seconde, donc $\hat G$ ne peut présenter qu'un saut de dérivée première, pas un saut de valeur. En écrivant la continuité,
+\begin{equation}
+A\,e^{-ik_zz'}=D\,e^{+ik_zz'},
+\label{eq:annex_continuite}
+\end{equation}
+on peut poser
+\begin{equation}
+A=C_0\,e^{+ik_zz'},
+\qquad
+D=C_0\,e^{-ik_zz'},
+\label{eq:annex_AB}
+\end{equation}
+où $C_0$ est une constante indépendante de $z$. Alors
+\begin{equation}
+\hat G(\vec k_t;z,z')=
+\begin{cases}
+C_0\,e^{-ik_z(z-z')}, & z>z',\\
+C_0\,e^{+ik_z(z-z')}, & z<z',
+\end{cases}
+=C_0\,e^{-ik_z|z-z'|}.
+\label{eq:annex_G_abs}
+\end{equation}
+
+La constante $C_0$ est fixée par le saut de la dérivée première. Intégrons \eqref{eq:annex_EDO} sur un intervalle $[z'-\varepsilon,z'+\varepsilon]$ :
+\begin{equation}
+\int_{z'-\varepsilon}^{z'+\varepsilon}
+\partial_z^2\hat G\,dz
++k_z^2\int_{z'-\varepsilon}^{z'+\varepsilon}
+\hat G\,dz
+=-1.
+\label{eq:annex_integration_EDO}
+\end{equation}
+La seconde intégrale tend vers zéro lorsque $\varepsilon\to0^+$, car $\hat G$ est continue et bornée au voisinage de $z'$. La première s'intègre exactement :
+\begin{equation}
+\int_{z'-\varepsilon}^{z'+\varepsilon}
+\partial_z^2\hat G\,dz
+=\partial_z\hat G(z'+\varepsilon)-\partial_z\hat G(z'-\varepsilon).
+\label{eq:annex_saut}
+\end{equation}
+À la limite $\varepsilon\to0^+$,
+\begin{equation}
+\partial_z\hat G(z'^+)-\partial_z\hat G(z'^-)=-1.
+\label{eq:annex_saut_final}
+\end{equation}
+Or, d'après \eqref{eq:annex_G_abs},
+\begin{equation}
+\partial_z\hat G=
+\begin{cases}
+-ik_zC_0\,e^{-ik_z(z-z')}, & z>z',\\[2pt]
++ik_zC_0\,e^{+ik_z(z-z')}, & z<z'.
+\end{cases}
+\label{eq:annex_derivee_G}
+\end{equation}
+En $z=z'$, les exponentielles valent $1$, donc
+\begin{equation}
+\partial_z\hat G(z'^+)=-ik_zC_0,
+\qquad
+\partial_z\hat G(z'^-)=+ik_zC_0.
+\label{eq:annex_derivees_en_zp}
+\end{equation}
+Le saut vaut donc
+\begin{equation}
+-ik_zC_0-(+ik_zC_0)=-2ik_zC_0.
+\label{eq:annex_saut_explicite}
+\end{equation}
+En identifiant avec \eqref{eq:annex_saut_final},
+\begin{equation}
+-2ik_zC_0=-1
+\quad\Longrightarrow\quad
+C_0=\frac{1}{2ik_z}.
+\label{eq:annex_C0}
+\end{equation}
+D'où
+\begin{equation}
+\hat G(\vec k_t;z,z')=
+\frac{e^{-ik_z|z-z'|}}{2ik_z}.
+\label{eq:annex_hatG_solution}
+\end{equation}
+C'est la solution \eqref{eq:Green_1D_solution} utilisée dans la section~4.5.2.
+
+On vérifie immédiatement que
+\begin{equation}
+\hat G(\vec k_t;z,z')=\hat G(\vec k_t;z',z),
+\label{eq:annex_symetrie_hatG}
+\end{equation}
+puisque $|z-z'|=|z'-z|$ et que l'expression ne dépend pas du signe de la différence. Cette symétrie est la trace, dans le domaine spectral, de la réciprocité de la fonction de Green scalaire.
+
+\subsection{Retour à la représentation de Weyl}
+\label{annex:Weyl_final}
+
+On reporte \eqref{eq:annex_hatG_solution} dans \eqref{eq:annex_Green_FT} :
+\begin{equation}
+G_0(\vec r,\vec r')
+=\frac{1}{(2\pi)^2}\iint_{\mathbb R^2}
+\frac{e^{-ik_z|z-z'|}}{2ik_z}\,
+e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2k_t .
+\label{eq:annex_Weyl_etape1}
+\end{equation}
+On sort les facteurs indépendants de $\vec k_t$ et on simplifie le préfacteur :
+\begin{equation}
+\frac{1}{(2\pi)^2}\frac{1}{2i}
+=\frac{1}{4\pi^2}\frac{1}{2i}
+=\frac{1}{4\pi^2}\frac{-i}{2}
+=\frac{-i}{8\pi^2}.
+\label{eq:annex_prefacteur_Weyl}
+\end{equation}
+En effet, $1/(2i)=-i/2$. On obtient finalement
+\begin{equation}
+G_0(\vec r,\vec r')
+=\frac{-i}{8\pi^2}\iint_{\mathbb R^2}
+\frac{1}{k_z}\,
+e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}
+e^{-ik_z|z-z'|}\,d^2k_t,
+\label{eq:annex_Weyl}
+\end{equation}
+qui est la représentation \eqref{eq:Weyl} de la section~4.5.2.
+
+\paragraph{Vérification directe.}
+On peut retrouver l'équation de Helmholtz à partir de \eqref{eq:annex_Weyl} sans passer par la transformée inverse. Appliquons $\nabla^2+k_0^2$ sous l'intégrale. Pour chaque $\vec k_t$,
+\begin{equation}
+\left(\nabla^2+k_0^2\right)
+e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}e^{-ik_z|z-z'|}
+=
+e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}
+\left(\partial_z^2+k_z^2\right)e^{-ik_z|z-z'|},
+\label{eq:annex_operateur_plan}
+\end{equation}
+car $\nabla^2=\partial_z^2-k_t^2$ et $k_0^2-k_t^2=k_z^2$. La dérivée de l'exponentielle en $|z-z'|$ s'écrit, au sens des distributions,
+\begin{equation}
+\partial_z e^{-ik_z|z-z'|}
+=-ik_z\,\mathrm{sgn}(z-z')\,e^{-ik_z|z-z'|},
+\label{eq:annex_derivee_abs}
+\end{equation}
+puis
+\begin{equation}
+\partial_z^2e^{-ik_z|z-z'|}
+=-k_z^2e^{-ik_z|z-z'|}
+-2ik_z\,\delta(z-z')\,e^{-ik_z|z-z'|}.
+\label{eq:annex_derivee_seconde_abs}
+\end{equation}
+Le premier terme de \eqref{eq:annex_derivee_seconde_abs} annule $k_z^2e^{-ik_z|z-z'|}$ dans \eqref{eq:annex_operateur_plan} ; il reste
+\begin{equation}
+\left(\partial_z^2+k_z^2\right)e^{-ik_z|z-z'|}
+=-2ik_z\,\delta(z-z').
+\label{eq:annex_operateur_delta}
+\end{equation}
+En reportant dans \eqref{eq:annex_Weyl},
+\begin{equation}
+\left(\nabla^2+k_0^2\right)G_0
+=\frac{-i}{8\pi^2}\iint_{\mathbb R^2}
+\frac{1}{k_z}\left(-2ik_z\right)\delta(z-z')\,
+e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2k_t .
+\label{eq:annex_verif_etape1}
+\end{equation}
+Le produit $(-i)(-2i)=2i^2=-2$ et les $k_z$ se simplifient :
+\begin{equation}
+\left(\nabla^2+k_0^2\right)G_0
+=-\frac{2}{8\pi^2}\delta(z-z')
+\iint_{\mathbb R^2}e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2k_t .
+\label{eq:annex_verif_etape2}
+\end{equation}
+Or, d'après \eqref{eq:annex_delta_2d},
+\begin{equation}
+\iint_{\mathbb R^2}e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2k_t
+=(2\pi)^2\delta(\vec\rho-\vec\rho').
+\label{eq:annex_integrale_delta}
+\end{equation}
+Donc
+\begin{equation}
+\left(\nabla^2+k_0^2\right)G_0
+=-\frac{2(2\pi)^2}{8\pi^2}
+\delta(z-z')\delta(\vec\rho-\vec\rho')
+=-\delta(\vec r-\vec r'),
+\label{eq:annex_verif_finale}
+\end{equation}
+car $2(2\pi)^2/(8\pi^2)=2\cdot4\pi^2/(8\pi^2)=1$. La représentation \eqref{eq:annex_Weyl} est donc bien la fonction de Green sortante.
+
+\subsection{Choix de la branche de $k_z$ et convergence}
+\label{annex:branche}
+
+La racine $k_z=\sqrt{k_0^2-k_t^2}$ est à valeurs complexes lorsque $k_t>k_0$. La condition de rayonnement fixe la branche : on choisit
+\begin{equation}
+\mathrm{Im}\,k_z\le0
+\qquad\text{pour tout }k_t\ge0,
+\label{eq:annex_branche}
+\end{equation}
+avec continuité par rapport à $k_t$. Pour $0\le k_t<k_0$, $k_z$ est réel et positif :
+\begin{equation}
+k_z=\sqrt{k_0^2-k_t^2}>0,
+\qquad
+e^{-ik_z|z-z'|}
+=e^{-i\sqrt{k_0^2-k_t^2}\,|z-z'|},
+\label{eq:annex_propagatif}
+\end{equation}
+ce qui décrit une onde propagative. Pour $k_t>k_0$, on pose
+\begin{equation}
+k_z=-i\sqrt{k_t^2-k_0^2},
+\qquad
+e^{-ik_z|z-z'|}
+=e^{-\sqrt{k_t^2-k_0^2}\,|z-z'|},
+\label{eq:annex_evanescent}
+\end{equation}
+qui décroît exponentiellement loin du plan source : c'est une onde évanescente. Le signe de $k_z$ est donc celui qui assure la décroissance dans les deux demi-espaces, et non la croissance.
+
+Au point $k_t=k_0$, $k_z=0$ et l'intégrande de \eqref{eq:annex_Weyl} présente une singularité intégrale. En coordonnées polaires, $d^2k_t=k_t\,dk_t\,d\psi$, et le comportement local est
+\begin{equation}
+\frac{k_t\,dk_t}{k_z}
+\sim
+\frac{k_0\,dk_t}{\sqrt{2k_0(k_0-k_t)}}
+\sim
+\sqrt{\frac{k_0}{2}}\frac{dk_t}{\sqrt{k_0-k_t}},
+\label{eq:annex_singularite_k0}
+\end{equation}
+qui est intégrable. La représentation de Weyl est donc convergente comme intégrale impropre, la singularité en $k_t=k_0$ étant d'ordre $1/2$.
+
+Pour $k_t\to\infty$, on a $1/k_z\sim i/k_t$. Après intégration angulaire, l'intégrande fait apparaître des fonctions de Bessel $J_n(k_t|\vec\rho-\vec\rho'|)$, dont l'intégrale est conditionnellement convergente. Lorsque $z\ne z'$, le facteur $e^{-\sqrt{k_t^2-k_0^2}\,|z-z'|}$ de \eqref{eq:annex_evanescent} rétablit de plus une décroissance exponentielle. La représentation \eqref{eq:annex_Weyl} est donc bien définie, à la fois pour $z\ne z'$ et dans la limite $z\to z'$.
+
+\paragraph{Interprétation en ondes planes.}
+Chaque terme de \eqref{eq:annex_Weyl} est une onde plane. Pour $z>z'$, le vecteur d'onde est $\vec k=(k_x,k_y,-k_z)$, de norme $k_0$ puisque $k_x^2+k_y^2+k_z^2=k_0^2$ ; pour $z<z'$, c'est $\vec k=(k_x,k_y,+k_z)$. La représentation de Weyl décompose donc la fonction de Green en un spectre continu d'ondes planes : les composantes $k_t<k_0$ sont propagatives, les composantes $k_t>k_0$ sont évanescentes.
+
+\paragraph{Bilan.}
+La chaîne de calcul est donc
+\begin{equation}
+\begin{aligned}
+\left(\nabla^2+k_0^2\right)G_0=-\delta
+&\;\xrightarrow{\text{TF transverse}}\;
+\left(\partial_z^2+k_z^2\right)\hat G=-\delta(z-z')\\
+&\;\xrightarrow{\text{solution sortante}}\;
+\hat G=\frac{e^{-ik_z|z-z'|}}{2ik_z}\\
+&\;\xrightarrow{\text{TF inverse}}\;
+G_0=\frac{-i}{8\pi^2}\int\frac{e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}e^{-ik_z|z-z'|}}{k_z}\,d^2k_t .
+\end{aligned}
+\label{eq:annex_bilan}
+\end{equation}
+Les équations \eqref{eq:annex_EDO}, \eqref{eq:annex_hatG_solution} et \eqref{eq:annex_Weyl} sont respectivement les équations \eqref{eq:Green_1D}, \eqref{eq:Green_1D_solution} et \eqref{eq:Weyl} de la section~4.5.2.
 
 \begin{thebibliography}{9}
 
