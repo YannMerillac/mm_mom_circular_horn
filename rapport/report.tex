@@ -1280,7 +1280,7 @@ Le préfacteur de \eqref{eq:Yfs_spectrale} s'obtient explicitement à partir de 
 =\frac{1}{4\pi^2\omega\mu_0}.
 \label{eq:prefacteur_Yfs}
 \end{equation}
-La formule \eqref{eq:Yfs_spectrale} est exacte. Elle montre que $\mathbf Y^{fs}$ est une superposition de contributions planes, chaque composante spectrale $\vec k_t$ apportant la contribution $\mathbf D_t/k_z$.
+La formule \eqref{eq:Yfs_spectrale} est exacte. Elle montre que $\mathbf Y^{fs}$ est une superposition de contributions planes, chaque composante spectrale $\vec k_t$ apportant la contribution $\mathbf D_t/k_z$. Le détail de ce report — échange des intégrales, factorisation des intégrales de surface, passage aux transformées de Fourier et reconnaissance du tenseur $\mathbf D_t$ — est donné dans l'annexe~\ref{annex:factorisation}.
 
 Pour les modes réels utilisés dans ce rapport, la transformée vérifie
 \begin{equation}
@@ -2392,7 +2392,7 @@ Les perspectives immédiates sont l'utilisation d'un baffle fini, la prise en co
 \label{annex:calculs45}
 % ==========================================================
 
-Ce chapitre reprend, pas à pas, les calculs dont les résultats sont utilisés dans la section~4.5. L'objectif est de rendre explicites les intermédiaires algébriques et les arguments de distribution qui y sont résumés. On commence par la représentation de Weyl de la fonction de Green scalaire et par l'équation différentielle qui gouverne sa transformée transverse, c'est-à-dire les équations~\eqref{eq:Green_FT} à~\eqref{eq:Weyl}. Les étapes suivantes de la section~4.5 — dyade magnétique, bloc tangentiel, factorisation des intégrales de surface et intégration azimutale — seront détaillées de la même manière dans les sections suivantes de cette annexe.
+Ce chapitre reprend, pas à pas, les calculs dont les résultats sont utilisés dans la section~4.5. L'objectif est de rendre explicites les intermédiaires algébriques et les arguments de distribution qui y sont résumés. La section~\ref{annex:Weyl} détaille la représentation de Weyl de la fonction de Green scalaire et l'équation différentielle qui gouverne sa transformée transverse, c'est-à-dire les équations~\eqref{eq:Green_FT} à~\eqref{eq:Weyl}. La section~\ref{annex:factorisation} détaille le report de la représentation spectrale \eqref{eq:GHM_tt_spectrale} dans la définition \eqref{eq:Yfs_integrale_rappel} de $Y^{fs}_{pq}$ : échange des intégrales, factorisation des deux intégrales de surface, transformées de Fourier des modes et obtention de la formule spectrale \eqref{eq:Yfs_spectrale}. Les autres étapes de la section~4.5 — intégration azimutale, noyau $\mathcal K_{pq}$ et décomposition de $\mathbf D_t$ — seront ajoutées de la même manière.
 
 \section{Représentation de Weyl et équation différentielle pour $\hat G$}
 \label{annex:Weyl}
@@ -2865,6 +2865,294 @@ G_0=\frac{-i}{8\pi^2}\int\frac{e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}e^{-ik_z|z-
 \label{eq:annex_bilan}
 \end{equation}
 Les équations \eqref{eq:annex_EDO}, \eqref{eq:annex_hatG_solution} et \eqref{eq:annex_Weyl} sont respectivement les équations \eqref{eq:Green_1D}, \eqref{eq:Green_1D_solution} et \eqref{eq:Weyl} de la section~4.5.2.
+
+\section{Factorisation des intégrales de surface et transformées de Fourier}
+\label{annex:factorisation}
+
+\subsection{Point de départ}
+\label{annex:factorisation_depart}
+
+La matrice d'admittance de rayonnement est définie par \eqref{eq:Yfs_integrale_rappel} :
+\begin{equation}
+Y^{fs}_{pq}
+=-2\iint_{S_a}\!\iint_{S_a}
+\vec h_p^{(a)}(\vec r)\cdot
+\overline{\overline{\mathbf G}}_{HM}(\vec r,\vec r')\cdot
+\left[\hat z\times\vec e_q^{(a)}(\vec r')\right]
+\,dS'\,dS .
+\label{eq:annex_Yfs_double}
+\end{equation}
+Pour alléger les notations, on omet dans la suite la mention de l'ouverture $(a)$ : $\vec h_p$ et $\vec e_q$ sont les modes définis sur $S_a$. La forme bilinéaire s'écrit en composantes
+\begin{equation}
+\vec h_p\cdot\overline{\overline{\mathbf G}}_{HM}\cdot
+\left[\hat z\times\vec e_q\right]
+=
+\sum_{a,b}h_{p,a}(\vec r)\,
+\left[\overline{\overline{\mathbf G}}_{HM}\right]_{ab}(\vec r,\vec r')\,
+\left[\hat z\times\vec e_q\right]_b(\vec r').
+\label{eq:annex_bilineaire_composantes}
+\end{equation}
+Comme $\vec h_p$ et $\hat z\times\vec e_q$ sont tangents à l'ouverture, seuls $a,b\in\{x,y\}$ contribuent. Le bloc tangentiel est donné par \eqref{eq:GHM_tt_spectrale} :
+\begin{equation}
+\left[\overline{\overline{\mathbf G}}_{HM}\right]_{ab}
+=-\frac{1}{8\pi^2\omega\mu_0}
+\iint_{\mathbb R^2}
+\frac{k_0^2\delta_{ab}-k_ak_b}{k_z}\,
+e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2k_t,
+\qquad a,b\in\{x,y\}.
+\label{eq:annex_bloc_tangentiel}
+\end{equation}
+
+\subsection{Report de la représentation spectrale}
+\label{annex:factorisation_report}
+
+On reporte \eqref{eq:annex_bloc_tangentiel} dans \eqref{eq:annex_Yfs_double}, en utilisant \eqref{eq:annex_bilineaire_composantes} :
+\begin{equation}
+\begin{aligned}
+Y^{fs}_{pq}
+&=-2\iint_{S_a}\!\iint_{S_a}
+\sum_{a,b}h_{p,a}(\vec\rho)\\
+&\qquad\times
+\left[
+-\frac{1}{8\pi^2\omega\mu_0}
+\iint_{\mathbb R^2}
+\frac{k_0^2\delta_{ab}-k_ak_b}{k_z}\,
+e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2k_t
+\right]
+\left[\hat z\times\vec e_q\right]_b(\vec\rho')
+\,dS'\,dS .
+\end{aligned}
+\label{eq:annex_substitution}
+\end{equation}
+Le facteur global vaut
+\begin{equation}
+(-2)\times\left(-\frac{1}{8\pi^2\omega\mu_0}\right)
+=\frac{2}{8\pi^2\omega\mu_0}
+=\frac{1}{4\pi^2\omega\mu_0}.
+\label{eq:annex_prefacteur_factorisation}
+\end{equation}
+En sortant ce facteur et l'intégrale spectrale, on obtient
+\begin{equation}
+\begin{aligned}
+Y^{fs}_{pq}
+&=\frac{1}{4\pi^2\omega\mu_0}
+\iint_{\mathbb R^2}\frac{d^2k_t}{k_z}
+\sum_{a,b}\left(k_0^2\delta_{ab}-k_ak_b\right)\\
+&\qquad\times
+\iint_{S_a}\!\iint_{S_a}
+h_{p,a}(\vec\rho)\,
+e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,
+\left[\hat z\times\vec e_q\right]_b(\vec\rho')
+\,dS'\,dS .
+\end{aligned}
+\label{eq:annex_echange}
+\end{equation}
+
+\subsection{Factorisation des intégrales de surface}
+\label{annex:factorisation_produit}
+
+L'exponentielle se factorise en
+\begin{equation}
+e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}
+=e^{+i\vec k_t\cdot\vec\rho}\,
+e^{-i\vec k_t\cdot\vec\rho'}.
+\label{eq:annex_exponentielle_factorisee}
+\end{equation}
+La double intégrale de \eqref{eq:annex_echange} devient donc
+\begin{equation}
+\begin{aligned}
+&\iint_{S_a}\!\iint_{S_a}
+h_{p,a}(\vec\rho)\,
+e^{+i\vec k_t\cdot\vec\rho}\,
+e^{-i\vec k_t\cdot\vec\rho'}\,
+\left[\hat z\times\vec e_q\right]_b(\vec\rho')
+\,dS'\,dS\\
+&\qquad=
+\left[
+\iint_{S_a}h_{p,a}(\vec\rho)\,
+e^{+i\vec k_t\cdot\vec\rho}\,dS
+\right]
+\left[
+\iint_{S_a}\left[\hat z\times\vec e_q\right]_b(\vec\rho')\,
+e^{-i\vec k_t\cdot\vec\rho'}\,dS'
+\right].
+\end{aligned}
+\label{eq:annex_factorisation}
+\end{equation}
+En reportant \eqref{eq:annex_factorisation} dans \eqref{eq:annex_echange}, il vient
+\begin{equation}
+\begin{aligned}
+Y^{fs}_{pq}
+&=\frac{1}{4\pi^2\omega\mu_0}
+\iint_{\mathbb R^2}\frac{d^2k_t}{k_z}
+\sum_{a,b}\left(k_0^2\delta_{ab}-k_ak_b\right)\\
+&\qquad\times
+\left[
+\iint_{S_a}h_{p,a}(\vec\rho)\,
+e^{+i\vec k_t\cdot\vec\rho}\,dS
+\right]
+\left[
+\iint_{S_a}\left[\hat z\times\vec e_q\right]_b(\vec\rho')\,
+e^{-i\vec k_t\cdot\vec\rho'}\,dS'
+\right].
+\end{aligned}
+\label{eq:annex_Yfs_factoree}
+\end{equation}
+
+\subsection{Transformées de Fourier des modes}
+\label{annex:factorisation_transformees}
+
+La convention de transformée est celle de \eqref{eq:TF_transverse} :
+\begin{equation}
+\tilde{\vec f}(\vec k_t)
+=\iint_{S_a}\vec f(\vec\rho)\,
+e^{-i\vec k_t\cdot\vec\rho}\,dS .
+\label{eq:annex_TF_transverse}
+\end{equation}
+En composantes,
+\begin{equation}
+\tilde f_a(\vec k_t)
+=\iint_{S_a}f_a(\vec\rho)\,
+e^{-i\vec k_t\cdot\vec\rho}\,dS .
+\label{eq:annex_TF_composante}
+\end{equation}
+La première intégrale de \eqref{eq:annex_Yfs_factoree} contient $e^{+i\vec k_t\cdot\vec\rho}$. En comparant avec \eqref{eq:annex_TF_composante}, on reconnaît la transformée évaluée en $-\vec k_t$ :
+\begin{equation}
+\iint_{S_a}h_{p,a}(\vec\rho)\,
+e^{+i\vec k_t\cdot\vec\rho}\,dS
+=
+\iint_{S_a}h_{p,a}(\vec\rho)\,
+e^{-i(-\vec k_t)\cdot\vec\rho}\,dS
+=
+\tilde h_{p,a}(-\vec k_t).
+\label{eq:annex_argument_moins}
+\end{equation}
+La seconde intégrale contient $e^{-i\vec k_t\cdot\vec\rho'}$ ; c'est donc la transformée évaluée en $+\vec k_t$ :
+\begin{equation}
+\iint_{S_a}\left[\hat z\times\vec e_q\right]_b(\vec\rho')\,
+e^{-i\vec k_t\cdot\vec\rho'}\,dS'
+=
+\widetilde{\left[\hat z\times\vec e_q\right]}_b(\vec k_t).
+\label{eq:annex_argument_plus}
+\end{equation}
+Le produit vectoriel $\hat z\times$ est une opération linéaire à coefficients constants ; il commute avec l'intégrale de surface :
+\begin{equation}
+\begin{aligned}
+\widetilde{\left[\hat z\times\vec e_q\right]}(\vec k_t)
+&=\iint_{S_a}\hat z\times\vec e_q(\vec\rho')\,
+e^{-i\vec k_t\cdot\vec\rho'}\,dS'\\
+&=\hat z\times
+\iint_{S_a}\vec e_q(\vec\rho')\,
+e^{-i\vec k_t\cdot\vec\rho'}\,dS'
+=\hat z\times\tilde{\vec e}_q(\vec k_t).
+\end{aligned}
+\label{eq:annex_commutation_croix}
+\end{equation}
+En composantes,
+\begin{equation}
+\widetilde{\left[\hat z\times\vec e_q\right]}_b(\vec k_t)
+=
+\left[\hat z\times\tilde{\vec e}_q(\vec k_t)\right]_b .
+\label{eq:annex_composante_croix}
+\end{equation}
+
+\subsection{Reconnaissance du tenseur $\mathbf D_t$}
+\label{annex:factorisation_Dt}
+
+En reportant \eqref{eq:annex_argument_moins}, \eqref{eq:annex_argument_plus} et \eqref{eq:annex_composante_croix} dans \eqref{eq:annex_Yfs_factoree}, on obtient
+\begin{equation}
+\begin{aligned}
+Y^{fs}_{pq}
+&=\frac{1}{4\pi^2\omega\mu_0}
+\iint_{\mathbb R^2}\frac{d^2k_t}{k_z}
+\sum_{a,b}\left(k_0^2\delta_{ab}-k_ak_b\right)\\
+&\qquad\times
+\tilde h_{p,a}(-\vec k_t)\,
+\left[\hat z\times\tilde{\vec e}_q(\vec k_t)\right]_b .
+\end{aligned}
+\label{eq:annex_Yfs_somme}
+\end{equation}
+Posons
+\begin{equation}
+\left(\mathbf D_t(\vec k_t)\right)_{ab}
+=k_0^2\delta_{ab}-k_ak_b,
+\qquad a,b\in\{x,y\}.
+\label{eq:annex_Dt_composantes}
+\end{equation}
+La somme sur $a$ et $b$ est alors exactement le produit scalaire
+\begin{equation}
+\begin{aligned}
+&\sum_{a,b}\tilde h_{p,a}(-\vec k_t)\,
+\left(\mathbf D_t\right)_{ab}\,
+\left[\hat z\times\tilde{\vec e}_q(\vec k_t)\right]_b\\
+&\qquad=
+\tilde{\vec h}_p(-\vec k_t)\cdot
+\mathbf D_t(\vec k_t)\cdot
+\left[\hat z\times\tilde{\vec e}_q(\vec k_t)\right].
+\end{aligned}
+\label{eq:annex_produit_Dt}
+\end{equation}
+En reportant \eqref{eq:annex_produit_Dt} dans \eqref{eq:annex_Yfs_somme}, il vient finalement
+\begin{equation}
+\begin{aligned}
+Y^{fs}_{pq}
+&=\frac{1}{4\pi^2\omega\mu_0}
+\int_{\mathbb R^2}\frac{d^2k_t}{k_z}\,
+\tilde{\vec h}_p(-\vec k_t)\cdot
+\mathbf D_t(\vec k_t)\\
+&\qquad\qquad\cdot
+\left[\hat z\times\tilde{\vec e}_q(\vec k_t)\right],
+\end{aligned}
+\label{eq:annex_Yfs_spectrale}
+\end{equation}
+qui est la formule \eqref{eq:Yfs_spectrale} de la section~4.5.2.
+
+Le tenseur $\mathbf D_t$ s'écrit aussi sous forme dyadique. Comme
+\begin{equation}
+\left(\vec k_t\otimes\vec k_t\right)_{ab}=k_ak_b,
+\qquad
+\left(\mathbf I_t\right)_{ab}=\delta_{ab},
+\qquad
+\mathbf I_t=\hat x\hat x+\hat y\hat y,
+\label{eq:annex_dyade_Dt}
+\end{equation}
+on a bien
+\begin{equation}
+\mathbf D_t(\vec k_t)
+=k_0^2\,\mathbf I_t-\vec k_t\otimes\vec k_t,
+\label{eq:annex_Dt}
+\end{equation}
+c'est-à-dire l'équation \eqref{eq:Dt}.
+
+\subsection{Remarques sur les signes et la justification}
+\label{annex:factorisation_remarques}
+
+\paragraph{Origine des signes.}
+Le signe $+$ dans l'exponentielle de \eqref{eq:annex_bloc_tangentiel} provient de la représentation de Weyl : le noyau dépend de $\vec\rho-\vec\rho'$, d'où
+\begin{equation}
+e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}
+=e^{+i\vec k_t\cdot\vec\rho}\,e^{-i\vec k_t\cdot\vec\rho'}.
+\label{eq:annex_origine_signes}
+\end{equation}
+La convention \eqref{eq:annex_TF_transverse} contient, elle, un signe $-$. Le premier facteur, testé contre $h_p$, est donc évalué en $-\vec k_t$ ; le second, testé contre $e_q$, est évalué en $+\vec k_t$. Si l'on avait choisi la convention opposée pour la transformée, les deux arguments auraient été échangés, mais le produit $\tilde{\vec h}_p(-\vec k_t)\cdot\mathbf D_t\cdot[\hat z\times\tilde{\vec e}_q(\vec k_t)]$ aurait été identique.
+
+\paragraph{Préfacteur.}
+Le facteur $1/(4\pi^2\omega\mu_0)$ de \eqref{eq:annex_Yfs_spectrale} résulte de la combinaison du $-2$ de \eqref{eq:annex_Yfs_double} et du $-1/(8\pi^2\omega\mu_0)$ de \eqref{eq:annex_bloc_tangentiel} :
+\begin{equation}
+(-2)\times\left(-\frac{1}{8\pi^2\omega\mu_0}\right)
+=\frac{1}{4\pi^2\omega\mu_0}.
+\label{eq:annex_prefacteur_final}
+\end{equation}
+C'est l'équation \eqref{eq:prefacteur_Yfs} de la section~4.5.2.
+
+\paragraph{Justification de l'échange.}
+L'ouverture $S_a$ est compacte et les modes $\vec h_p$, $\vec e_q$ y sont bornés et intégrables. Pour la partie régulière du noyau, l'intégrande est absolument intégrable sur $S_a\times S_a\times\mathbb R^2$ après régularisation, de sorte que le théorème de Fubini permet d'échanger les intégrales de surface et l'intégrale spectrale. La partie singulière, supportée par $\vec r=\vec r'$, est isolée et traitée séparément en section~4.5.3 ; elle ne modifie pas la forme \eqref{eq:annex_Yfs_spectrale}, qui décrit la partie régulière.
+
+\paragraph{Composantes longitudinales.}
+Les indices $a$ et $b$ ne parcourent que $\{x,y\}$ : les composantes $h_{p,z}$ et $[\hat z\times\vec e_q]_z$ sont nulles. C'est pourquoi $\mathbf D_t$ est un tenseur transverse, construit sur $\mathbf I_t=\hat x\hat x+\hat y\hat y$, et non sur l'identité tridimensionnelle.
+
+\paragraph{Forme conjuguée.}
+Pour les modes réels utilisés dans ce rapport, la transformée vérifie \eqref{eq:conjugaison_transformee}. On peut donc remplacer $\tilde{\vec h}_p(-\vec k_t)$ par $\hat z\times\tilde{\vec e}_p^*(\vec k_t)$ et obtenir la forme \eqref{eq:Yfs_spectrale_conjuguee}, équivalente à \eqref{eq:annex_Yfs_spectrale}. Cette réécriture est utilisée dans le code de calcul.
 
 \begin{thebibliography}{9}
 

@@ -1,0 +1,258 @@
+"""Cornet circulaire : cascade intérieure et raccordement à l'ouverture.
+
+Ce module implémente les chapitres 3 et 4 :
+
+* discrétisation du profil du cornet en tronçons cylindriques ;
+* chaînage des jonctions par le produit de Redheffer ;
+* admittance d'entrée ``Y_in`` et champ incident équivalent ``H_inc`` ;
+* résolution du système de Galerkin ``(Y_in + Y_fs) V = 2 H_inc`` ;
+* réflexion au col et bilan de puissance.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+import time
+
+import numpy as np
+
+from .free_space import FreeSpaceAdmittance
+from .junction import (
+    coupling_matrix,
+    junction_s_matrix,
+    propagate_right,
+    redheffer_star,
+)
+from .modes import CircularMode
+
+
+def mode_names(nte: int, ntm: int):
+    """Ordre des modes : TE_{11}..TE_{1,nte}, puis TM_{11}..TM_{1,ntm}."""
+    return [("TE", p) for p in range(1, nte + 1)] + [
+        ("TM", p) for p in range(1, ntm + 1)
+    ]
+
+
+def build_modes(
+    radius: float,
+    frequency: float,
+    nte: int,
+    ntm: int,
+) -> list[CircularMode]:
+    """Modes de l'ordre azimutal n = 1, dans la polarisation co-polarisée.
+
+    La parité par défaut ``'sin'`` donne TE(sin, cos) et TM(sin, -cos),
+    c'est-à-dire le couple excité par une polarisation linéaire selon y.
+    """
+    return [
+        CircularMode(kind, 1, p, radius, frequency)
+        for kind, p in mode_names(nte, ntm)
+    ]
+
+
+def horn_radius(z, a: float, b: float, length: float):
+    """Profil intérieur du cornet : ``r(z) = a + (b-a) (z/L)^1.5``."""
+    return a + (b - a) * (np.asarray(z, dtype=float) / length) ** 1.5
+
+
+def interior_s_matrix(
+    frequency: float,
+    a: float,
+    b: float,
+    length: float,
+    nsec: int,
+    nte: int,
+    ntm: int,
+    verbose: bool = False,
+):
+    """Matrice S du cornet entre le col (port 1) et l'ouverture (port 2).
+
+    Returns
+    -------
+    S_in, modes_in, modes_out
+    """
+    z = np.linspace(0.0, length, nsec + 1)
+    radii = horn_radius(z, a, b, length)
+    dz = length / nsec
+    stations = [build_modes(r, frequency, nte, ntm) for r in radii]
+
+    S_total = None
+    for i in range(1, nsec + 1):
+        modes_left = stations[i - 1]
+        modes_right = stations[i]
+        M = coupling_matrix(modes_left, modes_right)
+        S_step = junction_s_matrix(modes_left, modes_right, M)
+
+        if S_total is None:
+            S_total = S_step
+        else:
+            # Section droite de rayon r_{i-1} entre les jonctions i-1 et i.
+            beta = np.array([m.beta for m in stations[i - 1]])
+            W = np.diag(np.exp(-1j * beta * dz))
+            S_total = redheffer_star(propagate_right(S_total, W), S_step)
+
+        if verbose:
+            print(
+                f"  jonction {i:2d}/{nsec} : "
+                f"r = {radii[i - 1] * 1e3:5.2f} -> {radii[i] * 1e3:5.2f} mm"
+            )
+
+    return S_total, stations[0], stations[-1]
+
+
+@dataclass
+class HornSolution:
+    """Résultat complet d'une résolution du cornet à une fréquence."""
+
+    frequency: float
+    a: float
+    b: float
+    length: float
+    nsec: int
+    nte: int
+    ntm: int
+    modes_in: list
+    modes_out: list
+    S_in: np.ndarray
+    Y_a: np.ndarray
+    Y_in: np.ndarray
+    Y_fs: np.ndarray
+    V: np.ndarray
+    c_minus: np.ndarray
+    a_plus: np.ndarray
+    a_minus: np.ndarray
+    P_inc: float
+    P_ref: float
+    P_rad: float
+    fs: FreeSpaceAdmittance
+    elapsed: float
+
+    @property
+    def Gamma(self) -> complex:
+        """Coefficient de réflexion TE11 au col."""
+        return complex(self.a_minus[0] / self.a_plus[0])
+
+    @property
+    def eta_rad(self) -> float:
+        """Rendement de rayonnement ``P_rad / P_inc``."""
+        return self.P_rad / self.P_inc
+
+    @property
+    def power_error(self) -> float:
+        """Défaut relatif du bilan ``|P_inc - P_ref - P_rad| / P_inc``."""
+        return abs(self.P_inc - self.P_ref - self.P_rad) / self.P_inc
+
+
+def solve_horn(
+    frequency: float,
+    a: float,
+    b: float,
+    length: float,
+    nsec: int,
+    nte: int,
+    ntm: int,
+    fs_kwargs: dict | None = None,
+    verbose: bool = False,
+) -> HornSolution:
+    """Résout le cornet complet à la fréquence ``frequency``.
+
+    Le col est excité par le mode TE11 d'amplitude 1.  L'ouverture est
+    décrite par les modes de rayon ``b`` déjà construits pour le port 2 de
+    la cascade : ce sont les mêmes objets ``CircularMode`` qui servent au
+    calcul de ``Y_fs``.
+    """
+    t0 = time.perf_counter()
+    S_in, modes_in, modes_out = interior_s_matrix(
+        frequency, a, b, length, nsec, nte, ntm, verbose=verbose
+    )
+
+    n = len(modes_out)
+    S11 = S_in[:n, :n]
+    S12 = S_in[:n, n:]
+    S21 = S_in[n:, :n]
+    S22 = S_in[n:, n:]
+    I = np.eye(n)
+
+    Y_a = np.diag([m.Y for m in modes_out])
+
+    # Admittance d'entrée du cornet vu de l'ouverture (col adapté).
+    Y_in = Y_a @ np.linalg.solve(I + S22, I - S22)
+
+    # Admittance de rayonnement dans la même base modale.
+    kw = dict(nr=600, npsi=128, nth=240, nu=400, umax=4.0)
+    if fs_kwargs:
+        kw.update(fs_kwargs)
+    fs = FreeSpaceAdmittance(modes_out, frequency, **kw)
+    Y_fs = fs.matrix()
+
+    # Excitation TE11 au col, amplitude 1.
+    a_plus = np.zeros(n, dtype=complex)
+    a_plus[0] = 1.0
+
+    # Champ magnétique incident équivalent, puis champ d'ouverture.
+    H_inc = Y_a @ np.linalg.solve(I + S22, S21 @ a_plus)
+    V = 2.0 * np.linalg.solve(Y_in + Y_fs, H_inc)
+
+    # Ondes d'ouverture et onde réfléchie au col.
+    c_minus = np.linalg.solve(I + S22, V - S21 @ a_plus)
+    a_minus = S11 @ a_plus + S12 @ c_minus
+
+    # Bilan de puissance.
+    Y1 = np.diag([m.Y for m in modes_in])
+    P_inc = 0.5 * np.real(np.vdot(a_plus, Y1 @ a_plus))
+    P_ref = 0.5 * np.real(np.vdot(a_minus, Y1 @ a_minus))
+    P_rad = 0.5 * np.real(np.vdot(V, Y_fs @ V))
+
+    return HornSolution(
+        frequency=float(frequency),
+        a=float(a),
+        b=float(b),
+        length=float(length),
+        nsec=int(nsec),
+        nte=int(nte),
+        ntm=int(ntm),
+        modes_in=modes_in,
+        modes_out=modes_out,
+        S_in=S_in,
+        Y_a=Y_a,
+        Y_in=Y_in,
+        Y_fs=Y_fs,
+        V=V,
+        c_minus=c_minus,
+        a_plus=a_plus,
+        a_minus=a_minus,
+        P_inc=float(P_inc),
+        P_ref=float(P_ref),
+        P_rad=float(P_rad),
+        fs=fs,
+        elapsed=time.perf_counter() - t0,
+    )
+
+
+def reflection_matrices(sol: HornSolution):
+    """Réflexion au col par la formule directe et par la charge d'ouverture.
+
+    Returns
+    -------
+    gamma_direct, gamma_charge : ndarray
+        Matrices ``Gamma_in`` des équations (4.??) du rapport.  Leur
+        égalité est un contrôle de cohérence entre la résolution globale et
+        l'interprétation en termes de charge.
+    """
+    n = len(sol.modes_out)
+    S11 = sol.S_in[:n, :n]
+    S12 = sol.S_in[:n, n:]
+    S21 = sol.S_in[n:, :n]
+    S22 = sol.S_in[n:, n:]
+    I = np.eye(n)
+
+    inv_IpS22 = np.linalg.solve(I + S22, I)
+    G = 2.0 * np.linalg.solve(
+        sol.Y_in + sol.Y_fs, sol.Y_a @ inv_IpS22 @ S21
+    )
+    gamma_direct = S11 + S12 @ np.linalg.solve(I + S22, G - S21)
+
+    Gamma_a = np.linalg.solve(sol.Y_a + sol.Y_fs, sol.Y_a - sol.Y_fs)
+    charge_term = Gamma_a @ np.linalg.solve(I - S22 @ Gamma_a, S21)
+    gamma_charge = S11 + S12 @ charge_term
+    return gamma_direct, gamma_charge
