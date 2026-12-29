@@ -752,6 +752,7 @@ Les coefficients $V_q$ sont complexes et rassemblés dans le vecteur
 Ils représentent la somme des ondes incidente et réfléchie à l'ouverture ; cette identification sera précisée lors du raccordement avec l'intérieur du cornet (section 4.6). Le champ $\vec E_a$ est tangent au plan $z=0$ ; hors de l'ouverture, la condition aux limites impose au contraire $\vec E_t=0$ sur le baffle.
 
 \section{Principe d'équivalence et courants équivalents}
+\label{sec:principe_equivalence}
 
 \subsection{Courant magnétique d'ouverture}
 
@@ -762,7 +763,7 @@ Le principe d'équivalence, dans sa forme de Love--Schelkunoff, permet de rempla
 \vec M_s=-\hat n\times\vec E,
 \label{eq:courants_equivalents}
 \end{equation}
-où $\hat n$ est la normale sortante de $S$, produisent à l'extérieur de $S$ le même champ que les sources réelles \cite{love1901,schelkunoff1936,harrington1961}. Le milieu intérieur à $S$ peut être choisi arbitrairement, ce qui permet de simplifier le problème : on peut y placer un conducteur, un milieu absorbant ou tout autre objet fictif. Le courant magnétique $\vec M_s$, dont la dimension est celle d'un champ électrique (V/m), n'est pas une distribution physique de charges : c'est une source fictive qui représente la discontinuité du champ électrique tangentiel à travers $S$.
+où $\hat n$ est la normale sortante de $S$, produisent à l'extérieur de $S$ le même champ que les sources réelles \cite{love1901,schelkunoff1936,harrington1961}. Le milieu intérieur à $S$ peut être choisi arbitrairement, ce qui permet de simplifier le problème : on peut y placer un conducteur, un milieu absorbant ou tout autre objet fictif. Le courant magnétique $\vec M_s$, dont la dimension est celle d'un champ électrique (V/m), n'est pas une distribution physique de charges : c'est une source fictive qui représente la discontinuité du champ électrique tangentiel à travers $S$. La construction complète de ces courants, les conditions de saut associées et le calcul du facteur deux sont détaillés dans l'annexe~\ref{annex:equivalence}.
 
 Ici, on choisit pour surface $S$ l'ouverture $S_a$ refermée par un conducteur électrique parfait. Sur ce conducteur, le champ électrique tangentiel est nul ; seul subsiste donc le courant magnétique porté par l'ouverture. En orientant la normale $\hat z$ de l'intérieur du cornet vers l'espace libre, ce courant s'écrit
 \begin{equation}
@@ -786,7 +787,7 @@ Le baffle impose $\vec E_t=0$ dans le plan $z=0$ hors de l'ouverture. Cette cond
 \qquad \vec r\in S_a.
 \label{eq:Ms_eq}
 \end{equation}
-La figure \ref{fig:images} illustre le passage du problème réel au problème équivalent. Le courant magnétique doublé rayonne en espace libre et reproduit, dans $z>0$, le champ du problème avec baffle.
+La figure \ref{fig:images} illustre le passage du problème réel au problème équivalent. Le courant magnétique doublé rayonne en espace libre et reproduit, dans $z>0$, le champ du problème avec baffle. Le détail de ce doublement, y compris l'élimination du courant électrique équivalent, est donné dans l'annexe~\ref{annex:equivalence}.
 
 \begin{figure}[htbp]
 \centering
@@ -2388,6 +2389,1146 @@ Les perspectives immédiates sont l'utilisation d'un baffle fini, la prise en co
 \appendix
 
 % ==========================================================
+\chapter{Rappels de notions de base : conducteurs parfaits et conditions aux limites}
+\label{annex:bases}
+% ==========================================================
+
+Cette annexe rassemble, sous une forme synthétique, les notions de base d'électromagnétisme utilisées dans le rapport. Elle explique en particulier pourquoi la composante tangentielle du champ électrique s'annule sur un conducteur électrique parfait, ce qui justifie la condition aux limites imposée sur le baffle du cornet, et présente les notions voisines qui interviennent dans les autres chapitres et annexes : conditions de saut à une interface, courants surfaciques, conducteur magnétique parfait, conducteur réel et épaisseur de peau, théorie des images, unicité et condition de rayonnement. Les calculs détaillés des conditions de saut et du principe d'équivalence sont donnés dans l'annexe~\ref{annex:equivalence}.
+
+\section{Équations de Maxwell et conventions}
+\label{annex:bases_maxwell}
+
+On adopte la convention temporelle $e^{i\omega t}$ utilisée dans tout le rapport. Dans un milieu linéaire, homogène et isotrope de permittivité $\varepsilon$ et de perméabilité $\mu$, les équations de Maxwell s'écrivent
+\begin{equation}
+\nabla\times\vec E=-i\omega\mu\vec H,
+\qquad
+\nabla\times\vec H=i\omega\varepsilon\vec E+\vec J,
+\qquad
+\nabla\cdot(\varepsilon\vec E)=\rho,
+\qquad
+\nabla\cdot(\mu\vec H)=0,
+\label{eq:annex_bases_maxwell}
+\end{equation}
+où $\vec J$ est la densité volumique de courant électrique et $\rho$ la densité volumique de charge électrique. Dans l'espace libre, $\varepsilon=\varepsilon_0$ et $\mu=\mu_0$. Une onde se propageant vers les $z$ croissants s'écrit en $e^{-ikz}$ ; le nombre d'onde dans le vide est $k_0=\omega\sqrt{\varepsilon_0\mu_0}$.
+
+Dans les problèmes de rayonnement, on introduit aussi un courant magnétique fictif $\vec M$, de dimension V/m$^2$, qui permet de représenter une discontinuité du champ électrique tangentiel. La formulation de Maxwell avec cette source fictive comprend alors
+\begin{equation}
+\nabla\times\vec E=-i\omega\mu\vec H-\vec M,
+\qquad
+\nabla\times\vec H=i\omega\varepsilon\vec E+\vec J,
+\qquad
+\nabla\cdot(\mu\vec H)=\rho_m.
+\label{eq:annex_bases_maxwell_M}
+\end{equation}
+La densité $\rho_m$ est une charge magnétique fictive, introduite pour que ces équations restent cohérentes lorsque $\nabla\cdot\vec M\ne0$ ; elle vérifie $i\omega\rho_m+\nabla\cdot\vec M=0$. Ni $\vec M$ ni $\rho_m$ ne sont des sources physiques dans un matériau ordinaire : ils servent uniquement à construire des sources équivalentes. La version surfacique $\vec M_s$ a la dimension d'un champ électrique, soit le V/m.
+
+\section{Conditions aux limites à une interface}
+\label{annex:bases_interface}
+
+Soit une surface $S$ séparant un milieu 1 d'un milieu 2. On oriente la normale unitaire $\hat n$ du milieu 1 vers le milieu 2. La projection tangentielle d'un vecteur $\vec A$ est notée
+\begin{equation}
+\vec A_t=\vec A-(\vec A\cdot\hat n)\hat n,
+\qquad
+\vec A_t\cdot\hat n=0.
+\label{eq:annex_bases_projection}
+\end{equation}
+En présence des courants surfaciques $\vec J_s$, $\vec M_s$, de la charge électrique surfacique $\rho_s$ et de la charge magnétique fictive surfacique $\rho_{m,s}$, les conditions aux limites générales sont
+\begin{equation}
+\begin{aligned}
+\hat n\times\left(\vec H_2-\vec H_1\right)&=\vec J_s,
+&\qquad
+\hat n\times\left(\vec E_2-\vec E_1\right)&=-\vec M_s,\\
+\hat n\cdot\left(\vec B_2-\vec B_1\right)&=\rho_{m,s},
+&\qquad
+\hat n\cdot\left(\vec D_2-\vec D_1\right)&=\rho_s,
+\end{aligned}
+\label{eq:annex_bases_sauts}
+\end{equation}
+avec $\vec B=\mu\vec H$ et $\vec D=\varepsilon\vec E$. Les deux premières relations concernent les composantes tangentielles : un courant électrique surfacique fait sauter $\vec H_t$, et un courant magnétique surfacique fait sauter $\vec E_t$. Les deux dernières concernent les composantes normales : $B_n$ est continu en l'absence de charge magnétique, tandis que $D_n$ saute de la densité surfacique de charge électrique $\rho_s$.
+
+Lorsqu'il n'y a ni courant surfacique ni charge surfacique (y compris $\rho_{m,s}=0$), les conditions se réduisent aux continuités usuelles :
+\begin{equation}
+\vec E_{2,t}=\vec E_{1,t},
+\qquad
+\vec H_{2,t}=\vec H_{1,t},
+\qquad
+B_{2,n}=B_{1,n},
+\qquad
+D_{2,n}=D_{1,n}.
+\label{eq:annex_bases_continuite}
+\end{equation}
+En particulier, en l'absence de courant magnétique surfacique, le champ électrique tangentiel est continu. C'est cette continuité qui, à la limite d'un conducteur parfait, impose $\vec E_t=\vec 0$ à la surface extérieure.
+
+La dérivation détaillée de \eqref{eq:annex_bases_sauts} à partir des équations de Maxwell écrites au sens des distributions est donnée dans la section~\ref{annex:equiv_sauts}.
+
+\section{Conducteur électrique parfait}
+\label{annex:bases_pec}
+
+\subsection{Définition idéale et champs intérieurs}
+
+Un conducteur électrique parfait (PEC, pour \emph{Perfect Electric Conductor}) est un milieu idéalisé de conductivité infinie,
+\begin{equation}
+\sigma\to\infty.
+\label{eq:annex_bases_sigma_infini}
+\end{equation}
+En régime harmonique non statique, et en l'absence de sources ou de champs piégés à l'intérieur, le champ électromagnétique s'annule dans le volume du conducteur :
+\begin{equation}
+\vec E_{\mathrm{int}}=\vec 0,
+\qquad
+\vec H_{\mathrm{int}}=\vec 0.
+\label{eq:annex_bases_pec_interieur}
+\end{equation}
+Physiquement, le champ ne pénètre pas dans un conducteur parfait : l'épaisseur de peau, introduite en section~\ref{annex:bases_peau}, tend vers zéro et les courants se concentrent dans une couche surfacique d'épaisseur nulle.
+
+\subsection{Conditions aux limites sur un PEC}
+
+Prenons le milieu 1 comme le conducteur et le milieu 2 comme l'espace extérieur, avec $\hat n$ orientée du conducteur vers l'extérieur. On a alors $\vec E_1=\vec H_1=\vec 0$. Un conducteur ordinaire ne porte pas de courant magnétique physique, donc $\vec M_s=\vec 0$. Les relations \eqref{eq:annex_bases_sauts} donnent
+\begin{equation}
+\hat n\times\vec E_2=\vec 0,
+\qquad
+\hat n\cdot\vec B_2=0,
+\label{eq:annex_bases_pec_limites}
+\end{equation}
+tandis que le courant et la charge surfaciques sont
+\begin{equation}
+\vec J_s=\hat n\times\vec H_2,
+\qquad
+\rho_s=\varepsilon_0\,\hat n\cdot\vec E_2.
+\label{eq:annex_bases_pec_courants}
+\end{equation}
+La première condition \eqref{eq:annex_bases_pec_limites} signifie que la composante tangentielle du champ électrique extérieur est nulle :
+\begin{equation}
+\boxed{\ \vec E_t=\vec 0\quad\text{sur la surface d'un PEC}\ }
+\label{eq:annex_bases_Et_nul}
+\end{equation}
+et la seconde signifie que la composante normale de $\vec B$ — donc de $\vec H$ dans un milieu non magnétique — est nulle :
+\begin{equation}
+H_n=0.
+\label{eq:annex_bases_Hn_nul}
+\end{equation}
+En revanche, la composante normale du champ électrique n'est pas nécessairement nulle : elle est reliée à la densité surfacique de charge $\rho_s=\varepsilon_0 E_n$. De même, le champ magnétique tangentiel n'est pas nul : il correspond au courant surfacique $\vec J_s=\hat n\times\vec H_t$ qui circule à la surface du conducteur.
+
+En résumé, sur la surface extérieure d'un PEC,
+\begin{equation}
+E_t=0,
+\qquad
+H_n=0,
+\qquad
+E_n\neq0\ \text{en général},
+\qquad
+H_t\neq0\ \text{en général}.
+\label{eq:annex_bases_pec_bilan}
+\end{equation}
+Une image mentale utile est celle du miroir parfait : le champ électrique extérieur arrive perpendiculairement à la surface conductrice, tandis que le champ magnétique est tangent et engendre un courant surfacique.
+
+\subsection{Justification par la limite d'un bon conducteur}
+\label{annex:bases_peau}
+
+La condition $\vec E_t=\vec 0$ se comprend aussi comme la limite d'un conducteur réel de conductivité $\sigma$ grande. Dans un bon conducteur, à la pulsation $\omega$, le champ décroît sur l'épaisseur de peau
+\begin{equation}
+\delta=\sqrt{\frac{2}{\omega\mu\sigma}},
+\label{eq:annex_bases_delta}
+\end{equation}
+et la relation entre champ tangentiel extérieur et courant surfacique fait intervenir l'impédance de surface $Z_s$, d'ordre de grandeur
+\begin{equation}
+|Z_s|\simeq\sqrt{\frac{\omega\mu}{2\sigma}},
+\qquad
+|\vec E_t|\simeq |Z_s|\,|\vec H_t|.
+\label{eq:annex_bases_impedance}
+\end{equation}
+Lorsque $\sigma\to\infty$, on a $\delta\to0$ et $Z_s\to0$ ; par conséquent $\vec E_t\to\vec 0$. Le PEC est donc la limite idéale d'un conducteur dont l'épaisseur de peau est très petite devant les dimensions du problème et devant la longueur d'onde. C'est cette hypothèse qui est retenue pour les parois du guide et pour le baffle du cornet.
+
+\subsection{Application au baffle du cornet}
+
+Le baffle $B$ est le plan conducteur $z=0$ placé hors de l'ouverture circulaire $S_a$ (section~4.1). Comme il est modélisé par un PEC, on y a
+\begin{equation}
+\left.\vec E_t\right|_B=\vec 0.
+\label{eq:annex_bases_baffle_E}
+\end{equation}
+Le courant magnétique équivalent de Love sur le baffle,
+\begin{equation}
+\vec M_s=-\hat n\times\vec E,
+\label{eq:annex_bases_Ms_def}
+\end{equation}
+s'annule donc :
+\begin{equation}
+\left.\vec M_s\right|_B
+=-\hat n\times\left.\vec E_t\right|_B
+=\vec 0.
+\label{eq:annex_bases_baffle_M}
+\end{equation}
+Sur l'ouverture $S_a$, en revanche, il n'y a pas de conducteur : le champ électrique tangentiel $\vec E_a$ est non nul et donne naissance au courant magnétique équivalent
+\begin{equation}
+\vec M_s\big|_{S_a}
+=-\hat z\times\vec E_a.
+\label{eq:annex_bases_ouverture_M}
+\end{equation}
+Le courant électrique surfacique sur le baffle, $\vec J_s=\hat z\times\vec H_t$, n'est pas nul, mais son image dans le plan conducteur est opposée et l'annule dans le problème équivalent. Le courant magnétique de l'ouverture, dont l'image est de même sens, est au contraire doublé. Le détail de ce mécanisme est donné dans la section~\ref{annex:equiv_images}.
+
+\section{Conducteur magnétique parfait et dualité}
+\label{annex:bases_pmc}
+
+Le conducteur magnétique parfait (PMC, pour \emph{Perfect Magnetic Conductor}) est l'objet dual du PEC. C'est un milieu idéalisé, non réalisable comme matériau ordinaire, défini par la condition
+\begin{equation}
+\vec H_t=\vec 0
+\quad\text{sur sa surface}.
+\label{eq:annex_bases_PMC}
+\end{equation}
+Dans le vide extérieur, cela entraîne aussi $E_n=0$ si l'on utilise la dualité. Un PMC porte un courant magnétique surfacique
+\begin{equation}
+\vec M_s=-\hat n\times\vec E_t
+\label{eq:annex_bases_PMC_M}
+\end{equation}
+et une charge magnétique surfacique fictive, tandis que le courant électrique surfacique est nul.
+
+La dualité électromagnétique consiste à échanger les rôles des champs et des sources :
+\begin{equation}
+\vec E\longleftrightarrow\vec H,
+\qquad
+\vec J\longleftrightarrow\vec M,
+\qquad
+\varepsilon\longleftrightarrow\mu.
+\label{eq:annex_bases_dualite}
+\end{equation}
+Ainsi, un plan PEC ($\vec E_t=0$) devient un plan PMC ($\vec H_t=0$). Cette dualité est utilisée dans le rapport pour justifier les règles des images des courants magnétiques et pour comprendre pourquoi l'image d'un courant magnétique tangentiel est de même sens que le courant réel.
+
+\section{Théorie des images pour un plan conducteur}
+\label{annex:bases_images}
+
+La théorie des images remplace un plan conducteur par une distribution de sources images placées dans la région miroir, de façon que la condition aux limites sur le plan soit satisfaite. Elle repose sur l'unicité de la solution des équations de Maxwell et sur la symétrie du plan. Pour un plan PEC, les règles sont les suivantes.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{0.42\linewidth}p{0.42\linewidth}}
+\toprule
+Source réelle & Image dans le plan PEC \\
+\midrule
+Courant électrique tangentiel & Image opposée \\
+Courant électrique normal & Image de même sens \\
+Courant magnétique tangentiel & Image de même sens \\
+Courant magnétique normal & Image opposée \\
+\bottomrule
+\end{tabular}
+\caption{Règles des images pour un plan conducteur électrique parfait.}
+\label{tab:annex_bases_images}
+\end{table}
+
+Pour des courants supportés par le plan $z=0$ lui-même, le point image coïncide avec le point source. Les courants électriques surfaciques tangentiels s'annulent donc avec leur image, tandis que les courants magnétiques surfaciques tangentiels sont doublés. C'est exactement la configuration rencontrée sur l'ouverture bafflée du cornet, détaillée dans la section~\ref{annex:equiv_images}.
+
+\section{Unicité et condition de rayonnement}
+\label{annex:bases_unicite}
+
+Dans un domaine spatial muni de ses conditions aux limites, les équations de Maxwell admettent une solution unique à condition d'imposer également le comportement du champ à l'infini. Pour un problème de rayonnement dans l'espace libre, on impose la condition de rayonnement de Sommerfeld : le champ se comporte comme une onde sortante et aucune onde ne vient de l'infini. Pour une grandeur scalaire $u$ vérifiant l'équation de Helmholtz, cela s'écrit
+\begin{equation}
+\lim_{r\to\infty}r\left(\frac{\partial u}{\partial r}+ik_0u\right)=0.
+\label{eq:annex_bases_sommerfeld}
+\end{equation}
+Avec la convention temporelle $e^{i\omega t}$, une onde sortante a la forme $e^{-ik_0r}/r$ ; elle vérifie bien \eqref{eq:annex_bases_sommerfeld}, contrairement à une onde entrante $e^{+ik_0r}/r$.
+
+Cette condition intervient à plusieurs endroits du rapport : elle sélectionne la branche sortante de $k_z$ dans la représentation de Weyl (section~\ref{annex:Weyl}), elle garantit l'unicité du problème extérieur utilisée dans le principe d'équivalence (section~\ref{annex:equiv_love}), et elle fixe le signe de la fonction de Green $G_0(\vec r,\vec r')=e^{-ik_0R}/(4\pi R)$ employée dans la section~4.3. Sans elle, on pourrait ajouter au champ une onde entrante arbitraire venant de l'infini et la solution ne serait pas unique.
+
+\section{Tableau récapitulatif}
+\label{annex:bases_tableau}
+
+Le tableau~\ref{tab:annex_bases_recap} rassemble les conditions aux limites les plus utilisées dans le rapport. La normale $\hat n$ y est toujours orientée du milieu 1 vers le milieu 2.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.65\linewidth}}
+\toprule
+Situation & Conditions essentielles \\
+\midrule
+Interface sans courants ni charges surfaciques &
+$\vec E_t$, $\vec H_t$, $B_n$, $D_n$ continus \\
+Interface avec courants surfaciques &
+$\hat n\times(\vec H_2-\vec H_1)=\vec J_s$,\quad
+$\hat n\times(\vec E_2-\vec E_1)=-\vec M_s$ \\
+Interface avec charge surfacique &
+$\hat n\cdot(\vec D_2-\vec D_1)=\rho_s$,\quad $\hat n\cdot(\vec B_2-\vec B_1)=\rho_{m,s}$ \\
+Conducteur électrique parfait (PEC) &
+$E_t=0$, $H_n=0$, $\vec J_s=\hat n\times\vec H$, $\rho_s=\varepsilon\,\hat n\cdot\vec E$ \\
+Conducteur magnétique parfait (PMC) &
+$H_t=0$, $E_n=0$, $\vec M_s=-\hat n\times\vec E$ \\
+Bon conducteur réel &
+$\delta=\sqrt{2/(\omega\mu\sigma)}$, $|\vec E_t|\simeq|Z_s|\,|\vec H_t|$, $Z_s\to0$ si $\sigma\to\infty$ \\
+Plan PEC et courants surfaciques &
+Image opposée pour $\vec J_s$ tangentiel ; image de même sens pour $\vec M_s$ tangentiel \\
+\bottomrule
+\end{tabular}
+\caption{Récapitulatif des conditions aux limites et notions associées.}
+\label{tab:annex_bases_recap}
+\end{table}
+
+En conclusion, la condition $\vec E_t=\vec 0$ sur le baffle n'est pas une hypothèse arbitraire : c'est la condition aux limites universelle d'un conducteur électrique parfait, conséquence directe de l'annulation du champ à l'intérieur du conducteur et de la continuité de la composante tangentielle du champ électrique en l'absence de courant magnétique physique. Les notions duales, la limite du bon conducteur et la théorie des images permettent d'interpréter de manière cohérente l'ensemble des conditions aux limites utilisées dans le rapport.
+
+% ==========================================================
+\chapter{Principe d'équivalence et facteur 2 du courant magnétique équivalent}
+\label{annex:equivalence}
+
+Cette annexe a pour objectif d'établir, de façon complète et progressive, la formule
+\begin{equation}
+\vec M_s^{eq}(\vec r)
+=-2\,\hat z\times\vec E_a(\vec r),
+\qquad \vec r\in S_a,
+\label{eq:annex_equiv_objectif}
+\end{equation}
+utilisée dans la section~4.2 pour représenter le rayonnement du cornet bafflé. On ne suppose connu que les équations de Maxwell dans le vide et les outils mathématiques usuels (analyse vectorielle, dérivées au sens des distributions, intégrales de surface). Les notions d'électromagnétisme plus spécialisées — principe d'équivalence, courant magnétique, théorie des images — sont introduites progressivement et justifiées à partir des équations de Maxwell.
+
+Le plan de l'annexe est le suivant. La section~\ref{annex:equiv_conventions} fixe les conventions et rappelle les propriétés de linéarité et d'unicité. La section~\ref{annex:equiv_sauts} établit les conditions de saut à travers une surface portant des courants. La section~\ref{annex:equiv_love} en déduit le principe d'équivalence de Love--Schelkunoff. La section~\ref{annex:equiv_ouverture} l'applique à l'ouverture bafflée du cornet. La section~\ref{annex:equiv_images} justifie en détail les règles des images pour un plan conducteur parfait. Enfin, la section~\ref{annex:equiv_final} rassemble le résultat, le vérifie et retrouve les expressions de la section~4.3.
+
+\section{Équations de Maxwell, sources fictives, linéarité et unicité}
+\label{annex:equiv_conventions}
+
+\subsection{Convention temporelle et équations de Maxwell}
+
+On travaille en régime harmonique avec la convention temporelle $e^{i\omega t}$ adoptée dans tout le rapport. Dans le vide, les champs satisfont
+\begin{equation}
+\begin{aligned}
+\nabla\times\vec E&=-i\omega\mu_0\vec H-\vec M,\\
+\nabla\times\vec H&=i\omega\varepsilon_0\vec E+\vec J,\\
+\nabla\cdot(\varepsilon_0\vec E)&=\rho,\\
+\nabla\cdot(\mu_0\vec H)&=\rho_m,
+\end{aligned}
+\label{eq:annex_equiv_maxwell}
+\end{equation}
+où $\vec E$ est le champ électrique (V/m), $\vec H$ le champ magnétique (A/m), $\vec J$ la densité volumique de courant électrique (A/m$^2$), $\rho$ la densité volumique de charge électrique (C/m$^3$), $\vec M$ une densité volumique de courant magnétique fictif (V/m$^2$) et $\rho_m$ une densité volumique de charge magnétique fictive. La grandeur $\rho_m$ n'est pas une charge physique : elle complète les équations lorsque la divergence de la source fictive $\vec M$ n'est pas nulle.
+
+Dans un matériau réel, il n'existe pas de courant magnétique : on a toujours $\vec M=\vec 0$. Le courant magnétique $\vec M$ est introduit ici comme une \emph{source mathématique fictive}. Son intérêt apparaît clairement dans la première équation de \eqref{eq:annex_equiv_maxwell} : de même que $\vec J$ est une source de rotationnel pour $\vec H$, le terme $\vec M$ est une source de rotationnel pour $\vec E$. En particulier, une distribution surfacique de courant magnétique crée une discontinuité de la composante tangentielle de $\vec E$, ce qu'un courant électrique seul ne peut pas faire. Cette propriété sera utilisée pour représenter le champ d'ouverture par une source équivalente.
+
+Le courant magnétique n'est pas une source physique ; c'est un intermédiaire de calcul qui permet de remplacer un problème complexe par un problème de rayonnement en espace libre. Pour vérifier la cohérence des équations, prenons la divergence de la première équation de Maxwell : la divergence d'un rotationnel étant nulle, on obtient
+\begin{equation}
+i\omega\rho_m+\nabla\cdot\vec M=0.
+\label{eq:annex_equiv_continuite_magnetique}
+\end{equation}
+C'est l'équation de continuité associée aux sources magnétiques fictives. Si l'on imposait $\rho_m=0$, il faudrait alors que $\nabla\cdot\vec M=0$ ; pour une source équivalente générale, cette hypothèse n'est pas nécessaire. La charge $\rho_m$ est uniquement un terme mathématique de cohérence et n'introduit aucun monopôle magnétique physique. Les champs physiques calculés ne dépendent pas d'une interprétation matérielle de ces sources fictives.
+
+Si $\vec M_s$ désigne la version surfacique du courant magnétique, portée par une surface $S$, sa représentation volumique au sens des distributions est
+\begin{equation}
+\vec M(\vec r)=\int_S\vec M_s(\vec r_s)\,\delta^{(3)}(\vec r-\vec r_s)\,dS_s,
+\label{eq:annex_equiv_distribution_prelim}
+\end{equation}
+où $\delta^{(3)}$ est la distribution de Dirac tridimensionnelle et $dS_s$ l'élément de surface au point $\vec r_s$. La distribution résultante est concentrée sur $S$. La dimension de $\vec M_s$ se déduit de cette représentation : $\delta^{(3)}$ est en m$^{-3}$ et $dS_s$ en m$^2$, donc leur produit fournit un facteur m$^{-1}$ ; comme $\vec M$ est en V/m$^2$, $\vec M_s$ est en V/m, soit la dimension d'un champ électrique.
+
+\subsection{Linéarité et superposition}
+
+Les équations de Maxwell \eqref{eq:annex_equiv_maxwell} sont linéaires par rapport aux champs et aux sources. Par conséquent, si des sources $(\vec J_1,\vec M_1)$ produisent les champs $(\vec E_1,\vec H_1)$ et des sources $(\vec J_2,\vec M_2)$ produisent les champs $(\vec E_2,\vec H_2)$, alors les sources somme
+\begin{equation}
+\vec J=\vec J_1+\vec J_2,
+\qquad
+\vec M=\vec M_1+\vec M_2
+\label{eq:annex_equiv_superposition_sources}
+\end{equation}
+produisent les champs somme
+\begin{equation}
+\vec E=\vec E_1+\vec E_2,
+\qquad
+\vec H=\vec H_1+\vec H_2.
+\label{eq:annex_equiv_superposition_champs}
+\end{equation}
+Cette propriété est utilisée de deux manières dans la suite : pour ajouter un courant réel et son image, et pour décomposer un champ inconnu sur des modes.
+
+\subsection{Unicité et condition de rayonnement}
+
+Dans un volume $V$ donné, les équations de Maxwell seules ne suffisent pas à déterminer les champs : il faut préciser les sources dans $V$, les conditions aux limites sur sa frontière $\partial V$ et le comportement des champs à l'infini. Le résultat fondamental utilisé ici est le \emph{théorème d'unicité} \cite{harrington1961} :
+
+\begin{quote}
+Dans une région sans pertes, un champ électromagnétique harmonique est déterminé de façon unique si l'on se donne ses sources intérieures, la composante tangentielle de $\vec E$ (ou celle de $\vec H$) sur la frontière, et la condition de rayonnement à l'infini.
+\end{quote}
+
+L'idée de la preuve est la suivante. Si deux solutions satisfont les mêmes données, leur différence satisfait les équations de Maxwell sans source, avec une composante tangentielle nulle sur la frontière et un comportement sortant à l'infini. Le théorème de Poynting appliqué à cette différence montre alors que le champ différence est nul : le flux d'énergie à travers la frontière est nul, et la condition de rayonnement interdit une onde entrante venant de l'infini.
+
+Pour une onde scalaire $u$ vérifiant l'équation de Helmholtz dans le vide, la condition de rayonnement de Sommerfeld s'écrit
+\begin{equation}
+\lim_{r\to\infty}r\left(\frac{\partial u}{\partial r}+ik_0u\right)=0.
+\label{eq:annex_equiv_sommerfeld}
+\end{equation}
+Avec la convention $e^{i\omega t}$, une onde sortante se comporte comme $e^{-ik_0r}/r$ et satisfait \eqref{eq:annex_equiv_sommerfeld} ; une onde entrante $e^{+ik_0r}/r$ ne la satisfait pas. Cette condition est ce qui permet de distinguer une onde rayonnée d'une onde absorbée par une source lointaine, et c'est elle qui sera conservée dans le problème équivalent.
+
+\section{Conditions de saut à travers une surface portant des courants}
+\label{annex:equiv_sauts}
+
+\subsection{Notations et cadre local}
+
+Soit $S$ une surface régulière séparant une région $V_-$ d'une région $V_+$. On oriente la normale unitaire $\hat n$ de $V_-$ vers $V_+$. Au voisinage d'un point de $S$, on choisit un repère cartésien local $(\hat x,\hat y,\hat z)$ tel que
+\begin{equation}
+\hat z=\hat n,
+\qquad
+\hat x\times\hat y=\hat z.
+\label{eq:annex_equiv_repere_local}
+\end{equation}
+Dans cette section, $x$, $y$ et $z$ désignent des coordonnées locales attachées au voisinage de $S$ : le plan local est $z=0$ et l'axe $z$ porte la normale $\hat n$. Il ne faut pas confondre ce $z$ local avec l'axe $z$ global du cornet utilisé dans le reste du rapport.
+
+Pour $i=1,2$, on note $\vec E_i$ et $\vec H_i$ les champs définis dans le milieu $i$ ($V_-$ pour $i=1$, $V_+$ pour $i=2$). Leurs traces sur $S$ sont les limites unilatérales
+\begin{equation}
+\left.\vec E_i\right|_S
+=\lim_{\zeta\to0^{\pm}}\vec E_i(x,y,\zeta),
+\qquad
+\left.\vec H_i\right|_S
+=\lim_{\zeta\to0^{\pm}}\vec H_i(x,y,\zeta),
+\label{eq:annex_equiv_traces}
+\end{equation}
+avec le signe $+$ pour $i=2$ et le signe $-$ pour $i=1$. On décompose chaque champ en partie tangentielle et partie normale :
+\begin{equation}
+\vec E_i
+=\vec E_{i,t}+E_{i,n}\hat n,
+\qquad
+\vec E_{i,t}\cdot\hat n=0,
+\qquad
+E_{i,n}=\vec E_i\cdot\hat n,
+\label{eq:annex_equiv_decomposition_E}
+\end{equation}
+et de même pour $\vec H_i$. On note $[\vec A]_t=\vec A-(\vec A\cdot\hat n)\hat n$ la projection tangentielle d'un vecteur $\vec A$. En composantes locales,
+\begin{equation}
+\vec E_i
+=E_{i,x}\,\hat x+E_{i,y}\,\hat y+E_{i,z}\,\hat z,
+\qquad
+E_{i,z}=E_{i,n}.
+\label{eq:annex_equiv_composantes_E}
+\end{equation}
+Le saut tangentiel du champ électrique est alors
+\begin{equation}
+\begin{aligned}
+\Delta\vec E_t
+&=\left[\left.\vec E_2\right|_S-\left.\vec E_1\right|_S\right]_t\\
+&=\Delta E_x\,\hat x+\Delta E_y\,\hat y,
+\end{aligned}
+\label{eq:annex_equiv_saut_E}
+\end{equation}
+avec
+\begin{equation}
+\Delta E_x=E_{2,x}-E_{1,x},
+\qquad
+\Delta E_y=E_{2,y}-E_{1,y}.
+\label{eq:annex_equiv_sauts_composantes}
+\end{equation}
+On définit de la même façon $\Delta\vec H_t=\Delta H_x\hat x+\Delta H_y\hat y$. La composante normale du saut, $\Delta E_z=E_{2,z}-E_{1,z}$, n'intervient pas dans les conditions de saut associées aux courants surfaciques considérés ici.
+
+\paragraph{Échelon de Heaviside et distribution de Dirac.}
+On note $\theta$ la fonction de Heaviside, définie par
+\begin{equation}
+\theta(z)=
+\begin{cases}
+0,&z<0,\\
+1,&z>0,
+\end{cases}
+\label{eq:annex_equiv_heaviside}
+\end{equation}
+et $\delta=\theta'$ la distribution de Dirac unidimensionnelle. Au sens des distributions,
+\begin{equation}
+\partial_z\theta(z)=\delta(z),
+\qquad
+\partial_z\theta(-z)=-\delta(z).
+\label{eq:annex_equiv_derivees_heaviside}
+\end{equation}
+La distribution de Dirac surfacique $\delta_S$ est définie par
+\begin{equation}
+\int_{\mathbb R^3}f(\vec r)\,\delta_S(\vec r)\,d^3r
+=\iint_S f(\vec r_s)\,dS(\vec r_s)
+\label{eq:annex_equiv_delta_S_def}
+\end{equation}
+pour toute fonction test $f$. Sa dimension est l'inverse d'une longueur ; au voisinage d'un point de $S$ où le plan local est $z=0$, elle coïncide avec $\delta(z)$. Il ne faut pas la confondre avec le symbole de Kronecker $\delta_{ab}$ qui apparaîtra plus loin pour les composantes cartésiennes.
+
+Les courants surfaciques sont représentés par les distributions
+\begin{equation}
+\vec J(\vec r)
+ =\vec J^{reg}(\vec r)+\int_S\vec J_s(\vec r_s)\,\delta^{(3)}(\vec r-\vec r_s)\,dS_s,
+\qquad
+\vec M(\vec r)
+ =\vec M^{reg}(\vec r)+\int_S\vec M_s(\vec r_s)\,\delta^{(3)}(\vec r-\vec r_s)\,dS_s,
+\label{eq:annex_equiv_courants_distrib}
+\end{equation}
+où $\vec J^{reg}$ et $\vec M^{reg}$ sont les densités volumiques régulières loin de $S$. On abrège souvent les intégrales surfaciques de cette équation en $\vec J_s\delta_S$ et $\vec M_s\delta_S$. Leurs dimensions sont bien volumiques : $\vec J_s$ est en A/m et $\delta_S$ en m$^{-1}$, donc $\vec J_s\delta_S$ est en A/m$^2$ ; de même, $\vec M_s$ est en V/m et $\vec M_s\delta_S$ en V/m$^2$.
+
+\subsection{Écriture du champ à travers la surface}
+
+Un champ qui prend la valeur $\vec E_1$ dans $V_-$ et $\vec E_2$ dans $V_+$ s'écrit, au voisinage de $S$,
+\begin{equation}
+\vec E(x,y,z)
+=\theta(z)\,\vec E_2(x,y,z)+\theta(-z)\,\vec E_1(x,y,z),
+\label{eq:annex_equiv_theta}
+\end{equation}
+puisque $\theta(z)=1$, $\theta(-z)=0$ pour $z>0$, et l'inverse pour $z<0$. De façon équivalente, comme $\theta(-z)=1-\theta(z)$,
+\begin{equation}
+\vec E
+=\vec E_1+\theta(z)\left(\vec E_2-\vec E_1\right).
+\label{eq:annex_equiv_theta_bis}
+\end{equation}
+Cette seconde forme est commode pour dériver : seule la différence $\vec E_2-\vec E_1$ est multipliée par l'échelon.
+
+Pour les composantes tangentielles, la dérivation par rapport à $z$ donne, au sens des distributions,
+\begin{equation}
+\begin{aligned}
+\partial_z E_x
+&=\theta(z)\,\partial_z E_{2,x}
++\theta(-z)\,\partial_z E_{1,x}
++\Delta E_x\,\delta(z),\\
+\partial_z E_y
+&=\theta(z)\,\partial_z E_{2,y}
++\theta(-z)\,\partial_z E_{1,y}
++\Delta E_y\,\delta(z).
+\end{aligned}
+\label{eq:annex_equiv_derivee_z}
+\end{equation}
+En effet, dans le second membre de \eqref{eq:annex_equiv_theta_bis}, la dérivée de $\vec E_1$ ne contient pas de terme singulier, tandis que
+\begin{equation}
+\partial_z\!\left[\theta(z)\left(\vec E_2-\vec E_1\right)\right]
+=\theta(z)\,\partial_z\!\left(\vec E_2-\vec E_1\right)
++\delta(z)\left(\vec E_2-\vec E_1\right).
+\label{eq:annex_equiv_derivee_produit}
+\end{equation}
+Le terme en $\delta(z)$ est donc exactement le saut de la composante dérivée. Pour la composante normale $E_z$, le même calcul donnerait un terme $\Delta E_z\,\delta(z)$, mais cette composante n'est jamais dérivée selon $z$ dans les composantes du rotationnel : elle n'apparaît que dans $\partial_xE_z$ et $\partial_yE_z$, qui ne dérivent pas l'échelon $\theta(z)$.
+
+\subsection{Calcul détaillé du rotationnel au sens des distributions}
+
+Les composantes cartésiennes du rotationnel sont
+\begin{equation}
+\begin{aligned}
+\left(\nabla\times\vec E\right)_x
+&=\partial_yE_z-\partial_zE_y,\\
+\left(\nabla\times\vec E\right)_y
+&=\partial_zE_x-\partial_xE_z,\\
+\left(\nabla\times\vec E\right)_z
+&=\partial_xE_y-\partial_yE_x.
+\end{aligned}
+\label{eq:annex_equiv_curl_composantes}
+\end{equation}
+En y reportant \eqref{eq:annex_equiv_derivee_z}, et en notant que $\partial_x$ et $\partial_y$ ne dérivent pas $\theta(z)$ ni $\delta(z)$, les termes portés par $\delta_S$ sont uniquement
+\begin{equation}
+\begin{aligned}
+\left(\nabla\times\vec E\right)_x
+&\;\supset\;-\Delta E_y\,\delta_S,\\
+\left(\nabla\times\vec E\right)_y
+&\;\supset\;+\Delta E_x\,\delta_S,\\
+\left(\nabla\times\vec E\right)_z
+&\;\supset\;0.
+\end{aligned}
+\label{eq:annex_equiv_curl_delta_detail}
+\end{equation}
+Ainsi, le terme singulier du rotationnel est le vecteur tangent
+\begin{equation}
+\left(\nabla\times\vec E\right)_{\delta}
+=
+\left(-\Delta E_y\,\hat x+\Delta E_x\,\hat y\right)\delta_S.
+\label{eq:annex_equiv_curl_delta_composantes}
+\end{equation}
+Or, avec $\hat n=\hat z$,
+\begin{equation}
+\begin{aligned}
+\hat n\times\Delta\vec E_t
+&=\hat z\times\left(\Delta E_x\,\hat x+\Delta E_y\,\hat y\right)\\
+&=\Delta E_x\,(\hat z\times\hat x)
++\Delta E_y\,(\hat z\times\hat y)\\
+&=\Delta E_x\,\hat y-\Delta E_y\,\hat x,
+\end{aligned}
+\label{eq:annex_equiv_cross}
+\end{equation}
+en utilisant $\hat z\times\hat x=\hat y$ et $\hat z\times\hat y=-\hat x$. En comparant \eqref{eq:annex_equiv_curl_delta_composantes} et \eqref{eq:annex_equiv_cross}, on obtient la forme intrinsèque
+\begin{equation}
+\left(\nabla\times\vec E\right)_{\delta}
+=\hat n\times\left(\vec E_2-\vec E_1\right)\delta_S
+=\hat n\times\Delta\vec E_t\,\delta_S.
+\label{eq:annex_equiv_curl_delta}
+\end{equation}
+On peut retrouver ce résultat plus rapidement avec l'identité $\nabla\times(f\vec A)=f\nabla\times\vec A+\nabla f\times\vec A$. Appliquée à \eqref{eq:annex_equiv_theta}, elle donne pour la partie singulière
+\begin{equation}
+\begin{aligned}
+\left(\nabla\times\vec E\right)_{\delta}
+&=\left[\nabla\theta(z)\right]\times\vec E_2
++\left[\nabla\theta(-z)\right]\times\vec E_1\\
+&=\delta(z)\,\hat z\times\vec E_2
+-\delta(z)\,\hat z\times\vec E_1\\
+&=\hat n\times\left(\vec E_2-\vec E_1\right)\delta_S,
+\end{aligned}
+\label{eq:annex_equiv_curl_identite}
+\end{equation}
+ce qui redonne bien \eqref{eq:annex_equiv_curl_delta}. Le même calcul, en remplaçant $\vec E$ par $\vec H$, fournit
+\begin{equation}
+\left(\nabla\times\vec H\right)_{\delta}
+=\hat n\times\left(\vec H_2-\vec H_1\right)\delta_S
+=\hat n\times\Delta\vec H_t\,\delta_S.
+\label{eq:annex_equiv_curl_H_delta}
+\end{equation}
+
+\subsection{Identification dans les équations de Maxwell}
+
+En reportant maintenant \eqref{eq:annex_equiv_courants_distrib}, \eqref{eq:annex_equiv_curl_delta} et \eqref{eq:annex_equiv_curl_H_delta} dans \eqref{eq:annex_equiv_maxwell}, les parties régulières redonnent les équations de Maxwell loin de $S$. Les parties portées par $\delta_S$ donnent
+\begin{equation}
+\hat n\times\left(\vec E_2-\vec E_1\right)\delta_S
+=-\vec M_s\,\delta_S,
+\qquad
+\hat n\times\left(\vec H_2-\vec H_1\right)\delta_S
+=+\vec J_s\,\delta_S.
+\label{eq:annex_equiv_maxwell_delta}
+\end{equation}
+Comme les distributions régulières et les distributions supportées par $S$ sont indépendantes, on peut identifier les coefficients de $\delta_S$ :
+\begin{equation}
+\hat n\times\left(\vec H_2-\vec H_1\right)=\vec J_s,
+\qquad
+\hat n\times\left(\vec E_2-\vec E_1\right)=-\vec M_s.
+\label{eq:annex_equiv_sauts}
+\end{equation}
+Ce sont les conditions de saut générales. Le courant électrique surfacique crée un saut de la composante tangentielle de $\vec H$, tandis que le courant magnétique surfacique crée un saut de la composante tangentielle de $\vec E$.
+
+Pour inverser ces relations, rappelons l'identité du double produit vectoriel. Pour tout vecteur $\vec u$ tangent à $S$, c'est-à-dire $\vec u\cdot\hat n=0$,
+\begin{equation}
+\hat n\times\left(\hat n\times\vec u\right)
+=\hat n\left(\hat n\cdot\vec u\right)-\vec u
+=-\vec u.
+\label{eq:annex_equiv_double_produit}
+\end{equation}
+En appliquant $\hat n\times$ à la seconde relation \eqref{eq:annex_equiv_sauts}, il vient
+\begin{equation}
+\hat n\times\vec M_s
+=-\hat n\times\left(\hat n\times\Delta\vec E_t\right)
+=+\Delta\vec E_t,
+\label{eq:annex_equiv_inversion_E}
+\end{equation}
+d'où $\Delta\vec E_t=\hat n\times\vec M_s$. De même, en appliquant $\hat n\times$ à la première relation,
+\begin{equation}
+\hat n\times\vec J_s
+=\hat n\times\left(\hat n\times\Delta\vec H_t\right)
+=-\Delta\vec H_t,
+\label{eq:annex_equiv_inversion_H}
+\end{equation}
+d'où $\Delta\vec H_t=-\hat n\times\vec J_s=\vec J_s\times\hat n$. On obtient donc
+\begin{equation}
+\vec J_s=\hat n\times\left(\vec H_2-\vec H_1\right),
+\qquad
+\vec M_s=-\hat n\times\left(\vec E_2-\vec E_1\right),
+\label{eq:annex_equiv_courants_generaux}
+\end{equation}
+et, sous forme de sauts tangentiels,
+\begin{equation}
+\Delta\vec E_t=\hat n\times\vec M_s,
+\qquad
+\Delta\vec H_t=\vec J_s\times\hat n.
+\label{eq:annex_equiv_sauts_inverses}
+\end{equation}
+
+\paragraph{Lecture physique.}
+Si $\vec M_s=\vec 0$, alors $\Delta\vec E_t=\vec 0$ : la composante tangentielle du champ électrique est continue à travers la surface. C'est le cas d'une interface ordinaire sans courant magnétique. Si $\vec J_s=\vec 0$, alors $\Delta\vec H_t=\vec 0$ : la composante tangentielle du champ magnétique est continue. Les courants surfaciques sont donc exactement les grandeurs qui permettent de rendre discontinues les composantes tangentielles des champs.
+
+\paragraph{Exemple de lecture des composantes.}
+Si le saut tangentiel du champ électrique est purement selon $\hat x$, c'est-à-dire $\Delta\vec E_t=\Delta E_x\hat x$, alors \eqref{eq:annex_equiv_courants_generaux} donne
+\begin{equation}
+\vec M_s=-\hat n\times(\Delta E_x\hat x)
+=-\Delta E_x(\hat z\times\hat x)
+=-\Delta E_x\,\hat y.
+\label{eq:annex_equiv_exemple_M}
+\end{equation}
+Inversement, un courant magnétique surfacique $\vec M_s=M_y\hat y$ produit le saut $\Delta\vec E_t=\hat n\times M_y\hat y=-M_y\hat x$. Ce contrôle élémentaire fixe le signe et l'orientation d'un quart de tour entre $\vec E_t$ et $\vec M_s$.
+
+\section{Principe d'équivalence de Love--Schelkunoff}
+\label{annex:equiv_love}
+
+\subsection{Position du problème}
+
+Considérons un problème électromagnétique original dans lequel des sources sont situées dans une région intérieure $V_-$ délimitée par une surface fermée $S$. On note $\hat n$ la normale à $S$ orientée de $V_-$ vers l'extérieur $V_+$. Les champs réels sont $(\vec E_1,\vec H_1)$ dans $V_-$ et $(\vec E_2,\vec H_2)$ dans $V_+$. Dans le cas qui nous intéresse, $V_+$ est l'espace libre extérieur et les champs $(\vec E_2,\vec H_2)$ sont ceux que l'on souhaite calculer.
+
+L'idée du principe d'équivalence est de remplacer toutes les sources intérieures par des courants surfaciques portés par $S$. Pour que le champ extérieur reste identique, il faut que le saut des champs à travers $S$ soit le même que dans le problème original. Or, d'après \eqref{eq:annex_equiv_courants_generaux}, les sauts sont précisément déterminés par des courants surfaciques.
+
+\subsection{Construction des courants équivalents}
+
+On se donne le champ extérieur $(\vec E_2,\vec H_2)$ que l'on souhaite reproduire dans $V_+$. Comme nous ne cherchons pas à conserver le champ à l'intérieur de $S$, choisissons-y immédiatement le champ auxiliaire le plus simple : le champ nul,
+\begin{equation}
+\vec E_1=\vec 0,
+\qquad
+\vec H_1=\vec 0.
+\label{eq:annex_equiv_interieur_nul}
+\end{equation}
+Ce choix est fictif : il ne prétend pas décrire le champ réel dans le cornet. Il sert uniquement à construire les sources qui reproduisent le champ extérieur.
+
+Définissons les courants surfaciques
+\begin{equation}
+\vec J_s
+=\hat n\times\left(\vec H_2-\vec H_1\right),
+\qquad
+\vec M_s
+=-\hat n\times\left(\vec E_2-\vec E_1\right).
+\label{eq:annex_equiv_construction}
+\end{equation}
+Avec le choix \eqref{eq:annex_equiv_interieur_nul}, ces courants deviennent directement
+\begin{equation*}
+\vec J_s=\hat n\times\vec H_2,
+\qquad
+\vec M_s=-\hat n\times\vec E_2.
+\end{equation*}
+Considérons le \emph{problème équivalent} : on retire les sources volumiques et on place seulement les courants surfaciques \eqref{eq:annex_equiv_construction} sur $S$, dans le vide de part et d'autre. Montrons que ce problème redonne le champ extérieur $(\vec E_2,\vec H_2)$.
+
+Pour cela, recollons les champs extérieur et auxiliaire en une solution définie dans tout l'espace :
+\begin{equation}
+\vec{\mathcal E}=
+\begin{cases}
+\vec E_2,&V_+,\\
+\vec E_1,&V_-,
+\end{cases}
+\qquad
+\vec{\mathcal H}=
+\begin{cases}
+\vec H_2,&V_+,\\
+\vec H_1,&V_-.
+\end{cases}
+\label{eq:annex_equiv_recollage}
+\end{equation}
+Dans chacun des deux volumes $V_+$ et $V_-$, la solution recollée satisfait les équations sans source. À travers $S$, ses sauts tangentiels valent exactement
+\begin{equation}
+\hat n\times\left(\vec{\mathcal H}_+-\vec{\mathcal H}_-\right)
+=\hat n\times(\vec H_2-\vec H_1)=\vec J_s,
+\label{eq:annex_equiv_recollage_H}
+\end{equation}
+\begin{equation}
+\hat n\times\left(\vec{\mathcal E}_+-\vec{\mathcal E}_-\right)
+=\hat n\times(\vec E_2-\vec E_1)=-\vec M_s,
+\label{eq:annex_equiv_recollage_E}
+\end{equation}
+c'est-à-dire les conditions de saut \eqref{eq:annex_equiv_sauts} produites par les courants \eqref{eq:annex_equiv_construction}. La solution recollée est donc solution du problème équivalent : elle n'a aucune source volumique, porte les courants surfaciques choisis sur $S$ et vérifie la condition de rayonnement dans $V_+$. Par unicité, c'est l'unique solution de ce problème. En particulier, dans $V_+$, on a bien
+\begin{equation}
+\vec E^{eq}=\vec E_2,
+\qquad
+\vec H^{eq}=\vec H_2.
+\label{eq:annex_equiv_egalite_exterieur}
+\end{equation}
+C'est le principe d'équivalence de Love--Schelkunoff \cite{love1901,schelkunoff1936,harrington1961}.
+
+\paragraph{Pourquoi choisir le champ intérieur nul ?}
+Tout autre champ auxiliaire qui satisfait Maxwell sans source dans $V_-$ donnerait d'autres courants équivalents, mais le même champ dans $V_+$. Le choix nul est retenu parce qu'il donne les formules les plus simples :
+\begin{equation}
+\vec J_s=\hat n\times\vec H,
+\qquad
+\vec M_s=-\hat n\times\vec E,
+\label{eq:annex_equiv_love}
+\end{equation}
+où $(\vec E,\vec H)$ désigne le champ extérieur sur $S$. C'est l'équation \eqref{eq:courants_equivalents} de la section~4.2.
+
+\paragraph{Pourquoi un courant magnétique ?}
+Si l'on n'autorisait que des courants électriques ($\vec M_s=\vec 0$), la condition \eqref{eq:annex_equiv_sauts_inverses} imposerait $\Delta\vec E_t=\vec 0$ : la composante tangentielle de $\vec E$ serait continue, et l'on ne pourrait pas représenter un saut arbitraire de $\vec E_t$ à travers $S$. Le courant magnétique fictif $\vec M_s$ est précisément la source qui permet ce saut. Il ne représente pas un courant physique, mais la différence des composantes tangentielles du champ électrique de part et d'autre de $S$.
+
+\paragraph{Remarque sur les signes et l'orientation de la normale.}
+Le signe de $\vec M_s$ dans \eqref{eq:annex_equiv_love} n'est pas arbitraire : il découle de la condition de saut $\hat n\times(\vec E_2-\vec E_1)=-\vec M_s$ avec $\vec E_1=\vec 0$ et $\vec E_2=\vec E$. Avec la convention temporelle $e^{i\omega t}$ et l'orientation de $\hat n$ de l'intérieur vers l'extérieur, on a bien $\vec M_s=-\hat n\times\vec E$. Si l'on choisissait l'orientation opposée pour $\hat n$, le signe de $\vec M_s$ serait inversé, en même temps que celui de $\vec J_s$ ; le champ physique, lui, resterait inchangé.
+
+\section{Application à l'ouverture bafflée du cornet}
+\label{annex:equiv_ouverture}
+
+\subsection{Géométrie et choix de la surface}
+
+On reprend la géométrie de la section~4.1. Le cornet occupe la région $z<0$ et débouche dans l'espace libre $z>0$ par une ouverture circulaire $S_a$ située dans le plan $z=0$. En dehors de l'ouverture, le plan $z=0$ est occupé par un baffle conducteur parfait $B$. On oriente la normale
+\begin{equation}
+\hat n=\hat z
+\label{eq:annex_equiv_normale}
+\end{equation}
+de l'intérieur du cornet ($z<0$) vers l'espace libre ($z>0$).
+
+Pour appliquer le principe d'équivalence, on considère le demi-espace extérieur $V_+=\{z>0\}$ et on le ferme provisoirement par une grande demi-sphère. Dans la représentation intégrale de Green, le terme de surface porté par cette demi-sphère tend vers zéro lorsque son rayon tend vers l'infini, grâce à la condition de rayonnement sortant. Cela ne signifie pas que la puissance rayonnée à travers cette demi-sphère est nulle : cette puissance est au contraire finie. Le champ extérieur est ainsi déterminé par les données sur le plan $z=0$, c'est-à-dire sur le baffle $B$ et l'ouverture $S_a$.
+
+\subsection{Condition sur le baffle et courants de Love}
+
+Sur le baffle $B$, qui est un conducteur électrique parfait, la composante tangentielle du champ électrique est nulle :
+\begin{equation}
+\left.\vec E_t\right|_B=\vec 0.
+\label{eq:annex_equiv_baffle}
+\end{equation}
+En effet, dans un conducteur électrique parfait idéal, le champ électrique est nul à l'intérieur. À la surface, en l'absence de courant magnétique surfacique, la composante tangentielle de $\vec E$ est continue d'après \eqref{eq:annex_equiv_sauts_inverses} ; elle est donc nulle juste à l'extérieur du conducteur.
+
+Les courants de Love \eqref{eq:annex_equiv_love} s'écrivent donc sur le baffle
+\begin{equation}
+\left.\vec M_s\right|_B
+=-\hat z\times\left.\vec E_t\right|_B
+=\vec 0.
+\label{eq:annex_equiv_Ms_baffle}
+\end{equation}
+Sur l'ouverture $S_a$, le champ électrique tangentiel est le champ d'ouverture $\vec E_a$ introduit en section~4.1 :
+\begin{equation}
+\left.\vec E_t\right|_{S_a}
+=\vec E_a
+=E_{a,r}\,\hat r+E_{a,\theta}\,\hat\theta.
+\label{eq:annex_equiv_Ea}
+\end{equation}
+Le courant magnétique de Love sur l'ouverture vaut alors
+\begin{equation}
+\vec M_s(\vec r)
+=-\hat z\times\vec E_a(\vec r),
+\qquad \vec r\in S_a.
+\label{eq:annex_equiv_Ms_ouverture}
+\end{equation}
+C'est l'équation \eqref{eq:Ms} de la section~4.2.
+
+Le courant électrique de Love vaut, quant à lui,
+\begin{equation}
+\vec J_s(\vec r)
+=\hat z\times\vec H(\vec r),
+\label{eq:annex_equiv_Js_plan}
+\end{equation}
+et sur l'ouverture en particulier
+\begin{equation}
+\vec J_s(\vec r)
+=\hat z\times\vec H_a(\vec r),
+\qquad \vec r\in S_a.
+\label{eq:annex_equiv_Js_ouverture}
+\end{equation}
+Sur le baffle, la densité volumique de courant est nulle à l'intérieur du conducteur, mais le PEC porte une densité surfacique de courant $\vec J_s=\hat z\times\vec H_t$. Celle-ci n'est pas une source indépendante : sa valeur est fixée par le champ magnétique extérieur, et la condition $\vec E_t=\vec 0$ annule le courant magnétique $\vec M_s$, pas $\vec J_s$. L'étape suivante consiste à remplacer le plan conducteur par des images : l'image de $\vec J_s$ est opposée et annule sa contribution dans le problème équivalent, tandis que l'image de $\vec M_s$, porté par l'ouverture, est de même sens et le double.
+
+\section{Théorie des images : origine, rôle et application au baffle ouvert}
+\label{annex:equiv_images}
+
+\subsection{Principe général : remplacer une frontière par une image}
+
+La théorie des images est une méthode de calcul, pas une hypothèse sur de nouvelles sources physiques. Elle sert à remplacer un problème avec un plan conducteur par un problème en milieu homogène, sans conducteur. L'idée est d'ajouter au problème une source fictive, placée au point miroir de la source réelle et de signe choisi pour que le champ satisfasse la condition du conducteur. Si le champ ainsi construit vérifie les mêmes équations dans le demi-espace physique, la même condition au plan et la même condition de rayonnement, le théorème d'unicité garantit qu'il est le champ du problème avec PEC.
+
+Le plan de réflexion est $z=0$ : un point $(x,y,z)$ est envoyé sur $(x,y,-z)$. Pour une source située à distance finie du plan, sa position image est donc de l'autre côté, à la même distance. Dans l'application au cornet, les courants équivalents sont portés par le plan lui-même. On peut visualiser la superposition source--image en les séparant provisoirement de $\varepsilon$ et en faisant ensuite $\varepsilon\to0$, mais $\varepsilon$ n'est pas une distance physique du cornet. La dérivation directe ci-dessous n'a pas besoin de déplacer physiquement les courants.
+
+\subsection{D'abord le problème réel : baffle et ouverture}
+\label{annex:equiv_images_ouverture}
+
+Le plan $z=0$ est partagé en deux parties, qui n'ont pas la même condition :
+\begin{equation*}
+\begin{cases}
+\vec E_{+,t}=\vec 0,&\text{sur le baffle PEC }B,\\
+\vec E_{+,t}=\vec E_a,&\text{dans l'ouverture }S_a.
+\end{cases}
+\end{equation*}
+Le signe $+$ désigne la limite prise depuis $z>0$. Le but est de calculer le champ dans $z>0$, sans garder le baffle dans le calcul avec la fonction de Green du vide.
+
+La construction la plus directe consiste à prolonger fictivement le champ tangent sous le plan en choisissant une parité impaire :
+\begin{equation}
+\vec E_{-,t}=-\vec E_{+,t}.
+\label{eq:annex_equiv_extension_impaire}
+\end{equation}
+Ce prolongement n'est pas le champ réel dans le cornet ; il est choisi pour construire une solution équivalente dans le vide. Sur le baffle, comme le champ supérieur est déjà nul, les deux traces sont nulles. Dans l'ouverture, ce choix donne
+\begin{equation}
+\vec E_{+,t}=\vec E_a,
+\qquad
+\vec E_{-,t}=-\vec E_a.
+\label{eq:annex_equiv_traces_ouverture_images}
+\end{equation}
+
+La condition de saut établie à la section~\ref{annex:equiv_sauts} relie le saut de champ au courant magnétique surfacique :
+\begin{equation}
+\vec E_{+,t}-\vec E_{-,t}=\hat z\times\vec M_s^{\rm eq}.
+\label{eq:annex_equiv_saut_ouverture_images}
+\end{equation}
+Dans l'ouverture, le saut vaut $2\vec E_a$. On en déduit le courant équivalent en appliquant $-\hat z\times$ aux deux membres et en utilisant $\hat z\times(\hat z\times\vec E_a)=-\vec E_a$ :
+\begin{equation}
+\boxed{\vec M_s^{\rm eq}
+=-\hat z\times(2\vec E_a)
+=-2\,\hat z\times\vec E_a,\qquad \vec r\in S_a.}
+\label{eq:annex_equiv_Ms_eq}
+\end{equation}
+Sur le baffle, le prolongement donne $\vec E_{+,t}=\vec E_{-,t}=\vec 0$ : il n'y a aucun saut de champ électrique tangentiel et donc aucune source magnétique équivalente. On a ainsi construit une source portée par l'ouverture seulement, tout en satisfaisant $\vec E_t=0$ sur le baffle.
+
+\paragraph{Pourquoi une source non doublée ne suffit-elle pas ?}
+Le courant magnétique de Love avant l'image vaut $\vec M_s=-\hat z\times\vec E_a$. Si on le faisait rayonner seul dans le vide, sa symétrie donnerait $\vec E_{-,t}=-\vec E_{+,t}$. La condition de saut conduirait alors à
+\begin{equation}
+2\vec E_{+,t}
+=\vec E_{+,t}-\vec E_{-,t}
+=\hat z\times\vec M_s
+=\hat z\times(-\hat z\times\vec E_a)
+=\vec E_a,
+\label{eq:annex_equiv_Ms_non_double}
+\end{equation}
+donc $\vec E_{+,t}=\vec E_a/2$. Il manquerait la moitié du champ d'ouverture. La source équivalente doit donc être $2\vec M_s$ pour restituer $\vec E_a$ dans $z>0$.
+
+\subsection{Interprétation en termes de sources images}
+
+Le prolongement impair précédent est l'origine concrète de la règle des images dans ce problème. On peut maintenant retrouver les signes des images. La réflexion est
+\begin{equation}
+\mathcal R:(x,y,z)\longmapsto(x,y,-z).
+\label{eq:annex_equiv_reflexion}
+\end{equation}
+Pour un courant électrique tangent, la direction du déplacement des charges reste inchangée par cette réflexion géométrique. Pour un courant magnétique tangent, la définition $\vec M_s=-\hat n\times\vec E_t$ fait intervenir la normale, qui s'inverse, tandis que $\vec E_t$ reste tangent : le courant magnétique réfléchi géométriquement change de sens. Ainsi,
+\begin{equation}
+\left(\vec J_t\right)_{\text{réfléchi géométriquement}}=+\vec J_t,
+\qquad
+\left(\vec M_t\right)_{\text{réfléchi géométriquement}}=-\vec M_t.
+\label{eq:annex_equiv_parites_images}
+\end{equation}
+
+Le champ électrique tangentiel recherché est impair sous la réflexion : sa valeur au point miroir est l'opposée. Pour imposer cette parité avec des sources, on demande que la source totale réelle-plus-image soit elle aussi antisymétrique. La linéarité de Maxwell et l'unicité garantissent alors que le champ construit a la parité voulue et satisfait $\vec E_t=0$ sur le plan.
+
+Pour voir le signe sans ambiguïté, plaçons d'abord les sources à $z=+\varepsilon$ et $z=-\varepsilon$. Pour un courant électrique tangent, dont la direction géométrique ne change pas, écrivons
+\begin{equation}
+\vec J^{\rm tot}(x,y,z)
+=\vec J_s(x,y)\delta(z-\varepsilon)
++\alpha\vec J_s(x,y)\delta(z+\varepsilon).
+\label{eq:annex_equiv_Jtot_epsilon}
+\end{equation}
+Après réflexion, les deux plans sont échangés et les directions tangentielles restent les mêmes :
+\begin{equation*}
+\mathcal R\vec J^{\rm tot}
+=\vec J_s\delta(z+\varepsilon)
++\alpha\vec J_s\delta(z-\varepsilon).
+\end{equation*}
+La condition d'antisymétrie $\mathcal R\vec J^{\rm tot}=-\vec J^{\rm tot}$ impose $\alpha=-1$ en identifiant les coefficients des deux Dirac. Ainsi,
+\begin{equation}
+\vec J_s^{\rm img}=-\vec J_s,
+\qquad
+\vec J_s+\vec J_s^{\rm img}=\vec 0
+\quad (\varepsilon\to0).
+\label{eq:annex_equiv_Jimg}
+\end{equation}
+
+Pour un courant magnétique tangent, la réflexion géométrique inverse sa direction. Si l'amplitude de l'image est $\beta\vec M_s$, la source totale est
+\begin{equation}
+\vec M^{\rm tot}(x,y,z)
+=\vec M_s(x,y)\delta(z-\varepsilon)
++\beta\vec M_s(x,y)\delta(z+\varepsilon).
+\label{eq:annex_equiv_Mtot_epsilon}
+\end{equation}
+La réflexion géométrique inverse les vecteurs tangents et échange les deux plans, donc
+\begin{equation*}
+\mathcal R\vec M^{\rm tot}
+=-\vec M_s\delta(z+\varepsilon)
+-\beta\vec M_s\delta(z-\varepsilon).
+\end{equation*}
+En imposant $\mathcal R\vec M^{\rm tot}=-\vec M^{\rm tot}$, l'identification des coefficients donne $\beta=+1$. L'image magnétique est donc de même sens :
+\begin{equation}
+\vec M_s^{\rm img}=+\vec M_s,
+\qquad
+\vec M_s+\vec M_s^{\rm img}=2\vec M_s
+\quad (\varepsilon\to0).
+\label{eq:annex_equiv_Mimg}
+\end{equation}
+Les signes des images ne sont donc pas choisis pour une raison matérielle dans l'ouverture : ils traduisent la parité du champ requise pour que le baffle soit équivalent à $\vec E_t=0$.
+
+\paragraph{Où se trouvent les images dans le cas du baffle percé ?}
+Une image est située seulement au reflet du support de sa source. Le courant magnétique de Love est nul sur $B$ et non nul sur $S_a$ ; son image est donc associée à $S_a$ seulement. Il n'y a pas de nappe magnétique imaginaire sous tout le demi-espace $z<0$, ni de PEC sous l'ouverture. Le courant électrique de Love peut, lui, exister sur le baffle comme dans l'ouverture ; son image opposée annule sa contribution dans le problème équivalent.
+
+On peut représenter provisoirement le courant de l'ouverture à $z=+\varepsilon$ et son image à $z=-\varepsilon$. Lorsque $\varepsilon$ tend vers zéro, leurs supports coïncident sur $S_a$ : les courants électriques se compensent, tandis que les courants magnétiques s'ajoutent et donnent précisément la nappe $\vec M_s^{\rm eq}=2\vec M_s$. La source image n'est donc pas un objet physique ajouté dans l'ouverture ; c'est une manière de reporter dans la source l'effet du baffle entourant cette ouverture.
+
+\subsection{Vérification des conditions sur le plan}
+
+La construction doit satisfaire les conditions dans les deux régions du plan. Sur le baffle, il n'y a pas de nappe magnétique et donc pas de saut de $\vec E_t$. Le prolongement impair impose en même temps $\vec E_{-,t}=-\vec E_{+,t}$. Continuité et antisymétrie donnent
+\begin{equation}
+\vec E_{+,t}=\vec E_{-,t},
+\qquad
+\vec E_{+,t}=-\vec E_{-,t}
+\quad\Longrightarrow\quad
+\vec E_{+,t}=\vec 0
+\qquad\text{sur }B.
+\label{eq:annex_equiv_Ebaffle}
+\end{equation}
+La condition PEC est donc satisfaite sans garder le conducteur dans le problème équivalent.
+
+Dans l'ouverture, le saut n'est pas nul ; il est produit par la nappe $\vec M_s^{\rm eq}$ :
+\begin{equation*}
+\vec E_{+,t}-\vec E_{-,t}
+=\hat z\times\vec M_s^{\rm eq}
+=2\vec E_a.
+\end{equation*}
+Combiné au prolongement impair, ce saut redonne les traces de \eqref{eq:annex_equiv_traces_ouverture_images}. Seule la trace supérieure est le champ physique rayonné ; la trace inférieure est fictive et ne décrit pas le champ intérieur du cornet.
+
+Enfin, l'image opposée annule le courant électrique surfacique total. La condition de saut $\Delta\vec H_t=\vec J_s^{\rm tot}\times\hat z$ donne donc $\vec H_{+,t}=\vec H_{-,t}$. Le problème équivalent final ne nécessite ainsi que la source magnétique $\vec M_s^{\rm eq}$ sur l'ouverture : aucun courant électrique surfacique net ne subsiste.
+
+\subsection{Conséquence : un problème de rayonnement en espace libre}
+\label{annex:equiv_portee}
+
+Après l'équivalence et la construction par images, le cornet et le baffle ne figurent plus comme objets matériels dans le problème extérieur. Il reste une seule source équivalente, portée par $S_a$ :
+\begin{equation*}
+\vec M_s^{\rm eq}=-2\hat z\times\vec E_a.
+\end{equation*}
+On peut utiliser la fonction de Green du vide $G_0$ pour calculer son rayonnement. Le champ dans $z>0$ est celui du problème physique ; le champ construit dans $z<0$ est auxiliaire. La méthode repose sur la symétrie du plan PEC ; elle ne se transpose pas en général à un obstacle de forme arbitraire. Enfin, $\vec E_a$ n'est pas connu a priori : il est déterminé par l'équation intégrale du problème couplé, puis sert à calculer le champ rayonné.
+
+\subsection{Schémas de la construction par images}
+
+Les schémas montrent un élément de courant situé dans l'ouverture et son image. Les zones hachurées sont le baffle ; aucune source magnétique équivalente n'y est présente.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,font=\small]
+  \begin{scope}
+    \fill[pattern=north east lines,pattern color=gray!50] (-2,-1.15) rectangle (-0.55,0);
+    \fill[pattern=north east lines,pattern color=gray!50] (0.55,-1.15) rectangle (2,0);
+    \draw[thick] (-2,0)--(-0.55,0);
+    \draw[thick] (0.55,0)--(2,0);
+    \node[below] at (-1.25,-1.2) {baffle PEC};
+    \node[below] at (0,-0.12) {$S_a$ : ouverture};
+    \draw[blue,very thick,->] (-0.38,0.55)--(0.38,0.55)
+      node[midway,above] {$\vec J_s$};
+    \node[blue,left] at (-0.42,0.55) {$+\varepsilon$};
+    \draw[red,very thick,dashed,->] (0.38,-0.55)--(-0.38,-0.55)
+      node[midway,below] {$\vec J_s^{img}=-\vec J_s$};
+    \node[red,left] at (-0.42,-0.55) {$-\varepsilon$};
+    \node at (0,1.25) {(a) courant électrique : image opposée};
+  \end{scope}
+  \begin{scope}[xshift=6.3cm]
+    \fill[pattern=north east lines,pattern color=gray!50] (-2,-1.15) rectangle (-0.55,0);
+    \fill[pattern=north east lines,pattern color=gray!50] (0.55,-1.15) rectangle (2,0);
+    \draw[thick] (-2,0)--(-0.55,0);
+    \draw[thick] (0.55,0)--(2,0);
+    \node[below] at (-1.25,-1.2) {baffle PEC};
+    \node[below] at (0,-0.12) {$S_a$ : ouverture};
+    \draw[blue,very thick,->] (-0.38,0.55)--(0.38,0.55)
+      node[midway,above] {$\vec M_s$};
+    \node[blue,left] at (-0.42,0.55) {$+\varepsilon$};
+    \draw[red,very thick,dashed,->] (-0.38,-0.55)--(0.38,-0.55)
+      node[midway,below] {$\vec M_s^{img}=+\vec M_s$};
+    \node[red,left] at (-0.42,-0.55) {$-\varepsilon$};
+    \node at (0,1.25) {(b) courant magnétique : image de même sens};
+  \end{scope}
+\end{tikzpicture}
+\caption{Source et image avant la limite $\varepsilon\to0$. Les flèches représentent un élément de courant sur l'ouverture. Le baffle est hachuré ; le courant magnétique équivalent y est nul. Un courant électrique de Love peut exister sur le baffle, mais il s'annule avec son image opposée.}
+\label{fig:annex_equiv_images_avant}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,font=\small]
+  \begin{scope}
+    \fill[pattern=north east lines,pattern color=gray!55] (-2,-0.8) rectangle (-0.55,0);
+    \fill[pattern=north east lines,pattern color=gray!55] (0.55,-0.8) rectangle (2,0);
+    \draw[thick] (-2,0)--(-0.55,0);
+    \draw[thick] (0.55,0)--(2,0);
+    \node[below] at (-1.25,-0.85) {baffle PEC};
+    \node[below] at (0,-0.12) {ouverture};
+    \draw[blue,very thick,->] (-0.38,0.28)--(0.38,0.28);
+    \draw[red,very thick,dashed,->] (0.38,0.05)--(-0.38,0.05);
+    \node at (0,0.8) {$\vec J_s+\vec J_s^{img}=\vec 0$};
+    \node at (0,-1.25) {(a) les courants électriques s'annulent};
+  \end{scope}
+  \begin{scope}[xshift=6.3cm]
+    \fill[pattern=north east lines,pattern color=gray!55] (-2,-0.8) rectangle (-0.55,0);
+    \fill[pattern=north east lines,pattern color=gray!55] (0.55,-0.8) rectangle (2,0);
+    \draw[thick] (-2,0)--(-0.55,0);
+    \draw[thick] (0.55,0)--(2,0);
+    \node[below] at (-1.25,-0.85) {baffle PEC};
+    \node[below] at (0,-0.12) {ouverture};
+    \draw[blue,very thick,->] (-0.38,0.28)--(0.38,0.28);
+    \draw[red,very thick,dashed,->] (-0.38,0.05)--(0.38,0.05);
+    \node at (0,0.8) {$\vec M_s+\vec M_s^{img}=2\vec M_s$};
+    \node at (0,-1.25) {(b) les courants magnétiques s'ajoutent};
+  \end{scope}
+\end{tikzpicture}
+\caption{Limite $\varepsilon\to0$. Les flèches sont décalées pour être visibles, mais leurs supports coïncident. Le courant magnétique net ne subsiste que sur l'ouverture.}
+\label{fig:annex_equiv_images_courants}
+\end{figure}
+
+
+\section{Forme finale, composantes et cohérence des signes}
+\label{annex:equiv_final}
+
+\subsection{Synthèse étape par étape}
+
+Les étapes qui conduisent à \eqref{eq:annex_equiv_Ms_eq} peuvent être résumées ainsi.
+\begin{enumerate}
+\item On oriente la normale $\hat n$ de l'intérieur du cornet vers l'espace libre, soit $\hat n=\hat z$.
+\item On écrit les équations de Maxwell avec un courant magnétique fictif $\vec M$, ce qui permet de représenter une discontinuité de $\vec E_t$.
+\item On établit les conditions de saut générales : un courant surfacique électrique $\vec J_s$ crée un saut de $\vec H_t$, et un courant magnétique surfacique $\vec M_s$ crée un saut de $\vec E_t$.
+\item On applique le principe de Love--Schelkunoff avec champ intérieur fictif nul : les courants équivalents sur la surface sont
+\begin{equation*}
+\vec J_s=\hat n\times\vec H,
+\qquad
+\vec M_s=-\hat n\times\vec E.
+\end{equation*}
+\item Sur le baffle $B$, $\vec E_t=\vec 0$, donc $\vec M_s=\vec 0$. Sur l'ouverture $S_a$, $\vec E_t=\vec E_a$, donc
+\begin{equation*}
+\vec M_s=-\hat z\times\vec E_a.
+\end{equation*}
+\item La théorie des images pour un plan conducteur électrique donne une image opposée pour un courant électrique tangentiel et une image de même sens pour un courant magnétique tangentiel. Sur le plan, les images coïncident avec les sources : $\vec J_s$ s'annule et $\vec M_s$ double.
+\item Il reste donc, en espace libre et sur la seule ouverture,
+\begin{equation*}
+\vec M_s^{eq}=2\vec M_s=-2\,\hat z\times\vec E_a.
+\end{equation*}
+\end{enumerate}
+Avec une normale unitaire quelconque $\hat n$ orientée de l'intérieur vers l'extérieur, la formule s'écrit
+\begin{equation}
+\vec M_s^{eq}(\vec r)
+=-2\,\hat n\times\vec E_a(\vec r),
+\qquad \vec r\in S_a.
+\label{eq:annex_equiv_Ms_eq_general}
+\end{equation}
+Dans le présent rapport, la normale est $\hat z$, ce qui redonne bien \eqref{eq:annex_equiv_Ms_eq}.
+
+\subsection{Composantes cartésiennes et cylindriques}
+
+En coordonnées cartésiennes, avec $\vec E_a=E_{a,x}\hat x+E_{a,y}\hat y$,
+\begin{equation}
+\hat z\times\vec E_a
+=E_{a,x}\,\hat y-E_{a,y}\,\hat x,
+\label{eq:annex_equiv_cross_cartesien}
+\end{equation}
+d'où
+\begin{equation}
+\vec M_s=-\hat z\times\vec E_a
+=-E_{a,x}\,\hat y+E_{a,y}\,\hat x,
+\qquad
+\vec M_s^{eq}
+=-2E_{a,x}\,\hat y+2E_{a,y}\,\hat x.
+\label{eq:annex_equiv_Ms_cartesien}
+\end{equation}
+En coordonnées cylindriques, on utilise les produits vectoriels de la base directe $(\hat r,\hat\theta,\hat z)$ :
+\begin{equation}
+\hat z\times\hat r=\hat\theta,
+\qquad
+\hat z\times\hat\theta=-\hat r.
+\label{eq:annex_equiv_cross_cyl}
+\end{equation}
+Par conséquent,
+\begin{equation}
+\begin{aligned}
+-\hat z\times\vec E_a
+&=-\hat z\times\left(E_{a,r}\,\hat r+E_{a,\theta}\,\hat\theta\right)\\
+&=-\left(E_{a,r}\,\hat\theta-E_{a,\theta}\,\hat r\right)\\
+&=E_{a,\theta}\,\hat r-E_{a,r}\,\hat\theta,
+\end{aligned}
+\label{eq:annex_equiv_Ms_cyl}
+\end{equation}
+ce qui est l'équation \eqref{eq:Ms_composantes} de la section~4.2. Le courant magnétique équivalent vaut donc
+\begin{equation}
+\vec M_s^{eq}
+=2\left(E_{a,\theta}\,\hat r-E_{a,r}\,\hat\theta\right),
+\label{eq:annex_equiv_Ms_eq_cyl}
+\end{equation}
+en accord avec l'équation \eqref{eq:M_eq_cyl} de la section~4.7. On vérifie au passage que $\vec M_s^{eq}$ est bien tangent à l'ouverture et que ses composantes sont obtenues par une rotation d'un quart de tour de celles de $\vec E_a$, suivie du facteur $-2$.
+
+\subsection{Cohérence avec la formule de rayonnement de la section 4.3}
+
+La section~4.3 définit le potentiel vecteur magnétique
+\begin{equation}
+\vec F(\vec r)
+=\int_{S_a}\vec M_s^{eq}(\vec r')\,G_0(\vec r,\vec r')\,dS',
+\label{eq:annex_equiv_F}
+\end{equation}
+et les champs rayonnés par
+\begin{equation}
+\vec E^{fs}=-\nabla\times\vec F,
+\qquad
+\vec H^{fs}=\frac{1}{i\omega\mu_0}
+\left(k_0^2+\nabla\nabla\cdot\right)\vec F.
+\label{eq:annex_equiv_Ef_Hf}
+\end{equation}
+En reportant \eqref{eq:annex_equiv_Ms_eq} dans \eqref{eq:annex_equiv_F}, on obtient
+\begin{equation}
+\vec F(\vec r)
+=-2\int_{S_a}\hat z\times\vec E_a(\vec r')\,
+G_0(\vec r,\vec r')\,dS'.
+\label{eq:annex_equiv_F_sub}
+\end{equation}
+Le signe moins et le facteur $2$ se retrouvent dans le champ électrique :
+\begin{equation}
+\begin{aligned}
+\vec E^{fs}(\vec r)
+&=-\nabla\times\vec F(\vec r)\\
+&=-\nabla\times\left[-2\int_{S_a}\hat z\times\vec E_a(\vec r')\,G_0(\vec r,\vec r')\,dS'\right]\\
+&=2\,\nabla\times\int_{S_a}\hat z\times\vec E_a(\vec r')\,G_0(\vec r,\vec r')\,dS',
+\end{aligned}
+\label{eq:annex_equiv_Efs}
+\end{equation}
+qui est exactement l'équation \eqref{eq:Efs_Ea} de la section~4.3. De même, le champ magnétique s'écrit
+\begin{equation}
+\vec H^{fs}(\vec r)
+=-\frac{2}{i\omega\mu_0}
+\left(k_0^2+\nabla\nabla\cdot\right)
+\int_{S_a}\hat z\times\vec E_a(\vec r')\,
+G_0(\vec r,\vec r')\,dS',
+\label{eq:annex_equiv_Hfs}
+\end{equation}
+en accord avec \eqref{eq:Hfs_Ea}. La convention de signe retenue pour $\vec M_s^{eq}$ dans la section~4.2 est donc cohérente avec la définition de $\vec F$, avec l'opérateur $\nabla\times$, et avec le signe de l'opérateur d'admittance $\mathcal Y_{fs}$ utilisé dans l'équation intégrale \eqref{eq:eq_integrale}.
+
+\paragraph{Remarque sur l'orientation.}
+Si l'on utilisait la normale opposée $-\hat z$ en la définissant toujours comme la normale sortante de la région fictive, le signe de $\vec M_s$ et celui de $\vec M_s^{eq}$ seraient inversés. Le champ rayonné dans le demi-espace physique resterait inchangé, car les conditions de saut et l'orientation de la surface seraient modifiées de façon concomitante. Dans tout le rapport, c'est l'orientation $\hat n=\hat z$ de l'intérieur du cornet vers l'espace libre qui est utilisée.
+
 \chapter{Détails de calcul de la section 4.5}
 \label{annex:calculs45}
 % ==========================================================
