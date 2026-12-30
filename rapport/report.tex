@@ -787,14 +787,14 @@ Problème par images & Espace libre sans conducteur ; nappe unique $2\vec M_s$ &
 
 \subsection{Courant magnétique d'ouverture}
 
-Le principe d'équivalence, dans sa forme de Love--Schelkunoff, permet de remplacer une distribution de sources par des courants surfaciques portés par une surface fermée $S$ qui l'entoure. Si l'on se donne sur $S$ les composantes tangentielles des champs réels, les courants équivalents
+Le principe de Love--Schelkunoff remplace une distribution de sources par des courants surfaciques portés par une surface fermée $S$. Pour des champs tangentiels donnés sur $S$, on pose
 \begin{equation}
 \vec J_s=\hat n\times\vec H,
 \qquad
 \vec M_s=-\hat n\times\vec E,
 \label{eq:courants_equivalents}
 \end{equation}
-où $\hat n$ est la normale sortante de $S$, produisent à l'extérieur de $S$ le même champ que les sources réelles \cite{love1901,schelkunoff1936,harrington1961}. Le milieu intérieur à $S$ peut être choisi arbitrairement, ce qui permet de simplifier le problème : on peut y placer un conducteur, un milieu absorbant ou tout autre objet fictif. Le courant magnétique $\vec M_s$, dont la dimension est celle d'un champ électrique (V/m), n'est pas une distribution physique de charges : c'est une source fictive qui représente la discontinuité du champ électrique tangentiel à travers $S$. La construction complète de ces courants, les conditions de saut associées et le calcul du facteur deux sont détaillés dans l'annexe~\ref{annex:equivalence}.
+où $\hat n$ est la normale sortante de $S$. Ces sources fictives reproduisent le champ à l'extérieur de $S$ \cite{love1901,schelkunoff1936,harrington1961}. Le milieu intérieur peut être choisi arbitrairement ; les conditions de saut, le courant magnétique fictif et le calcul du facteur deux sont démontrés dans l'annexe~\ref{annex:equivalence}.
 
 Ici, on choisit pour surface $S$ l'ouverture $S_a$ refermée par un conducteur électrique parfait. Sur le baffle, $\vec E_t=\vec 0$ implique $\vec M_s=\vec 0$, mais le courant électrique $\vec J_s=\hat n\times\vec H$ peut être non nul. Sur $S_a$, les deux courants de Love sont généralement présents : on ne peut donc pas conclure, à ce stade, que seul le courant magnétique subsiste. L'annulation de la contribution électrique nette n'interviendra qu'après la construction par images de la section suivante. En orientant la normale $\hat z$ de l'intérieur du cornet vers l'espace libre, le courant magnétique s'écrit
 \begin{equation}
@@ -859,12 +859,7 @@ La figure \ref{fig:images} illustre le passage du problème réel au problème a
 
 \subsection{Problème équivalent}
 
-Le problème extérieur se ramène ainsi au rayonnement, dans l'espace libre tout entier, de la nappe $\vec M_s^{eq}$ portée par l'ouverture \cite{balanis2016}. Trois remarques précisent le statut de ce problème auxiliaire.
-\begin{enumerate}
-  \item Dans le problème par images, la nappe unique $2\vec M_s$ reproduit dans $z>0$ le champ du problème avec baffle, et la condition $\vec E_t=0$ sur $B$ est satisfaite par construction.
-  \item La contribution nette de $\vec J_s=\hat z\times\vec H_a$ s'annule après addition de son image. Cela ne signifie pas que le courant électrique physique est nul sur l'ouverture ou sur le baffle.
-  \item Le problème auxiliaire ne décrit que le demi-espace $z>0$. Son champ fictif dans $z<0$ n'est pas celui du cornet. Le raccordement physique utilisera les traces des deux régions et la continuité du champ magnétique tangentiel sur $S_a$ (section~\ref{sec:equation_integrale}).
-\end{enumerate}
+Le problème extérieur se ramène ainsi au rayonnement, dans l'espace libre tout entier, de la nappe $\vec M_s^{eq}$ portée par l'ouverture \cite{balanis2016}. Cette nappe reproduit le champ dans $z>0$ et satisfait $\vec E_t=0$ sur $B$ par construction. La contribution nette de $\vec J_s=\hat z\times\vec H_a$ s'annule après addition de son image, sans que le courant électrique physique soit nul. Le champ fictif dans $z<0$ n'est pas celui du cornet : le raccordement physique utilisera les traces des deux régions et la continuité du champ magnétique tangentiel sur $S_a$ (section~\ref{sec:equation_integrale}).
 
 \paragraph{Remarque.} À $\vec E_a$ fixé, oublier le facteur deux diviserait par deux le champ rayonné et par quatre la puissance rayonnée. Dans le système couplé, modifier ce facteur change aussi $\mathcal Y_{fs}$, donc la solution $\vec E_a$ : il n'existe alors pas de rapport de puissance global aussi simple. Le signe de $\vec M_s$ est fixé par la convention $\hat n=+\hat z$ adoptée dans tout le chapitre.
 
@@ -1088,7 +1083,7 @@ Le noyau de \eqref{eq:Yfs_integrale} est singulier lorsque $\vec r\to\vec r'$ : 
 
 \subsection{Représentation spectrale}
 
-Le calcul se déroule en cinq étapes. On écrit d'abord la fonction de Green scalaire comme une intégrale spectrale (représentation de Weyl). On en déduit la dyade magnétique, puis son bloc tangentiel, seules les composantes tangentielles contribuant à la forme bilinéaire. On reporte ensuite ce bloc dans la définition de $Y^{fs}_{pq}$, ce qui factorise les deux intégrales de surface en transformées de Fourier. On intègre enfin sur l'angle azimutal $\psi$, ce qui donne la règle de sélection $n_p=n_q$, et il reste une intégrale unidimensionnelle sur $k_t$.
+Le calcul se déroule en cinq étapes : représentation de Weyl, dyade magnétique et bloc tangentiel, factorisation des intégrales de surface, intégration azimutale, puis réduction à une intégrale sur $k_t$. Les dérivations intermédiaires sont données dans l'annexe~\ref{annex:calculs45} ; le chapitre conserve les résultats utilisés dans la suite.
 
 \subsubsection{Fonction de Green scalaire et représentation de Weyl}
 
@@ -1098,34 +1093,12 @@ La fonction de Green scalaire de l'espace libre est la solution sortante de l'é
 =-\delta(\vec r-\vec r').
 \label{eq:Green_helmholtz}
 \end{equation}
-On la décompose en transformée de Fourier transverse par rapport à $\vec\rho=(x,y)$ :
+La transformée de Fourier transverse et la résolution de l'équation différentielle pour $\hat G$ sont détaillées dans les sections~\ref{annex:TF_transverse} et~\ref{annex:solution_EDO}. En posant
 \begin{equation}
-G_0(\vec\rho,z;\vec\rho',z')
-=\frac{1}{(2\pi)^2}\int_{\mathbb R^2}
-\hat G(\vec k_t;z,z')\,
-e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2k_t ,
-\label{eq:Green_FT}
-\end{equation}
-avec $\vec k_t=k_x\hat x+k_y\hat y$. En reportant \eqref{eq:Green_FT} dans \eqref{eq:Green_helmholtz} et en utilisant
-\begin{equation}
-\nabla^2=\partial_z^2-k_t^2,
-\qquad
 k_z^2=k_0^2-k_t^2,
 \label{eq:kz}
 \end{equation}
-il vient, pour chaque $\vec k_t$,
-\begin{equation}
-\left(\partial_z^2+k_z^2\right)\hat G(\vec k_t;z,z')
-=-\delta(z-z').
-\label{eq:Green_1D}
-\end{equation}
-La solution qui ne contient que l'onde sortante, pour $z>z'$, s'écrit
-\begin{equation}
-\hat G(\vec k_t;z,z')
-=\frac{e^{-ik_z|z-z'|}}{2ik_z}.
-\label{eq:Green_1D_solution}
-\end{equation}
-En effet, pour $z\ne z'$, cette expression vérifie l'équation homogène ; sa dérivée première présente le saut $-1$ requis à $z=z'$, et la racine $k_z$ est choisie de sorte que l'onde décroisse ou se propage vers $+z$. En reportant \eqref{eq:Green_1D_solution} dans \eqref{eq:Green_FT}, on obtient la représentation de Weyl
+et en imposant la condition sortante ainsi que le saut de dérivée en $z=z'$, on obtient la représentation de Weyl
 \begin{equation}
 G_0(\vec r,\vec r')=\frac{-i}{8\pi^2}
 \iint_{\mathbb R^2}\frac{1}{k_z}
@@ -1133,65 +1106,11 @@ e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}
 e^{-ik_z|z-z'|}\,d^2k_t .
 \label{eq:Weyl}
 \end{equation}
-La détermination de $k_z$ fixe $\mathrm{Re}\,k_z\ge0$ dans le domaine propagatif et $\mathrm{Im}\,k_z\le0$ dans le domaine évanescent : pour $k_t<k_0$, on pose $k_z=+\sqrt{k_0^2-k_t^2}$ et l'onde est propagative sortante ; pour $k_t>k_0$, on pose $k_z=-i\sqrt{k_t^2-k_0^2}$, de sorte que $e^{-ik_zz}=e^{-\sqrt{k_t^2-k_0^2}\,z}$ décroît dans le demi-espace $z>0$. Ce choix traduit l'absence d'onde incidente venant de l'espace libre (hypothèse 5) : seule la solution sortante est retenue. Le détail de cette dérivation — transformée de Fourier du laplacien, transformée de la distribution de Dirac, condition de saut et vérification directe — est donné dans l'annexe~\ref{annex:Weyl}.
+La détermination de $k_z$ fixe $\mathrm{Re}\,k_z\ge0$ dans le domaine propagatif et $\mathrm{Im}\,k_z\le0$ dans le domaine évanescent : pour $k_t<k_0$, on pose $k_z=+\sqrt{k_0^2-k_t^2}$ et l'onde est propagative sortante ; pour $k_t>k_0$, on pose $k_z=-i\sqrt{k_t^2-k_0^2}$, de sorte que $e^{-ik_zz}=e^{-\sqrt{k_t^2-k_0^2}\,z}$ décroît dans le demi-espace $z>0$. Ce choix traduit l'absence d'onde incidente venant de l'espace libre (hypothèse 5). Le détail de la dérivation, du saut et de la branche est donné dans l'annexe~\ref{annex:Weyl}.
 
 \subsubsection{Dyade magnétique et bloc tangentiel}
 
-Le champ magnétique rayonné par le courant magnétique équivalent s'écrit
-\begin{equation}
-\vec H^{fs}(\vec r)
-=\frac{1}{i\omega\mu_0}
-\left(k_0^2+\nabla\nabla\cdot\right)
-\int_{S_a}\vec M_s^{eq}(\vec r')\,
-G_0(\vec r,\vec r')\,dS',
-\label{eq:Hfs_F}
-\end{equation}
-soit, en composantes cartésiennes,
-\begin{equation}
-H_a^{fs}(\vec r)
-=\frac{1}{i\omega\mu_0}
-\sum_b\left(k_0^2\delta_{ab}+\partial_a\partial_b\right)
-\int_{S_a}M_{s,b}^{eq}(\vec r')\,
-G_0(\vec r,\vec r')\,dS'.
-\label{eq:Hfs_composantes}
-\end{equation}
-La fonction de Green dyadique associée est donc
-\begin{equation}
-\overline{\overline{\mathbf G}}_{HM}(\vec r,\vec r')
-=\frac{1}{i\omega\mu_0}
-\left(k_0^2\,\overline{\overline{\mathbf I}}+\nabla\nabla\right)
-G_0(\vec r,\vec r').
-\label{eq:G_HM_rappel}
-\end{equation}
-Sur l'ouverture, le courant équivalent $\vec M_s^{eq}=-2\hat z\times\vec E_a$ et les fonctions de test $\vec h_p=\hat z\times\vec e_p$ sont tangents. Par conséquent, dans la forme bilinéaire
-\begin{equation}
-\vec h_p\cdot\overline{\overline{\mathbf G}}_{HM}\cdot\vec M_s^{eq}
-=\sum_{a,b}h_{p,a}\,G_{ab}\,M_{s,b}^{eq},
-\label{eq:forme_bilineaire}
-\end{equation}
-seuls les indices $a,b\in\{x,y\}$ contribuent : les composantes $h_{p,z}$ et $M_{s,z}^{eq}$ sont nulles. Il suffit donc d'évaluer le bloc tangentiel
-\begin{equation}
-\left[\overline{\overline{\mathbf G}}_{HM}\right]_{ab}
-=\frac{1}{i\omega\mu_0}
-\left(k_0^2\delta_{ab}+\partial_a\partial_b\right)G_0,
-\qquad a,b\in\{x,y\}.
-\label{eq:GHM_tt}
-\end{equation}
-Sur le plan de l'ouverture, on prend la limite $z\to0^+$ avec $z'=0$, du côté vers lequel le champ est rayonné. La dérivée de $|z-z'|$ vaut alors $+1$, de sorte que
-\begin{equation}
-\partial_zG_0=-ik_zG_0,
-\qquad
-\partial_aG_0=ik_aG_0
-\quad(a=x,y).
-\label{eq:derivees_G}
-\end{equation}
-Les dérivées tangentielles successives donnent donc
-\begin{equation}
-\partial_a\partial_bG_0=(ik_a)(ik_b)G_0=-k_ak_bG_0,
-\qquad a,b\in\{x,y\}.
-\label{eq:derivees_ab}
-\end{equation}
-En reportant \eqref{eq:Weyl} dans \eqref{eq:GHM_tt}, il vient
+La dyade $\overline{\overline{\mathbf G}}_{HM}$ est définie par \eqref{eq:G_HM}. Sur l'ouverture, le courant équivalent et les fonctions de test sont tangents : seuls les indices $a,b\in\{x,y\}$ contribuent. L'évaluation des dérivées sur le plan $z\to0^+$, détaillée dans l'annexe~\ref{annex:factorisation_depart}, donne
 \begin{equation}
 \left[\overline{\overline{\mathbf G}}_{HM}\right]_{ab}
 =-\frac{1}{8\pi^2\omega\mu_0}
@@ -1200,45 +1119,17 @@ En reportant \eqref{eq:Weyl} dans \eqref{eq:GHM_tt}, il vient
 e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2k_t .
 \label{eq:GHM_tt_spectrale}
 \end{equation}
-Le signe global de \eqref{eq:GHM_tt_spectrale} résulte de la combinaison du facteur $-i/(8\pi^2)$ de \eqref{eq:Weyl} et du facteur $1/(i\omega\mu_0)$ de \eqref{eq:G_HM_rappel} : leur produit vaut $-1/(8\pi^2\omega\mu_0)$.
-
-\paragraph{Terme distributif.} La dérivée seconde en $z$ de l'exponentielle fait apparaître, au sens des distributions,
-\begin{equation}
-\partial_z^2e^{-ik_z|z-z'|}
-=-k_z^2e^{-ik_z|z-z'|}
--2ik_z\,\delta(z-z')\,e^{-ik_z|z-z'|}.
-\label{eq:delta_z}
-\end{equation}
-Le terme en $\delta(z-z')$ appartient au bloc $G_{zz}$ de la dyade. Comme $M_{s,z}^{eq}=0$ et $h_{p,z}=0$, il est multiplié par zéro dans la forme bilinéaire et ne contribue pas à $Y^{fs}$. Le bloc tangentiel \eqref{eq:GHM_tt_spectrale} ne contient donc pas ce terme distributif. Il reste cependant singulier lorsque $\vec r\to\vec r'$, à cause du comportement en $1/R^3$ de la fonction de Green ; cette singularité est traitée en section~4.5.3.
+Le terme distributif \eqref{eq:delta_z} appartient au bloc $G_{zz}$ de la dyade. Comme $M_{s,z}^{eq}=0$ et $h_{p,z}=0$, il ne contribue pas à $Y^{fs}$. Le bloc tangentiel reste singulier lorsque $\vec r\to\vec r'$, à cause du comportement en $1/R^3$ de la fonction de Green ; cette singularité est traitée en section~4.5.3.
 
 \subsubsection{Passage à la matrice d'admittance}
 
-La matrice d'admittance de rayonnement est définie par
-\begin{equation}
-Y^{fs}_{pq}
-=\iint_{S_a}\vec h_p^{(a)}(\vec r)\cdot
-\vec H_t^{fs}\left[\vec e_q^{(a)}\right](\vec r)\,dS,
-\label{eq:Yfs_pq_rappel}
-\end{equation}
-où $\vec H_t^{fs}[\vec e_q]$ est le champ magnétique tangentiel produit par le champ d'ouverture $\vec e_q$. En utilisant $\vec M_s^{eq}=-2\hat z\times\vec E_a$ et le développement $\vec E_a=\sum_qV_q\vec e_q^{(a)}$, on obtient
-\begin{equation}
-Y^{fs}_{pq}
-=-2\iint_{S_a}\!\iint_{S_a}
-\vec h_p^{(a)}(\vec r)\cdot
-\overline{\overline{\mathbf G}}_{HM}(\vec r,\vec r')\cdot
-\left[\hat z\times\vec e_q^{(a)}(\vec r')\right]
-\,dS'\,dS .
-\label{eq:Yfs_integrale_rappel}
-\end{equation}
-Le facteur $-2$ contient le signe du courant équivalent et le doublement par l'image dans le plan conducteur.
-
-On reporte \eqref{eq:GHM_tt_spectrale} dans \eqref{eq:Yfs_integrale_rappel}. Les deux intégrales de surface se factorisent : celle qui porte sur $\vec r$ donne la transformée de $\vec h_p$, celle qui porte sur $\vec r'$ donne la transformée de $\hat z\times\vec e_q$. Avec la convention
+À partir des définitions \eqref{eq:Yfs_pq} et \eqref{eq:Yfs_integrale}, la factorisation des deux intégrales de surface est détaillée dans l'annexe~\ref{annex:factorisation}. Avec la convention
 \begin{equation}
 \tilde{\vec f}(\vec k_t)
 =\iint_{S_a}\vec f(\vec\rho)\,e^{-i\vec k_t\cdot\vec\rho}\,dS,
 \label{eq:TF_transverse}
 \end{equation}
-l'exponentielle $e^{+i\vec k_t\cdot\vec\rho}$ de \eqref{eq:GHM_tt_spectrale} évalue la transformée de $\vec h_p$ en $-\vec k_t$, tandis que l'exponentielle $e^{-i\vec k_t\cdot\vec\rho'}$ évalue celle de $\vec e_q$ en $+\vec k_t$. Il vient
+l'exponentielle $e^{+i\vec k_t\cdot\vec\rho}$ évalue la transformée de $\vec h_p$ en $-\vec k_t$, tandis que $e^{-i\vec k_t\cdot\vec\rho'}$ évalue celle de $\vec e_q$ en $+\vec k_t$. Il vient
 \begin{equation}
 \begin{aligned}
 Y^{fs}_{pq}
@@ -1258,13 +1149,9 @@ avec le tenseur
 \mathbf I_t=\hat x\hat x+\hat y\hat y.
 \label{eq:Dt}
 \end{equation}
-Le préfacteur de \eqref{eq:Yfs_spectrale} s'obtient explicitement à partir de \eqref{eq:Yfs_integrale_rappel} et \eqref{eq:GHM_tt_spectrale} :
-\begin{equation}
-(-2)\times\left(-\frac{1}{8\pi^2\omega\mu_0}\right)
-=\frac{1}{4\pi^2\omega\mu_0}.
-\label{eq:prefacteur_Yfs}
-\end{equation}
-Formellement, la formule \eqref{eq:Yfs_spectrale} représente une superposition de contributions planes, chaque composante spectrale $\vec k_t$ apportant le noyau non soustrait $\mathbf D_t/k_z$ ; elle ne décrit donc pas seulement une partie régulière. Sur le plan de l'ouverture, elle est entendue comme la limite $\varepsilon\downarrow0$ de la représentation sortante avec $z-z'=\varepsilon>0$, au sens des distributions ou d'une partie finie. Les conditions de cette limite et de son identification éventuelle à la partie finie de Hadamard sont précisées en section~4.5.3 et dans l'annexe~\ref{annex:factorisation}. Le détail du report formel — échange des intégrales à $\varepsilon>0$, factorisation des surfaces, transformées de Fourier et reconnaissance de $\mathbf D_t$ — y est également donné.
+Le préfacteur résulte du facteur $-2$ de \eqref{eq:Yfs_integrale} et du bloc tangentiel ; son calcul est rappelé dans \eqref{eq:annex_prefacteur_factorisation}.
+
+Formellement, la formule \eqref{eq:Yfs_spectrale} représente une superposition de contributions planes, chaque composante spectrale $\vec k_t$ apportant le noyau non soustrait $\mathbf D_t/k_z$ ; elle ne décrit donc pas seulement une partie régulière. Sur le plan de l'ouverture, elle est entendue comme la limite $\varepsilon\downarrow0$ de la représentation sortante avec $z-z'=\varepsilon>0$, au sens des distributions ou d'une partie finie. Les conditions de cette limite et de son identification éventuelle à la partie finie de Hadamard sont précisées en section~4.5.3 et dans l'annexe~\ref{annex:factorisation}.
 
 Pour les modes réels utilisés dans ce rapport, la transformée vérifie
 \begin{equation}
@@ -1287,27 +1174,13 @@ C'est cette forme, équivalente à \eqref{eq:Yfs_spectrale}, qui est utilisée d
 
 \subsubsection{Intégration azimutale et règle de sélection}
 
-En coordonnées polaires $\vec k_t=k_t(\cos\psi\,\hat x+\sin\psi\,\hat y)$, l'élément de surface spectrale vaut $d^2k_t=k_t\,dk_t\,d\psi$. L'expansion de Jacobi--Anger
-\begin{equation}
-e^{-ik_tr\cos(\theta-\psi)}
-=\sum_{m=-\infty}^{\infty}(-i)^mJ_m(k_tr)\,e^{im(\theta-\psi)}
-\label{eq:Jacobi_Anger}
-\end{equation}
-permet d'effectuer l'intégration angulaire sur l'ouverture. Pour un mode dont la dépendance azimutale est en $e^{\pm in\theta}$, l'intégrale
-\begin{equation}
-\int_0^{2\pi}e^{\pm in\theta}e^{im\theta}\,d\theta
-=2\pi\,\delta_{m,\mp n}
-\label{eq:selection_theta}
-\end{equation}
-montre que seuls les ordres $m=\pm n$ contribuent. Les combinaisons $\sin(n\theta)$ et $\cos(n\theta)$ sont des combinaisons linéaires de $e^{\pm in\theta}$ ; elles conduisent à la même règle. Pour deux modes $p$ et $q$, l'orthogonalité azimutale donne donc
+En coordonnées polaires $\vec k_t=k_t(\cos\psi\,\hat x+\sin\psi\,\hat y)$, l'élément de surface spectrale vaut $d^2k_t=k_t\,dk_t\,d\psi$. L'intégration azimutale, détaillée dans l'annexe~\ref{annex:hankel} à partir de \eqref{eq:annex_Jacobi_Anger_signe}, donne la règle de sélection
 \begin{equation}
 Y^{fs}_{pq}=0
 \qquad\text{si }n_p\ne n_q,
 \label{eq:selection_n}
 \end{equation}
-résultat déjà utilisé en section~4.4.4.
-
-Après intégration sur $\psi$, il reste une intégrale radiale unidimensionnelle. On définit le noyau
+déjà utilisée en section~4.4.4. On définit le noyau
 \begin{equation}
 \begin{aligned}
 \mathcal K_{pq}(k_t)
@@ -1335,7 +1208,7 @@ Y^{fs}_{pq}
 \mathcal K_{pq}(k_t).
 \label{eq:Yfs_1D}
 \end{equation}
-Le facteur $1/(2\pi\omega\mu_0)$ de \eqref{eq:Yfs_1D} provient de la combinaison du $1/(4\pi^2\omega\mu_0)$ de \eqref{eq:Yfs_spectrale} et du $2\pi$ produit par l'intégration sur $\psi$ dans la définition \eqref{eq:Kpq}. La structure \eqref{eq:Yfs_1D} est celle qui est effectivement implémentée : une intégrale sur $k_t$, pour chaque couple de modes d'un même bloc azimutal.
+Le facteur $1/(2\pi\omega\mu_0)$ provient de la combinaison du $1/(4\pi^2\omega\mu_0)$ de \eqref{eq:Yfs_spectrale} et du $2\pi$ produit par l'intégration sur $\psi$ dans la définition \eqref{eq:Kpq}. La structure \eqref{eq:Yfs_1D} est celle qui est effectivement implémentée : une intégrale sur $k_t$, pour chaque couple de modes d'un même bloc azimutal.
 
 \subsubsection{Décomposition du tenseur $\mathbf D_t$}
 
@@ -1357,20 +1230,11 @@ Le premier terme est isotrope et subsiste à l'incidence normale $k_t=0$ ; il d�
 \end{equation}
 Ainsi, la composante du champ magnétique parallèle à $\vec k_t$ est pondérée par $k_z^2$, tandis que la composante perpendiculaire est pondérée par $k_0^2$. C'est cette anisotropie qui couple les modes TE et TM co-polarisés : elle mélange, dans le plan transverse, les composantes radiale et azimutale des transformées modales. Les modes de polarisations orthogonales, dont les dépendances azimutales sont décalées de $\pi/(2n)$, restent découplés.
 
-La formule \eqref{eq:Yfs_1D}, jointe à \eqref{eq:Kpq} et \eqref{eq:Dt_decomp}, contient donc toute l'information nécessaire au calcul de $\mathbf Y^{fs}$ : les profils modaux et leur normalisation déterminent les transformées, le tenseur $\mathbf D_t$ fixe le couplage entre composantes, et l'intégrale sur $k_t$ somme les contributions propagatives et évanescentes. La section~\ref{subsec:Yfs_numerique} résume la construction effective des transformées de Hankel, des quadratures et des contrôles numériques ; leur dérivation est détaillée en sections~\ref{annex:hankel} et~\ref{annex:quadratures}.
+La formule \eqref{eq:Yfs_1D}, jointe à \eqref{eq:Kpq} et \eqref{eq:Dt_decomp}, contient donc toute l'information nécessaire au calcul de $\mathbf Y^{fs}$ : les profils modaux et leur normalisation déterminent les transformées, le tenseur $\mathbf D_t$ fixe le couplage entre composantes, et l'intégrale sur $k_t$ somme les contributions propagatives et évanescentes. La section~\ref{subsec:Yfs_numerique} résume la construction effective des transformées de Hankel, des quadratures et des contrôles numériques.
 
 \subsection{Singularités et statut de la troncature numérique}
 
-Le noyau spatial tangentiel est hyper singulier lorsque $\vec r\to\vec r'$, avec un comportement dominant en $1/R^3$. Sa représentation spectrale ne doit donc pas être interprétée comme une intégrale absolument convergente du noyau pris isolément. Pour $k_t\to\infty$, on a $k_z\simeq-ik_t$ et
-\begin{equation}
-\frac{\mathbf D_t}{k_z}
-=-ik_t\,\hat{\vec k}_t\otimes\hat{\vec k}_t
-+\frac{ik_0^2}{k_t}
-\left(\mathbf I_t-\frac12\,\hat{\vec k}_t\otimes\hat{\vec k}_t\right)
-+O\!\left(k_t^{-3}\right).
-\label{eq:asymptotique}
-\end{equation}
-Avec la mesure $k_t\,dk_t$, le terme dominant de l'intégrande croît comme $k_t^2$. Si les transformées modales étaient remplacées par des constantes, la contribution tronquée correspondante croîtrait comme $O(K^3)$. Ces estimations concernent le noyau non contracté ; elles ne démontrent ni la convergence ni la divergence de l'intégrale projetée sur les modes.
+Le noyau spatial tangentiel est hyper singulier lorsque $\vec r\to\vec r'$, avec un comportement dominant en $1/R^3$. Sa représentation spectrale ne doit donc pas être interprétée comme une intégrale absolument convergente du noyau pris isolément. Le développement asymptotique de ce noyau non contracté est donné en \eqref{eq:asymptotique} dans l'annexe~\ref{annex:branche}. Les estimations qui en découlent ne démontrent ni la convergence ni la divergence de l'intégrale projetée sur les modes.
 
 Pour les profils modaux exacts utilisés ici, on peut établir la décroissance du noyau contracté. Les conditions de coupure imposent $f_\varphi(b)=0$ : le champ au bord est donc purement radial, et même nul pour les modes TE$_{0p}$. Aux points de phase stationnaire du bord, le terme dominant de $\widetilde{\vec E}$ est parallèle à $\hat{\vec k}_t$, tandis que $\hat{\vec p}_t=\hat z\times\hat{\vec k}_t$ lui est perpendiculaire. Il vient
 \begin{equation}
@@ -1385,14 +1249,7 @@ Les deux contributions à $\mathcal K_{pq}$ sont ainsi en $O(k_t^{-3})$, y compr
 
 \paragraph{Limite sur le plan source et partie finie.} Comme détaillé en section~\ref{annex:factorisation_remarques}, les échanges d'intégrales sont d'abord effectués pour $z-z'=\varepsilon>0$. La formule spectrale sur le plan source est ensuite entendue comme la limite $\varepsilon\downarrow0$ de \eqref{eq:annex_Yfs_epsilon}, au sens des distributions ou d'une partie finie. Si cette limite est identifiée à la partie finie de Hadamard de l'intégrale spatiale, la formule non soustraite représente l'opérateur complet et aucune contribution singulière supplémentaire n'est ajoutée. Cette identification générale nécessite une démonstration spécifique ; elle ne résulte pas du seul échange formel des intégrales.
 
-En cas de soustraction asymptotique, la décomposition doit être écrite explicitement :
-\begin{equation}
-Y^{fs}_{pq}
-=Y^{fs}_{pq,\mathrm{stat}}
-+Y^{fs}_{pq,\mathrm{spectrale\,soustraite}},
-\label{eq:Yfs_decomposition_regularisee}
-\end{equation}
-où le premier terme est la contribution statique évaluée en partie finie et le second est l'intégrale spectrale régularisée. Chaque contribution n'est ajoutée qu'une fois.
+En cas de soustraction asymptotique, la décomposition explicite est donnée par \eqref{eq:annex_Yfs_soustraction} dans l'annexe~\ref{annex:factorisation_remarques} : le premier terme est la contribution statique évaluée en partie finie et le second est l'intégrale spectrale régularisée. Chaque contribution n'est ajoutée qu'une fois.
 
 \paragraph{Procédure numérique et domaine de validation.} La méthode \texttt{matrix()} de \texttt{src/\allowbreak free\_space.py} additionne toujours \texttt{propagative()} et \texttt{evanescent(umax)}, sans ajouter automatiquement de queue asymptotique. Le module \texttt{src/\allowbreak spectral\_\allowbreak validation.py} sépare le raffinement à $u_{\max}$ fixé et l'étude de troncature par panels en $x=k_tb$, avec des gardes \texttt{max\_nr} et \texttt{max\_evaluations}. Son estimateur de queue repose sur \eqref{eq:Kpq_asymptotique_modes}, mais reste heuristique tant que l'enveloppe n'a pas été vérifiée sur toute la queue. La convergence absolue du noyau exact ne certifie donc pas, à elle seule, les quadratures discrètes : $N_r$, $N_u$ et les panels doivent être raffinés conjointement. Enfin, $\mathrm{Re}(\mathbf Y^{fs})=\mathbf G^{ff}$ contrôle la partie propagative avec des transformées de Hankel partagées ; il ne valide ni leur normalisation commune ni la partie imaginaire réactive.
 
@@ -1448,36 +1305,9 @@ Pour $n\geq1$, au plus quatre intégrales radiales sont stockées par mode ; pou
 
 \subsubsection{Noyau spectral et quadratures}
 
-Avec $\vec A_p=\hat z\times\tilde{\vec e}_p^{\,*}$ et $\vec B_q=\hat z\times\tilde{\vec e}_q$, le noyau moyenné sur $\psi$ s'écrit
-\begin{equation}
-\mathcal K_{pq}(k_t)=\frac{1}{2\pi}\int_0^{2\pi}
-\left[
-k_0^2\,\vec A_p\cdot\vec B_q
--(\vec k_t\cdot\vec A_p)(\vec k_t\cdot\vec B_q)
-\right]d\psi .
-\label{eq:Yfs_Kpratique}
-\end{equation}
-Il est évalué par la règle des points milieux avec $N_\psi=128$ points. La condition conservative $N_\psi>2n+2$ dans un bloc d'ordre $n$ est suffisante pour obtenir une intégration azimutale exacte des polynômes trigonométriques considérés.
+Avec $\vec A_p=\hat z\times\tilde{\vec e}_p^{\,*}$ et $\vec B_q=\hat z\times\tilde{\vec e}_q$, le noyau pratique est donné par \eqref{eq:Kpq} et sa construction est détaillée dans l'annexe~\ref{annex:hankel_noyau}. Il est évalué par la règle des points milieux avec $N_\psi=128$ points. La condition conservative $N_\psi>2n+2$ dans un bloc d'ordre $n$ est suffisante pour obtenir une intégration azimutale exacte des polynômes trigonométriques considérés.
 
-Pour la partie propagative, $k_t=k_0\sin\alpha$ et $k_z=k_0\cos\alpha$, donc $k_t\,dk_t/k_z=k_0\sin\alpha\,d\alpha$ :
-\begin{equation}
-\mathbf Y^{fs}_{\mathrm{prop}}
-=\frac{1}{2\pi\omega\mu_0}
-\int_0^{\pi/2}k_0\sin\alpha\,
-\mathcal K(k_0\sin\alpha)\,d\alpha .
-\label{eq:Yfs_prop_alpha}
-\end{equation}
-Ce changement de variable absorbe la singularité apparente en $k_t=k_0$. La quadrature de Gauss--Legendre utilise $N_\alpha=240$ points et fournit la conductance de rayonnement.
-
-Pour la partie évanescente, $k_t=k_0\cosh u$ et $k_z=-ik_0\sinh u$, donc $k_t\,dk_t/k_z=ik_0\cosh u\,du$ :
-\begin{equation}
-\mathbf Y^{fs}_{\mathrm{evan}}
-=\frac{i}{2\pi\omega\mu_0}
-\int_0^{u_{\max}}k_0\cosh u\,
-\mathcal K(k_0\cosh u)\,du .
-\label{eq:Yfs_evan_u}
-\end{equation}
-La quadrature de production utilise $N_u=400$ points et $u_{\max}=4$ dans l'exemple. Les paramètres \texttt{chunk\_\allowbreak size} et \texttt{radial\_\allowbreak chunk\_\allowbreak size} bornent la mémoire des évaluations, sans changer la formule. Le script \texttt{src/\allowbreak spectral\_\allowbreak convergence.py} sépare le raffinement à $u_{\max}$ fixé et l'étude de troncature par panels ; augmenter seulement $u_{\max}$ à grilles figées n'est pas un critère de convergence. L'estimateur de queue du module \texttt{src/\allowbreak spectral\_\allowbreak validation.py} n'est pas ajouté automatiquement à \texttt{matrix()}.
+Les changements de variables et les poids des deux domaines sont détaillés dans \eqref{eq:annex_Yfs_prop} et \eqref{eq:annex_Yfs_evan}. La quadrature de production utilise $N_\alpha=240$, $N_u=400$ et $u_{\max}=4$. Les paramètres \texttt{chunk\_\allowbreak size} et \texttt{radial\_\allowbreak chunk\_\allowbreak size} bornent la mémoire des évaluations, sans changer la formule. Le script \texttt{src/\allowbreak spectral\_\allowbreak convergence.py} sépare le raffinement à $u_{\max}$ fixé et l'étude de troncature par panels ; augmenter seulement $u_{\max}$ à grilles figées n'est pas un critère de convergence. L'estimateur de queue du module \texttt{src/\allowbreak spectral\_\allowbreak validation.py} n'est pas ajouté automatiquement à \texttt{matrix()}.
 
 \subsubsection{Assemblage, coût et contrôles}
 
@@ -1487,7 +1317,7 @@ Les contrôles suivants sont effectués :
 \begin{itemize}
   \item \textbf{Symétrie.} $\|\mathbf Y^{fs}-(\mathbf Y^{fs})^{\top}\|_\infty$ doit être nul à la précision numérique.
   \item \textbf{Passivité.} $\mathrm{Re}(\mathbf Y^{fs})$ doit être semi-définie positive ; une valeur propre significativement négative traduit une erreur numérique.
-  \item \textbf{Champ lointain.} La conductance est recalculée indépendamment par
+  \item \textbf{Champ lointain.} La conductance est recalculée par une intégrale de champ lointain, avec des transformées de Hankel partagées, par
 \begin{equation}
 G^{ff}_{pq}=\frac{k_0^2}{4\pi^2\eta_0}
 \int_0^{2\pi}d\varphi\int_0^{\pi/2}\sin\vartheta\,d\vartheta
@@ -1498,93 +1328,9 @@ G^{ff}_{pq}=\frac{k_0^2}{4\pi^2\eta_0}
 \label{eq:Gff}
 \end{equation}
 avec $\tilde e_{q,k}=\hat k\cdot\tilde{\vec e}_q(k_0\sin\vartheta,\varphi)$ et $\hat k=(\cos\varphi,\sin\varphi)$. L'égalité $\mathrm{Re}(\mathbf Y^{fs})=\mathbf G^{ff}$ contrôle la partie propagative.
-  \item \textbf{Convergence.} On augmente $N_\psi$, $N_\alpha$, $N_r$, $N_u$ et $u_{\max}$ et on vérifie la stabilité des éléments de matrice.
+  \item \textbf{Convergence.} Le raffinement à $u_{\max}$ fixé et l'étude de troncature sont distingués dans \texttt{src/\allowbreak spectral\_\allowbreak convergence.py} ; une simple augmentation des grilles ou de $u_{\max}$ ne suffit pas.
   \item \textbf{Polarisations.} Les termes croisés entre polarisations orthogonales doivent être nuls à la précision machine. Dans la polarisation co-polarisée, les blocs TE--TM ne sont au contraire pas nuls et sont contrôlés par la symétrie et par l'égalité avec $\mathbf G^{ff}$.
 \end{itemize}
-
-\subsubsection{Validation numérique à 30 GHz}
-
-L'ouverture de rayon $b=15$ mm est considérée à $30$ GHz. On retient quatre modes du bloc $n=1$ : TE$_{11}$, TE$_{12}$, TM$_{11}$ et TM$_{12}$. Le tableau~\ref{tab:Yfs_diag} donne les éléments diagonaux de $\mathbf Y^{fs}$ et les compare aux admittances modales $Y_q$ du guide d'ouverture.
-
-\begin{table}[htbp]
-\centering
-\caption{Éléments diagonaux de $\mathbf Y^{fs}$ à $30$ GHz pour l'ouverture $b=15$ mm (bloc $n=1$). Les admittances sont en mS.}
-\label{tab:Yfs_diag}
-\begin{tabular}{lcccc}
-\toprule
-Mode & $Y_q$ & $\mathrm{Re}(Y^{fs}_{qq})$ & $\mathrm{Im}(Y^{fs}_{qq})$ & $\mathrm{Re}(Y^{fs}_{qq})/Y_q$\\
-\midrule
-TE$_{11}$ & 2.6033 & 2.6180 & 0.0559 & 1.006\\
-TE$_{12}$ & 2.1896 & 2.1899 & $-0.0231$ & 1.000\\
-TM$_{11}$ & 2.9050 & 2.9565 & 0.1759 & 1.018\\
-TM$_{12}$ & 3.9717 & 4.1598 & 0.3785 & 1.047\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-La matrice complète, dans l'ordre (TE$_{11}$, TE$_{12}$, TM$_{11}$, TM$_{12}$), vaut
-\begin{equation}
-\mathrm{Re}(\mathbf Y^{fs})=10^{-3}
-\begin{pmatrix}
-2.6180 & -0.0041 & 0.0276 & -0.0531\\
--0.0041 & 2.1899 & -0.0082 & 0.0157\\
-0.0276 & -0.0082 & 2.9565 & -0.0988\\
--0.0531 & 0.0157 & -0.0988 & 4.1598
-\end{pmatrix}\ \mathrm{S},
-\label{eq:Yfs_Re_exemple}
-\end{equation}
-\begin{equation}
-\mathrm{Im}(\mathbf Y^{fs})=10^{-3}
-\begin{pmatrix}
-0.0559 & -0.0077 & 0.1020 & -0.1454\\
--0.0077 & -0.0231 & -0.0301 & 0.0429\\
-0.1020 & -0.0301 & 0.1759 & -0.2532\\
--0.1454 & 0.0429 & -0.2532 & 0.3785
-\end{pmatrix}\ \mathrm{S}.
-\label{eq:Yfs_Im_exemple}
-\end{equation}
-Les termes croisés entre modes de polarisations orthogonales sont inférieurs à $10^{-15}$ mS. En revanche, dans la polarisation co-polarisée retenue, les blocs TE-TM ne sont pas nuls : les éléments $Y^{fs}_{\mathrm{TE}_{11},\mathrm{TM}_{11}}$ et $Y^{fs}_{\mathrm{TE}_{11},\mathrm{TM}_{12}}$ valent respectivement $0{,}0276+0{,}1020i$ mS et $-0{,}0531-0{,}1454i$ mS. Ces couplages, du même ordre que les couplages radiaux TE$_{11}$-TE$_{12}$ et TM$_{11}$-TM$_{12}$, traduisent la contribution de type TM du tenseur $\mathbf D_t$ et ne peuvent être négligés dans le système de Galerkin.
-
-Le tableau~\ref{tab:Yfs_bandes} décompose deux de ces termes par bandes spectrales. La partie propagative, intégrée sur $\alpha$, fournit la conductance ; la partie évanescente, intégrée sur $u$, fournit la susceptance. Pour le terme diagonal TE$_{11}$-TE$_{11}$, plus de $90\,\%$ de $\mathrm{Re}(Y^{fs})$ provient de $k_t<0{,}5k_0$, c'est-à-dire du spectre proche de l'incidence normale. Le terme croisé TE$_{11}$-TM$_{11}$ résulte au contraire d'une compensation entre contributions négatives à faible $k_t$ et positives à grand $k_t$ : sa valeur finale, petite devant les termes diagonaux, est la différence de contributions plusieurs fois plus grandes. C'est cette compensation qui rend le couplage TE-TM sensible à la précision des transformées de Hankel et de la quadrature azimutale.
-
-\begin{table}[htbp]
-\centering
-\caption{Décomposition spectrale de deux termes de $\mathbf Y^{fs}$ à $30$ GHz (mS). Les bandes sont repérées par $\alpha$ pour le spectre propagatif et par $u$ pour le spectre évanescent.}
-\label{tab:Yfs_bandes}
-\begin{tabular}{lccc}
-\toprule
-\multicolumn{4}{c}{Partie propagative, $k_t=k_0\sin\alpha$}\\
-\midrule
-$\alpha$ (deg) & $k_t/k_0$ & $\mathrm{Re}\,Y^{fs}_{\mathrm{TE}_{11},\mathrm{TE}_{11}}$
-& $\mathrm{Re}\,Y^{fs}_{\mathrm{TE}_{11},\mathrm{TM}_{11}}$\\
-\midrule
-$0$--$15$   & $0$--$0{,}259$ & $1{,}8660$ & $-0{,}2523$\\
-$15$--$30$  & $0{,}259$--$0{,}500$ & $0{,}5760$ & $-0{,}1375$\\
-$30$--$45$  & $0{,}500$--$0{,}707$ & $0{,}0888$ & $0{,}2582$\\
-$45$--$90$  & $0{,}707$--$1{,}000$ & $0{,}0873$ & $0{,}1592$\\
-\midrule
-Total       & & $2{,}6180$ & $0{,}0276$\\
-\midrule
-\multicolumn{4}{c}{Partie évanescente, $k_t=k_0\cosh u$}\\
-\midrule
-$u$ & $k_t/k_0$ & $\mathrm{Im}\,Y^{fs}_{\mathrm{TE}_{11},\mathrm{TE}_{11}}$
-& $\mathrm{Im}\,Y^{fs}_{\mathrm{TE}_{11},\mathrm{TM}_{11}}$\\
-\midrule
-$0$--$1$ & $1{,}000$--$1{,}543$ & $0{,}0388$ & $0{,}0717$\\
-$1$--$2$ & $1{,}543$--$3{,}762$ & $0{,}0148$ & $0{,}0262$\\
-$2$--$3$ & $3{,}762$--$10{,}07$ & $0{,}0021$ & $0{,}0037$\\
-$3$--$4$ & $10{,}07$--$27{,}31$ & $0{,}0002$ & $0{,}0004$\\
-\midrule
-Total    & & $0{,}0559$ & $0{,}1020$\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-La matrice $\mathrm{Re}(\mathbf Y^{fs})$ est symétrique et définie positive ; sa plus petite valeur propre vaut $2.19\times10^{-3}$ S. La comparaison avec la conductance de champ lointain \eqref{eq:Gff} donne un écart maximal de $2.9\times10^{-17}$ S, soit la précision machine. La symétrie est vérifiée à $1.4\times10^{-19}$ S. Le raffinement à $u_{\max}$ fixé et l'étude de troncature sont traités séparément par \texttt{src/\allowbreak spectral\_\allowbreak convergence.py} ; une augmentation de $u_{\max}$ à grilles figées n'est pas un critère de convergence.
-
-Le rapport $\mathrm{Re}(Y^{fs}_{qq})/Y_q$ est voisin de l'unité : il vaut $1{,}006$ pour TE$_{11}$, $1{,}000$ pour TE$_{12}$, $1{,}018$ pour TM$_{11}$ et $1{,}047$ pour TM$_{12}$. Il compare uniquement des conductances et peut servir d'indicateur local de l'accord résistif entre l'ouverture et le guide. Il ne contient aucune information sur la susceptance et ne suffit pas à expliquer le coefficient de réflexion, qui dépend du système complexe complet et du champ d'ouverture. Le contrôle de la partie réelle reste l'égalité avec $G^{ff}_{qq}$ ; la partie imaginaire nécessite l'étude de convergence spectrale séparée.
-
-Les profils, la normalisation et les harmoniques sont fournis par \texttt{CircularMode} dans \texttt{src/\allowbreak modes.py}. La classe \texttt{FreeSpaceAdmittance} de \texttt{src/\allowbreak free\_space.py} calcule les transformées de Hankel, le noyau, les quadratures et la validation par le champ lointain. Enfin, \texttt{demo\_yfs()} dans \texttt{src/\allowbreak example\_30ghz.py} reproduit le tableau~\ref{tab:Yfs_diag} et les équations \eqref{eq:Yfs_Re_exemple}--\eqref{eq:Yfs_Im_exemple}.
 
 \section{Raccordement avec l'intérieur du cornet}
 \label{sec:raccordement_interieur}
@@ -1852,15 +1598,7 @@ P_{ref}
 \right].
 \label{eq:Pinc_Pref}
 \end{equation}
-La puissance rayonnée s'obtient à partir du champ d'ouverture et de l'admittance de rayonnement :
-\begin{equation}
-P_{rad}
-=
-\frac12\mathrm{Re}\left[
-\mathbf V^{\dagger}\mathbf Y^{fs}\mathbf V
-\right].
-\label{eq:Prad}
-\end{equation}
+La puissance rayonnée est définie à partir du champ d'ouverture et de l'admittance de rayonnement par \eqref{eq:Prad_Yfs}, établie en section~4.5.4.
 Dans \eqref{eq:Pinc_Pref}, seuls les modes propagatifs contribuent à la partie réelle : pour un mode évanescent, $Y_q$ est imaginaire pur et $\mathrm{Re}(Y_q)=0$. Ces modes stockent de l'énergie réactive au voisinage de l'ouverture et des discontinuités, sans transporter de puissance moyenne.
 
 La puissance rayonnée peut aussi être évaluée par intégration du vecteur de Poynting dans le champ lointain :
@@ -1873,7 +1611,7 @@ P_{rad}
 r^2\sin\vartheta\,d\vartheta\,d\varphi,
 \label{eq:Prad_far}
 \end{equation}
-où l'intégration est restreinte au demi-espace $z>0$ à cause du baffle. La comparaison de \eqref{eq:Prad} et \eqref{eq:Prad_far} fournit une vérification indépendante du calcul du champ lointain.
+où l'intégration est restreinte au demi-espace $z>0$ à cause du baffle. La comparaison de \eqref{eq:Prad_Yfs} et \eqref{eq:Prad_far} fournit un contrôle de cohérence du champ lointain, avec des transformées modales partagées.
 
 En pratique, on contrôle la convergence par l'erreur relative
 \begin{equation}
@@ -1888,6 +1626,8 @@ Si les parois du cornet ne sont pas parfaitement conductrices, il faut ajouter u
 
 \section{Champ lointain, directivité et gain}
 \label{sec:champ_lointain}
+
+Une fois $\mathbf V$ déterminé, la matrice intérieure n'intervient plus dans le calcul du rayonnement : le champ lointain s'obtient directement par l'approximation de Fraunhofer appliquée au champ d'ouverture.
 
 \subsection{Intégrale de rayonnement}
 
@@ -2002,18 +1742,13 @@ où l'on a posé
 \label{eq:xi}
 \end{equation}
 
-L'intégrale angulaire se réduit à des fonctions de Bessel. L'expansion de Jacobi--Anger, déjà utilisée en \eqref{eq:Jacobi_Anger}, s'écrit ici, avec le signe $+i$,
+L'intégrale angulaire se réduit à des fonctions de Bessel. L'expansion de Jacobi--Anger, dont la convention de signe est détaillée en \eqref{eq:annex_Jacobi_Anger_signe}, s'écrit ici, avec le signe $+i$,
 \begin{equation}
 e^{i\xi\rho\cos(\varphi-\theta)}
 =\sum_{m=-\infty}^{\infty}i^mJ_m(\xi\rho)\,e^{im(\varphi-\theta)}.
 \label{eq:Jacobi_Anger_ff}
 \end{equation}
-Les modes d'ouverture ont une dépendance azimutale en $\cos n\theta$ ou $\sin n\theta$. L'intégration sur $\theta$ sélectionne donc les ordres $m=\pm n$ et, par les produits $\cos(\varphi-\theta)$ et $\sin(\varphi-\theta)$, les combinaisons d'ordres $n-1$ et $n+1$. Il reste une intégrale radiale qui est une transformée de Hankel
-\begin{equation}
-\mathcal H_n[f](\xi)=\int_0^b f(\rho)\,J_n(\xi\rho)\,\rho\,d\rho,
-\label{eq:Hankel_ff}
-\end{equation}
-évaluée en $\xi=k_0\sin\vartheta$. Pour un mode d'ordre azimutal $n$, le champ lointain fait donc intervenir les ordres de Hankel $n-1$ et $n+1$ ; le mode fondamental TE$_{11}$ ($n=1$) se réduit aux ordres $0$ et $2$. Le diagramme est ainsi obtenu sans intégrale bidimensionnelle : pour chaque direction $(\vartheta,\varphi)$, le calcul se ramène à des transformées de Hankel unidimensionnelles des profils radiaux des modes, ce qui est l'analogue, dans le domaine angulaire, de la réduction \eqref{eq:Yfs_1D} de la matrice d'admittance.
+Les modes d'ouverture ont une dépendance azimutale en $\cos n\theta$ ou $\sin n\theta$. L'intégration sur $\theta$ sélectionne donc les ordres $m=\pm n$ et, par les produits $\cos(\varphi-\theta)$ et $\sin(\varphi-\theta)$, les combinaisons d'ordres $n-1$ et $n+1$. Il reste une intégrale radiale qui est la transformée de Hankel \eqref{eq:Hankel}, évaluée en $\xi=k_0\sin\vartheta$ ; les ordres signés et les compensations sont détaillés dans l'annexe~\ref{annex:hankel_transformee}. Pour un mode d'ordre azimutal $n$, le champ lointain fait donc intervenir les ordres de Hankel $n-1$ et $n+1$ ; le mode fondamental TE$_{11}$ ($n=1$) se réduit aux ordres $0$ et $2$. Le diagramme est ainsi obtenu sans intégrale bidimensionnelle : pour chaque direction $(\vartheta,\varphi)$, le calcul se ramène à des transformées de Hankel unidimensionnelles des profils radiaux des modes, ce qui est l'analogue, dans le domaine angulaire, de la réduction \eqref{eq:Yfs_1D} de la matrice d'admittance.
 
 \paragraph{Plans principaux.}
 Pour une polarisation linéaire, on appelle \emph{plan E} le plan défini par l'axe $z$ et la direction du champ électrique au centre de l'ouverture, et \emph{plan H} le plan orthogonal. Pour le mode TE$_{11}$ de la base du chapitre 1, dont le champ au centre est porté par $\hat y$, le plan E est le plan $\varphi=\pi/2$ et le plan H le plan $\varphi=0$ ; la polarisation orthogonale s'obtient en tournant l'azimut de $\pi/2$. Dans ces deux plans, les formules \eqref{eq:Ntheta}--\eqref{eq:Nvarphi} se simplifient. Pour $\varphi=\pi/2$,
@@ -2049,7 +1784,7 @@ D(\vartheta,\varphi)
 \sin\vartheta'\,d\vartheta'\,d\varphi'},
 \label{eq:directivite_N}
 \end{equation}
-où l'intégration est restreinte au demi-espace $z>0$ à cause du baffle. De façon équivalente, en introduisant $P_{rad}$ de \eqref{eq:Prad},
+où l'intégration est restreinte au demi-espace $z>0$ à cause du baffle. De façon équivalente, en introduisant $P_{rad}$ de \eqref{eq:Prad_Yfs},
 \begin{equation}
 D(\vartheta,\varphi)
 =
@@ -2099,7 +1834,7 @@ A_{eff}=A_D=\frac{\lambda_0^2D_{max}}{4\pi},
 =\frac{\lambda_0^2D_{max}}{4\pi^2b^2},
 \label{eq:Aeff_etap}
 \end{equation}
-où $\lambda_0=2\pi/k_0$ et $\pi b^2$ est l'aire géométrique de l'ouverture. Si une surface associée au gain est utilisée, il faut remplacer $D_{max}$ par $G_{max}$ ou $G_{\mathrm{real},max}$ explicitement, sans mélanger les conventions. Le rendement d'ouverture mesure l'écart entre la directivité obtenue et celle d'une ouverture uniformément illuminée de même surface. L'égalité entre $P_{rad}$ de \eqref{eq:Prad} et l'intégrale de \eqref{eq:U} sur le demi-espace constitue un contrôle de cohérence du champ lointain, pas une validation indépendante de toutes les transformées partagées.
+où $\lambda_0=2\pi/k_0$ et $\pi b^2$ est l'aire géométrique de l'ouverture. Si une surface associée au gain est utilisée, il faut remplacer $D_{max}$ par $G_{max}$ ou $G_{\mathrm{real},max}$ explicitement, sans mélanger les conventions. Le rendement d'ouverture mesure l'écart entre la directivité obtenue et celle d'une ouverture uniformément illuminée de même surface. L'égalité entre $P_{rad}$ de \eqref{eq:Prad_Yfs} et l'intégrale de \eqref{eq:U} sur le demi-espace constitue un contrôle de cohérence du champ lointain, pas une validation indépendante de toutes les transformées partagées.
 
 \subsection{Polarisation}
 
@@ -2144,6 +1879,93 @@ r_h(z)&=a+(b-a)\left(\frac{z+L}{L}\right)^{3/2},
 Le profil a une pente nulle au col, une pente non nulle à l'ouverture et une courbure qui diverge au col. À $30$ GHz, la longueur d'onde vaut $\lambda_0=9{,}993$ mm et $k_0=628{,}3$ rad/m. Dans le bloc $n=1$ co-polarisé retenu, seul TE$_{11}$ est propagatif au col : les coupures de TE$_{11}$, TM$_{11}$ et TE$_{12}$ valent respectivement $20{,}92$, $43{,}53$ et $60{,}57$ GHz. Dans le guide complet, TM$_{01}$ est aussi propagatif à $27{,}32$ GHz, mais il n'est pas excité par symétrie ; TE$_{21}$, à $34{,}70$ GHz, est évanescent. À l'ouverture, TE$_{11}$, TE$_{12}$, TE$_{13}$, TM$_{11}$ et TM$_{12}$ sont propagatifs, tandis que TE$_{14}$ et TM$_{13}$, de coupures $37{,}24$ et $32{,}36$ GHz, sont évanescents à $30$ GHz.
 
 L'intérieur est décrit par $N_s=48$ tronçons cylindriques et $48$ jonctions traitées par le produit de Redheffer du chapitre 3. Chaque tronçon retient $N_a=12$ modes ($6$ TE et $6$ TM) de l'ordre azimutal $n=1$, tous de la polarisation co-polarisée dont la décomposition est rappelée en annexe~\ref{annex:hankel}. Cette troncature inclut les modes évanescents du col, indispensables à la description du champ réactif local, et les modes propagatifs de l'ouverture. La matrice $\mathbf Y^{fs}$ est évaluée avec $N_r=600$, $N_\psi=128$, $N_\alpha=240$ et $N_u=400$ points, pour $u_{\max}=4$.
+
+\subsection{Admittance de rayonnement et convergence spectrale}
+
+Le raffinement à $u_{\max}$ fixé et l'étude de troncature sont traités séparément par \texttt{src/\allowbreak spectral\_\allowbreak convergence.py}. Les résultats ci-dessous sont à lire avec les paramètres et les incertitudes de ce protocole, et non comme une validation obtenue en doublant simplement les grilles.
+
+
+L'ouverture de rayon $b=15$ mm est considérée à $30$ GHz. On retient quatre modes du bloc $n=1$ : TE$_{11}$, TE$_{12}$, TM$_{11}$ et TM$_{12}$. Le tableau~\ref{tab:Yfs_diag} donne les éléments diagonaux de $\mathbf Y^{fs}$ et les compare aux admittances modales $Y_q$ du guide d'ouverture.
+
+\begin{table}[htbp]
+\centering
+\caption{Éléments diagonaux de $\mathbf Y^{fs}$ à $30$ GHz pour l'ouverture $b=15$ mm (bloc $n=1$). Les admittances sont en mS.}
+\label{tab:Yfs_diag}
+\begin{tabular}{lcccc}
+\toprule
+Mode & $Y_q$ & $\mathrm{Re}(Y^{fs}_{qq})$ & $\mathrm{Im}(Y^{fs}_{qq})$ & $\mathrm{Re}(Y^{fs}_{qq})/Y_q$\\
+\midrule
+TE$_{11}$ & 2.6033 & 2.6180 & 0.0559 & 1.006\\
+TE$_{12}$ & 2.1896 & 2.1899 & $-0.0231$ & 1.000\\
+TM$_{11}$ & 2.9050 & 2.9565 & 0.1759 & 1.018\\
+TM$_{12}$ & 3.9717 & 4.1598 & 0.3785 & 1.047\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La matrice complète, dans l'ordre (TE$_{11}$, TE$_{12}$, TM$_{11}$, TM$_{12}$), vaut
+\begin{equation}
+\mathrm{Re}(\mathbf Y^{fs})=10^{-3}
+\begin{pmatrix}
+2.6180 & -0.0041 & 0.0276 & -0.0531\\
+-0.0041 & 2.1899 & -0.0082 & 0.0157\\
+0.0276 & -0.0082 & 2.9565 & -0.0988\\
+-0.0531 & 0.0157 & -0.0988 & 4.1598
+\end{pmatrix}\ \mathrm{S},
+\label{eq:Yfs_Re_exemple}
+\end{equation}
+\begin{equation}
+\mathrm{Im}(\mathbf Y^{fs})=10^{-3}
+\begin{pmatrix}
+0.0559 & -0.0077 & 0.1020 & -0.1454\\
+-0.0077 & -0.0231 & -0.0301 & 0.0429\\
+0.1020 & -0.0301 & 0.1759 & -0.2532\\
+-0.1454 & 0.0429 & -0.2532 & 0.3785
+\end{pmatrix}\ \mathrm{S}.
+\label{eq:Yfs_Im_exemple}
+\end{equation}
+Les termes croisés entre modes de polarisations orthogonales sont inférieurs à $10^{-15}$ mS. En revanche, dans la polarisation co-polarisée retenue, les blocs TE-TM ne sont pas nuls : les éléments $Y^{fs}_{\mathrm{TE}_{11},\mathrm{TM}_{11}}$ et $Y^{fs}_{\mathrm{TE}_{11},\mathrm{TM}_{12}}$ valent respectivement $0{,}0276+0{,}1020i$ mS et $-0{,}0531-0{,}1454i$ mS. Ces couplages, du même ordre que les couplages radiaux TE$_{11}$-TE$_{12}$ et TM$_{11}$-TM$_{12}$, traduisent la contribution de type TM du tenseur $\mathbf D_t$ et ne peuvent être négligés dans le système de Galerkin.
+
+Le tableau~\ref{tab:Yfs_bandes} décompose deux de ces termes par bandes spectrales. La partie propagative, intégrée sur $\alpha$, fournit la conductance ; la partie évanescente, intégrée sur $u$, fournit la susceptance. Pour le terme diagonal TE$_{11}$-TE$_{11}$, plus de $90\,\%$ de $\mathrm{Re}(Y^{fs})$ provient de $k_t<0{,}5k_0$, c'est-à-dire du spectre proche de l'incidence normale. Le terme croisé TE$_{11}$-TM$_{11}$ résulte au contraire d'une compensation entre contributions négatives à faible $k_t$ et positives à grand $k_t$ : sa valeur finale, petite devant les termes diagonaux, est la différence de contributions plusieurs fois plus grandes. C'est cette compensation qui rend le couplage TE-TM sensible à la précision des transformées de Hankel et de la quadrature azimutale.
+
+\begin{table}[htbp]
+\centering
+\caption{Décomposition spectrale de deux termes de $\mathbf Y^{fs}$ à $30$ GHz (mS). Les bandes sont repérées par $\alpha$ pour le spectre propagatif et par $u$ pour le spectre évanescent.}
+\label{tab:Yfs_bandes}
+\begin{tabular}{lccc}
+\toprule
+\multicolumn{4}{c}{Partie propagative, $k_t=k_0\sin\alpha$}\\
+\midrule
+$\alpha$ (deg) & $k_t/k_0$ & $\mathrm{Re}\,Y^{fs}_{\mathrm{TE}_{11},\mathrm{TE}_{11}}$
+& $\mathrm{Re}\,Y^{fs}_{\mathrm{TE}_{11},\mathrm{TM}_{11}}$\\
+\midrule
+$0$--$15$   & $0$--$0{,}259$ & $1{,}8660$ & $-0{,}2523$\\
+$15$--$30$  & $0{,}259$--$0{,}500$ & $0{,}5760$ & $-0{,}1375$\\
+$30$--$45$  & $0{,}500$--$0{,}707$ & $0{,}0888$ & $0{,}2582$\\
+$45$--$90$  & $0{,}707$--$1{,}000$ & $0{,}0873$ & $0{,}1592$\\
+\midrule
+Total       & & $2{,}6180$ & $0{,}0276$\\
+\midrule
+\multicolumn{4}{c}{Partie évanescente, $k_t=k_0\cosh u$}\\
+\midrule
+$u$ & $k_t/k_0$ & $\mathrm{Im}\,Y^{fs}_{\mathrm{TE}_{11},\mathrm{TE}_{11}}$
+& $\mathrm{Im}\,Y^{fs}_{\mathrm{TE}_{11},\mathrm{TM}_{11}}$\\
+\midrule
+$0$--$1$ & $1{,}000$--$1{,}543$ & $0{,}0388$ & $0{,}0717$\\
+$1$--$2$ & $1{,}543$--$3{,}762$ & $0{,}0148$ & $0{,}0262$\\
+$2$--$3$ & $3{,}762$--$10{,}07$ & $0{,}0021$ & $0{,}0037$\\
+$3$--$4$ & $10{,}07$--$27{,}31$ & $0{,}0002$ & $0{,}0004$\\
+\midrule
+Total    & & $0{,}0559$ & $0{,}1020$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La matrice $\mathrm{Re}(\mathbf Y^{fs})$ est symétrique et définie positive ; sa plus petite valeur propre vaut $2.19\times10^{-3}$ S. La comparaison avec la conductance de champ lointain \eqref{eq:Gff} donne un écart maximal de $2.9\times10^{-17}$ S, soit la précision machine. La symétrie est vérifiée à $1.4\times10^{-19}$ S. Le raffinement à $u_{\max}$ fixé et l'étude de troncature sont traités séparément par \texttt{src/\allowbreak spectral\_\allowbreak convergence.py} ; une augmentation de $u_{\max}$ à grilles figées n'est pas un critère de convergence.
+
+Le rapport $\mathrm{Re}(Y^{fs}_{qq})/Y_q$ est voisin de l'unité : il vaut $1{,}006$ pour TE$_{11}$, $1{,}000$ pour TE$_{12}$, $1{,}018$ pour TM$_{11}$ et $1{,}047$ pour TM$_{12}$. Il compare uniquement des conductances et peut servir d'indicateur local de l'accord résistif entre l'ouverture et le guide. Il ne contient aucune information sur la susceptance et ne suffit pas à expliquer le coefficient de réflexion, qui dépend du système complexe complet et du champ d'ouverture. Le contrôle de la partie réelle reste l'égalité avec $G^{ff}_{qq}$ ; la partie imaginaire nécessite l'étude de convergence spectrale séparée.
+
+Les profils, la normalisation et les harmoniques sont fournis par \texttt{CircularMode} dans \texttt{src/\allowbreak modes.py}. La classe \texttt{FreeSpaceAdmittance} de \texttt{src/\allowbreak free\_space.py} calcule les transformées de Hankel, le noyau, les quadratures et la validation par le champ lointain. Enfin, \texttt{demo\_yfs()} dans \texttt{src/\allowbreak example\_30ghz.py} reproduit le tableau~\ref{tab:Yfs_diag} et les équations \eqref{eq:Yfs_Re_exemple}--\eqref{eq:Yfs_Im_exemple}.
 
 \subsection{Sélection modale et convergence}
 
@@ -2315,13 +2137,9 @@ Les résultats précédents doivent être lus avec les limitations suivantes.
 
 \section{Conclusion du chapitre}
 
-Ce chapitre a établi une formulation complète du rayonnement d'un cornet circulaire bafflé, en raccordant la description modale de l'intérieur à une équation intégrale sur l'ouverture. Le point central est la matrice d'admittance de rayonnement $\mathbf Y^{fs}$, obtenue à partir de la représentation de Weyl de la fonction de Green et ramenée à des transformées de Hankel des modes d'ouverture. La section~\ref{subsec:Yfs_numerique} a résumé le calcul effectif de ses termes et renvoyé à l'annexe~C pour les dérivations : profils normalisés, transformées de Hankel, noyau spectral, quadrature propagative et évanescente, puis contrôles de symétrie, de passivité et d'égalité avec la conductance de champ lointain.
+Ce chapitre a relié la description modale de l'intérieur du cornet à une équation intégrale sur l'ouverture. Le système $(\mathbf Y_{in}+\mathbf Y^{fs})\mathbf V=2\mathbf H^{inc}$ fournit le champ d'ouverture, puis la réflexion au col, le bilan de puissance et le champ lointain. La matrice $\mathbf Y^{fs}$ est obtenue par la représentation de Weyl et ramenée à des transformées de Hankel ; les dérivations détaillées sont rassemblées dans l'annexe~\ref{annex:calculs45}.
 
-Le raccordement avec l'intérieur du cornet s'effectue par la matrice $\mathbf S_{in}$ du chapitre 3 et l'admittance d'entrée $\mathbf Y_{in}$. Le système de Galerkin $(\mathbf Y_{in}+\mathbf Y^{fs})\mathbf V=2\mathbf H^{inc}$ fournit le champ d'ouverture, dont on déduit la réflexion au col, le bilan de puissance, le diagramme et le gain. L'exemple à $30$ GHz, avec $a=4{,}2$ mm, $b=15$ mm et $L=50$ mm, donne une réflexion de $-39{,}4$ dB, une directivité de $18{,}01$ dBi, un rendement d'ouverture de $0{,}711$ et une largeur à mi-puissance de $21{,}2^\circ$ dans le plan E et $24{,}9^\circ$ dans le plan H. Les modes TM co-polarisés, excités par la conversion le long du divergent, portent environ $8{,}8\,\%$ de la puissance et réduisent la directivité de $0{,}45$ dB ; leur prise en compte est indispensable à une description quantitative.
-
-Les perspectives immédiates sont l'utilisation d'un baffle fini, la prise en compte des courants de paroi extérieure et des pertes, et une validation par un code plein ondes. Une description plus régulière du profil, par sections coniques ou par un maillage adapté, permettrait de réduire l'incertitude sur le coefficient de réflexion. Enfin, la formulation se généralise naturellement aux cornets corrugués et aux ouvertures non circulaires, à condition de disposer des transformées de Hankel adaptées à la géométrie.
-
-
+L'exemple à $30$ GHz illustre le raccordement complet et le rôle non négligeable des modes TM co-polarisés. À la troncature présentée, la directivité est proche de $18$ dBi, tandis que la réflexion reste sensible aux choix de discrétisation et de troncature modale : elle ne doit pas être considérée comme convergée sans l'étude dédiée. Les perspectives sont le baffle fini, les courants de paroi extérieure, les pertes, une description plus régulière du profil et une validation par un code plein ondes.
 
 \appendix
 
@@ -2330,7 +2148,7 @@ Les perspectives immédiates sont l'utilisation d'un baffle fini, la prise en co
 \label{annex:bases}
 % ==========================================================
 
-Cette annexe rassemble, sous une forme synthétique, les notions de base d'électromagnétisme utilisées dans le rapport. Elle explique en particulier pourquoi la composante tangentielle du champ électrique s'annule sur un conducteur électrique parfait, ce qui justifie la condition aux limites imposée sur le baffle du cornet, et présente les notions voisines qui interviennent dans les autres chapitres et annexes : conditions de saut à une interface, courants surfaciques, conducteur magnétique parfait, conducteur réel et épaisseur de peau, théorie des images, unicité et condition de rayonnement. Les calculs détaillés des conditions de saut et du principe d'équivalence sont donnés dans l'annexe~\ref{annex:equivalence}.
+Cette annexe rappelle les prérequis utilisés dans le rapport : équations de Maxwell, continuités à une interface, conditions aux limites d'un conducteur électrique parfait et condition de rayonnement de Sommerfeld. Les sources fictives, les conditions de saut distributionnelles, le principe de Love--Schelkunoff et la théorie des images sont démontrés dans l'annexe~\ref{annex:equivalence}.
 
 \section{Équations de Maxwell et conventions}
 \label{annex:bases_maxwell}
@@ -2347,17 +2165,6 @@ On adopte la convention temporelle $e^{i\omega t}$ utilisée dans tout le rappor
 \label{eq:annex_bases_maxwell}
 \end{equation}
 où $\vec J$ est la densité volumique de courant électrique et $\rho$ la densité volumique de charge électrique. Dans l'espace libre, $\varepsilon=\varepsilon_0$ et $\mu=\mu_0$. Une onde se propageant vers les $z$ croissants s'écrit en $e^{-ikz}$ ; le nombre d'onde dans le vide est $k_0=\omega\sqrt{\varepsilon_0\mu_0}$.
-
-Dans les problèmes de rayonnement, on introduit aussi un courant magnétique fictif $\vec M$, de dimension V/m$^2$, qui permet de représenter une discontinuité du champ électrique tangentiel. La formulation de Maxwell avec cette source fictive comprend alors
-\begin{equation}
-\nabla\times\vec E=-i\omega\mu\vec H-\vec M,
-\qquad
-\nabla\times\vec H=i\omega\varepsilon\vec E+\vec J,
-\qquad
-\nabla\cdot(\mu\vec H)=\rho_m.
-\label{eq:annex_bases_maxwell_M}
-\end{equation}
-La densité $\rho_m$ est une charge magnétique fictive, introduite pour que ces équations restent cohérentes lorsque $\nabla\cdot\vec M\ne0$ ; elle vérifie $i\omega\rho_m+\nabla\cdot\vec M=0$. Ni $\vec M$ ni $\rho_m$ ne sont des sources physiques dans un matériau ordinaire : ils servent uniquement à construire des sources équivalentes. La version surfacique $\vec M_s$ a la dimension d'un champ électrique, soit le V/m.
 
 \section{Conditions aux limites à une interface}
 \label{annex:bases_interface}
@@ -2502,57 +2309,6 @@ Sur l'ouverture $S_a$, en revanche, il n'y a pas de conducteur : le champ élect
 \end{equation}
 Le courant électrique surfacique sur le baffle, $\vec J_s=\hat z\times\vec H_t$, n'est pas nul, mais son image dans le plan conducteur est opposée et l'annule dans le problème équivalent. Le courant magnétique de l'ouverture, dont l'image est de même sens, est au contraire doublé. Le détail de ce mécanisme est donné dans la section~\ref{annex:equiv_images}.
 
-\section{Conducteur magnétique parfait et dualité}
-\label{annex:bases_pmc}
-
-Le conducteur magnétique parfait (PMC, pour \emph{Perfect Magnetic Conductor}) est l'objet dual du PEC. C'est un milieu idéalisé, non réalisable comme matériau ordinaire, défini par la condition
-\begin{equation}
-\vec H_t=\vec 0
-\quad\text{sur sa surface}.
-\label{eq:annex_bases_PMC}
-\end{equation}
-Dans le vide extérieur, cela entraîne aussi $E_n=0$ si l'on utilise la dualité. Un PMC porte un courant magnétique surfacique
-\begin{equation}
-\vec M_s=-\hat n\times\vec E_t
-\label{eq:annex_bases_PMC_M}
-\end{equation}
-et une charge magnétique surfacique fictive, tandis que le courant électrique surfacique est nul.
-
-La dualité électromagnétique consiste à échanger les rôles des champs et des sources :
-\begin{equation}
-\vec E\longleftrightarrow\vec H,
-\qquad
-\vec J\longleftrightarrow\vec M,
-\qquad
-\varepsilon\longleftrightarrow\mu.
-\label{eq:annex_bases_dualite}
-\end{equation}
-Ainsi, un plan PEC ($\vec E_t=0$) devient un plan PMC ($\vec H_t=0$). Cette dualité est utilisée dans le rapport pour justifier les règles des images des courants magnétiques et pour comprendre pourquoi l'image d'un courant magnétique tangentiel est de même sens que le courant réel.
-
-\section{Théorie des images pour un plan conducteur}
-\label{annex:bases_images}
-
-La théorie des images remplace un plan conducteur par une distribution de sources images placées dans la région miroir, de façon que la condition aux limites sur le plan soit satisfaite. Elle repose sur l'unicité de la solution des équations de Maxwell et sur la symétrie du plan. Pour un plan PEC, les règles sont les suivantes.
-
-\begin{table}[htbp]
-\centering
-\small
-\begin{tabular}{p{0.42\linewidth}p{0.42\linewidth}}
-\toprule
-Source réelle & Image dans le plan PEC \\
-\midrule
-Courant électrique tangentiel & Image opposée \\
-Courant électrique normal & Image de même sens \\
-Courant magnétique tangentiel & Image de même sens \\
-Courant magnétique normal & Image opposée \\
-\bottomrule
-\end{tabular}
-\caption{Règles des images pour un plan conducteur électrique parfait.}
-\label{tab:annex_bases_images}
-\end{table}
-
-Pour des courants supportés par le plan $z=0$ lui-même, le point image coïncide avec le point source. Les courants électriques surfaciques tangentiels s'annulent donc avec leur image, tandis que les courants magnétiques surfaciques tangentiels sont doublés. C'est exactement la configuration rencontrée sur l'ouverture bafflée du cornet, détaillée dans la section~\ref{annex:equiv_images}.
-
 \section{Unicité et condition de rayonnement}
 \label{annex:bases_unicite}
 
@@ -2565,43 +2321,8 @@ Avec la convention temporelle $e^{i\omega t}$, une onde sortante a la forme $e^{
 
 Cette condition intervient à plusieurs endroits du rapport : elle sélectionne la branche sortante de $k_z$ dans la représentation de Weyl (section~\ref{annex:Weyl}), elle garantit l'unicité du problème extérieur utilisée dans le principe d'équivalence (section~\ref{annex:equiv_love}), et elle fixe le signe de la fonction de Green $G_0(\vec r,\vec r')=e^{-ik_0R}/(4\pi R)$ employée dans la section~4.3. Sans elle, on pourrait ajouter au champ une onde entrante arbitraire venant de l'infini et la solution ne serait pas unique.
 
-\section{Tableau récapitulatif}
-\label{annex:bases_tableau}
+En résumé, la condition $\vec E_t=\vec 0$ sur le baffle est la condition aux limites d'un conducteur électrique parfait. Les sources fictives, les sauts et la théorie des images sont démontrés dans l'annexe~\ref{annex:equivalence}.
 
-Le tableau~\ref{tab:annex_bases_recap} rassemble les conditions aux limites les plus utilisées dans le rapport. La normale $\hat n$ y est toujours orientée du milieu 1 vers le milieu 2.
-
-\begin{table}[htbp]
-\centering
-\small
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.65\linewidth}}
-\toprule
-Situation & Conditions essentielles \\
-\midrule
-Interface sans courants ni charges surfaciques &
-$\vec E_t$, $\vec H_t$, $B_n$, $D_n$ continus \\
-Interface avec courants surfaciques &
-$\hat n\times(\vec H_2-\vec H_1)=\vec J_s$,\quad
-$\hat n\times(\vec E_2-\vec E_1)=-\vec M_s$ \\
-Interface avec charge surfacique &
-$\hat n\cdot(\vec D_2-\vec D_1)=\rho_s$,\quad $\hat n\cdot(\vec B_2-\vec B_1)=\rho_{m,s}$ \\
-Conducteur électrique parfait (PEC) &
-$E_t=0$, $H_n=0$, $\vec J_s=\hat n\times\vec H$, $\rho_s=\varepsilon\,\hat n\cdot\vec E$ \\
-Conducteur magnétique parfait (PMC) &
-$H_t=0$, $E_n=0$, $\vec M_s=-\hat n\times\vec E$ \\
-Bon conducteur réel &
-$\delta=\sqrt{2/(\omega\mu\sigma)}$, $|\vec E_t|\simeq|Z_s|\,|\vec H_t|$, $Z_s\to0$ si $\sigma\to\infty$ \\
-Plan PEC et courants surfaciques &
-Image opposée pour $\vec J_s$ tangentiel ; image de même sens pour $\vec M_s$ tangentiel \\
-\bottomrule
-\end{tabular}
-\caption{Récapitulatif des conditions aux limites et notions associées.}
-\label{tab:annex_bases_recap}
-\end{table}
-
-En conclusion, la condition $\vec E_t=\vec 0$ sur le baffle n'est pas une hypothèse arbitraire : c'est la condition aux limites universelle d'un conducteur électrique parfait, conséquence directe de l'annulation du champ à l'intérieur du conducteur et de la continuité de la composante tangentielle du champ électrique en l'absence de courant magnétique physique. Les notions duales, la limite du bon conducteur et la théorie des images permettent d'interpréter de manière cohérente l'ensemble des conditions aux limites utilisées dans le rapport.
-
-% ==========================================================
 \chapter{Principe d'équivalence et facteur 2 du courant magnétique équivalent}
 \label{annex:equivalence}
 
@@ -2669,20 +2390,7 @@ Cette propriété est utilisée de deux manières dans la suite : pour ajouter u
 
 \subsection{Unicité et condition de rayonnement}
 
-Dans un volume $V$ donné, les équations de Maxwell seules ne suffisent pas à déterminer les champs : il faut préciser les sources dans $V$, les conditions aux limites sur sa frontière $\partial V$ et le comportement des champs à l'infini. Le résultat fondamental utilisé ici est le \emph{théorème d'unicité} \cite{harrington1961} :
-
-\begin{quote}
-Dans une région sans pertes, un champ électromagnétique harmonique est déterminé de façon unique si l'on se donne ses sources intérieures, la composante tangentielle de $\vec E$ (ou celle de $\vec H$) sur la frontière, et la condition de rayonnement à l'infini.
-\end{quote}
-
-L'idée de la preuve est la suivante. Si deux solutions satisfont les mêmes données, leur différence satisfait les équations de Maxwell sans source, avec une composante tangentielle nulle sur la frontière et un comportement sortant à l'infini. Le théorème de Poynting appliqué à cette différence montre alors que le champ différence est nul : le flux d'énergie à travers la frontière est nul, et la condition de rayonnement interdit une onde entrante venant de l'infini.
-
-Pour une onde scalaire $u$ vérifiant l'équation de Helmholtz dans le vide, la condition de rayonnement de Sommerfeld s'écrit
-\begin{equation}
-\lim_{r\to\infty}r\left(\frac{\partial u}{\partial r}+ik_0u\right)=0.
-\label{eq:annex_equiv_sommerfeld}
-\end{equation}
-Avec la convention $e^{i\omega t}$, une onde sortante se comporte comme $e^{-ik_0r}/r$ et satisfait \eqref{eq:annex_equiv_sommerfeld} ; une onde entrante $e^{+ik_0r}/r$ ne la satisfait pas. Cette condition est ce qui permet de distinguer une onde rayonnée d'une onde absorbée par une source lointaine, et c'est elle qui sera conservée dans le problème équivalent.
+Pour le problème extérieur considéré ici, l'unicité est utilisée dans le demi-espace $z>0$, avec les sources sur $S_a$, les conditions aux limites sur $B$ et l'ouverture, et l'absence d'onde incidente venant de l'infini. La condition de Sommerfeld \eqref{eq:annex_bases_sommerfeld}, rappelée dans l'annexe~\ref{annex:bases_unicite}, sélectionne la solution sortante. Si deux solutions satisfont les mêmes données, leur différence est sans source, avec une composante tangentielle nulle sur la frontière et un comportement sortant à l'infini ; le théorème de Poynting impose alors que cette différence soit nulle. Cette formulation est restreinte au domaine extérieur et aux conditions utilisées dans ce rapport, sans généralisation aux cavités résonantes.
 
 \section{Conditions de saut à travers une surface portant des courants}
 \label{annex:equiv_sauts}
@@ -3031,20 +2739,13 @@ c'est-à-dire les conditions de saut \eqref{eq:annex_equiv_sauts} produites par 
 C'est le principe d'équivalence de Love--Schelkunoff \cite{love1901,schelkunoff1936,harrington1961}.
 
 \paragraph{Pourquoi choisir le champ intérieur nul ?}
-Tout autre champ auxiliaire qui satisfait Maxwell sans source dans $V_-$ donnerait d'autres courants équivalents, mais le même champ dans $V_+$. Le choix nul est retenu parce qu'il donne les formules les plus simples :
-\begin{equation}
-\vec J_s=\hat n\times\vec H,
-\qquad
-\vec M_s=-\hat n\times\vec E,
-\label{eq:annex_equiv_love}
-\end{equation}
-où $(\vec E,\vec H)$ désigne le champ extérieur sur $S$. C'est l'équation \eqref{eq:courants_equivalents} de la section~4.2.
+Tout autre champ auxiliaire qui satisfait Maxwell sans source dans $V_-$ donnerait d'autres courants équivalents, mais le même champ dans $V_+$. Le choix nul est retenu parce qu'il donne les formules les plus simples. Les courants sont alors ceux de \eqref{eq:courants_equivalents}, avec $(\vec E,\vec H)$ désignant le champ extérieur sur $S$.
 
 \paragraph{Pourquoi un courant magnétique ?}
 Si l'on n'autorisait que des courants électriques ($\vec M_s=\vec 0$), la condition \eqref{eq:annex_equiv_sauts_inverses} imposerait $\Delta\vec E_t=\vec 0$ : la composante tangentielle de $\vec E$ serait continue, et l'on ne pourrait pas représenter un saut arbitraire de $\vec E_t$ à travers $S$. Le courant magnétique fictif $\vec M_s$ est précisément la source qui permet ce saut. Il ne représente pas un courant physique, mais la différence des composantes tangentielles du champ électrique de part et d'autre de $S$.
 
 \paragraph{Remarque sur les signes et l'orientation de la normale.}
-Le signe de $\vec M_s$ dans \eqref{eq:annex_equiv_love} n'est pas arbitraire : il découle de la condition de saut $\hat n\times(\vec E_2-\vec E_1)=-\vec M_s$ avec $\vec E_1=\vec 0$ et $\vec E_2=\vec E$. Avec la convention temporelle $e^{i\omega t}$ et l'orientation de $\hat n$ de l'intérieur vers l'extérieur, on a bien $\vec M_s=-\hat n\times\vec E$. Si l'on choisissait l'orientation opposée pour $\hat n$, le signe de $\vec M_s$ serait inversé, en même temps que celui de $\vec J_s$ ; le champ physique, lui, resterait inchangé.
+Le signe de $\vec M_s$ dans \eqref{eq:courants_equivalents} n'est pas arbitraire : il découle de la condition de saut $\hat n\times(\vec E_2-\vec E_1)=-\vec M_s$ avec $\vec E_1=\vec 0$ et $\vec E_2=\vec E$. Avec la convention temporelle $e^{i\omega t}$ et l'orientation de $\hat n$ de l'intérieur vers l'extérieur, on a bien $\vec M_s=-\hat n\times\vec E$. Si l'on choisissait l'orientation opposée pour $\hat n$, le signe de $\vec M_s$ serait inversé, en même temps que celui de $\vec J_s$ ; le champ physique, lui, resterait inchangé.
 
 \section{Application à l'ouverture bafflée du cornet}
 \label{annex:equiv_ouverture}
@@ -3069,7 +2770,7 @@ Sur le baffle $B$, qui est un conducteur électrique parfait, la composante tang
 \end{equation}
 En effet, dans un conducteur électrique parfait idéal, le champ électrique est nul à l'intérieur. À la surface, en l'absence de courant magnétique surfacique, la composante tangentielle de $\vec E$ est continue d'après \eqref{eq:annex_equiv_sauts_inverses} ; elle est donc nulle juste à l'extérieur du conducteur.
 
-Les courants de Love \eqref{eq:annex_equiv_love} s'écrivent donc sur le baffle
+Les courants de Love \eqref{eq:courants_equivalents} s'écrivent donc sur le baffle
 \begin{equation}
 \left.\vec M_s\right|_B
 =-\hat z\times\left.\vec E_t\right|_B
@@ -3083,14 +2784,7 @@ Sur l'ouverture $S_a$, le champ électrique tangentiel est le champ d'ouverture 
 =E_{a,r}\,\hat r+E_{a,\theta}\,\hat\theta.
 \label{eq:annex_equiv_Ea}
 \end{equation}
-Le courant magnétique de Love sur l'ouverture vaut alors
-\begin{equation}
-\vec M_s(\vec r)
-=-\hat z\times\vec E_a(\vec r),
-\qquad \vec r\in S_a.
-\label{eq:annex_equiv_Ms_ouverture}
-\end{equation}
-C'est l'équation \eqref{eq:Ms} de la section~4.2.
+Le courant magnétique de Love sur l'ouverture est donc celui de \eqref{eq:Ms}, établi dans la section~4.2.
 
 Le courant électrique de Love vaut, quant à lui,
 \begin{equation}
@@ -3345,37 +3039,16 @@ Les schémas montrent un élément de courant situé dans l'ouverture et son ima
 \section{Forme finale, composantes et cohérence des signes}
 \label{annex:equiv_final}
 
-\subsection{Synthèse étape par étape}
+\subsection{Synthèse}
 
-Les étapes qui conduisent à \eqref{eq:annex_equiv_Ms_eq} peuvent être résumées ainsi.
-\begin{enumerate}
-\item On oriente la normale $\hat n$ de l'intérieur du cornet vers l'espace libre, soit $\hat n=\hat z$.
-\item On écrit les équations de Maxwell avec un courant magnétique fictif $\vec M$, ce qui permet de représenter une discontinuité de $\vec E_t$.
-\item On établit les conditions de saut générales : un courant surfacique électrique $\vec J_s$ crée un saut de $\vec H_t$, et un courant magnétique surfacique $\vec M_s$ crée un saut de $\vec E_t$.
-\item On applique le principe de Love--Schelkunoff avec champ intérieur fictif nul : les courants équivalents sur la surface sont
-\begin{equation*}
-\vec J_s=\hat n\times\vec H,
-\qquad
-\vec M_s=-\hat n\times\vec E.
-\end{equation*}
-\item Sur le baffle $B$, $\vec E_t=\vec 0$, donc $\vec M_s=\vec 0$. Sur l'ouverture $S_a$, $\vec E_t=\vec E_a$, donc
-\begin{equation*}
-\vec M_s=-\hat z\times\vec E_a.
-\end{equation*}
-\item La théorie des images pour un plan conducteur électrique donne une image opposée pour un courant électrique tangentiel et une image de même sens pour un courant magnétique tangentiel. Sur le plan, les images coïncident avec les sources : $\vec J_s$ s'annule et $\vec M_s$ double.
-\item Il reste donc, en espace libre et sur la seule ouverture,
-\begin{equation*}
-\vec M_s^{eq}=2\vec M_s=-2\,\hat z\times\vec E_a.
-\end{equation*}
-\end{enumerate}
-Avec une normale unitaire quelconque $\hat n$ orientée de l'intérieur vers l'extérieur, la formule s'écrit
+Les étapes précédentes donnent, pour une normale unitaire quelconque orientée de l'intérieur vers l'extérieur,
 \begin{equation}
 \vec M_s^{eq}(\vec r)
 =-2\,\hat n\times\vec E_a(\vec r),
 \qquad \vec r\in S_a.
 \label{eq:annex_equiv_Ms_eq_general}
 \end{equation}
-Dans le présent rapport, la normale est $\hat z$, ce qui redonne bien \eqref{eq:annex_equiv_Ms_eq}.
+Dans le présent rapport, la normale est $\hat z$, ce qui redonne bien \eqref{eq:annex_equiv_Ms_eq}. Les vérifications de composantes et de cohérence avec la section~4.3 sont conservées ci-dessous.
 
 \subsection{Composantes cartésiennes et cylindriques}
 
@@ -3421,21 +3094,7 @@ en accord avec l'équation \eqref{eq:M_eq_cyl} de la section~4.7. On vérifie au
 
 \subsection{Cohérence avec la formule de rayonnement de la section 4.3}
 
-La section~4.3 définit le potentiel vecteur magnétique
-\begin{equation}
-\vec F(\vec r)
-=\int_{S_a}\vec M_s^{eq}(\vec r')\,G_0(\vec r,\vec r')\,dS',
-\label{eq:annex_equiv_F}
-\end{equation}
-et les champs rayonnés par
-\begin{equation}
-\vec E^{fs}=-\nabla\times\vec F,
-\qquad
-\vec H^{fs}=\frac{1}{i\omega\mu_0}
-\left(k_0^2+\nabla\nabla\cdot\right)\vec F.
-\label{eq:annex_equiv_Ef_Hf}
-\end{equation}
-En reportant \eqref{eq:annex_equiv_Ms_eq} dans \eqref{eq:annex_equiv_F}, on obtient
+Le potentiel vecteur magnétique est celui de \eqref{eq:F} et les champs rayonnés sont ceux de \eqref{eq:Efs_Hfs}, définis dans la section~4.3. En reportant \eqref{eq:annex_equiv_Ms_eq} dans \eqref{eq:F}, on obtient
 \begin{equation}
 \vec F(\vec r)
 =-2\int_{S_a}\hat z\times\vec E_a(\vec r')\,
@@ -3462,9 +3121,6 @@ G_0(\vec r,\vec r')\,dS',
 \label{eq:annex_equiv_Hfs}
 \end{equation}
 en accord avec \eqref{eq:Hfs_Ea}. La convention de signe retenue pour $\vec M_s^{eq}$ dans la section~4.2 est donc cohérente avec la définition de $\vec F$, avec l'opérateur $\nabla\times$, et avec le signe de l'opérateur d'admittance $\mathcal Y_{fs}$ utilisé dans l'équation intégrale \eqref{eq:eq_integrale}.
-
-\paragraph{Remarque sur l'orientation.}
-Si l'on utilisait la normale opposée $-\hat z$ en la définissant toujours comme la normale sortante de la région fictive, le signe de $\vec M_s$ et celui de $\vec M_s^{eq}$ seraient inversés. Le champ rayonné dans le demi-espace physique resterait inchangé, car les conditions de saut et l'orientation de la surface seraient modifiées de façon concomitante. Dans tout le rapport, c'est l'orientation $\hat n=\hat z$ de l'intérieur du cornet vers l'espace libre qui est utilisée.
 
 \chapter{Détails de calcul de la section 4.5}
 \label{annex:calculs45}
@@ -3557,26 +3213,20 @@ G_0(\vec\rho,z;\vec\rho',z')\,
 e^{-i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2(\rho-\rho').
 \label{eq:annex_hatG_def}
 \end{equation}
-L'équation \eqref{eq:annex_Green_FT} est exactement l'équation \eqref{eq:Green_FT} de la section~4.5.2.
+L'équation \eqref{eq:annex_Green_FT} est la transformée transverse utilisée dans la section~4.5.2.
 
 Au sens strict, l'intégrale \eqref{eq:annex_hatG_def} n'est pas absolument convergente. Pour $z\ne z'$ fixés, on a en effet $|G_0|\sim1/(4\pi|\vec\rho-\vec\rho'|)$ lorsque $|\vec\rho-\vec\rho'|\to\infty$, et l'intégrale $\int d^2\rho/|\vec\rho|$ diverge logarithmiquement. La transformée est donc entendue au sens des distributions tempérées $\mathcal S'$. En pratique, on peut régulariser en remplaçant $G_0$ par $G_0\,e^{-\varepsilon|\vec\rho-\vec\rho'|}$ et en faisant tendre $\varepsilon\to0^+$ ; le résultat ne dépend pas de la régularisation. La convergence des intégrales spectrales à l'infini dépend ensuite du régime $z=z'$ ou $z\neq z'$ et, après projection sur les modes, du noyau contracté ; ces distinctions sont faites en sections~\ref{annex:branche} et~\ref{annex:factorisation_remarques}.
 
-\subsection{Action du laplacien sur une onde plane}
+\subsection{Action du laplacien et branche de $k_z$}
 \label{annex:laplacien}
 
-Calculons l'action de $\nabla^2=\partial_x^2+\partial_y^2+\partial_z^2$ sur chaque exponentielle de \eqref{eq:annex_Green_FT}. Pour $\vec k_t$ fixé, posons
+Pour $\vec k_t$ fixé, posons
 \begin{equation}
 \phi_{\vec k_t}(\vec\rho)=e^{i\vec k_t\cdot\vec\rho}
 =e^{i(k_xx+k_yy)}.
 \label{eq:annex_onde_plane}
 \end{equation}
-Chaque dérivée transverse multiplie l'exponentielle par la composante imaginaire correspondante du vecteur d'onde :
-\begin{equation}
-\partial_x^2\phi_{\vec k_t}=-k_x^2\phi_{\vec k_t},
-\qquad
-\partial_y^2\phi_{\vec k_t}=-k_y^2\phi_{\vec k_t}.
-\end{equation}
-En additionnant, il vient donc
+Chaque dérivée transverse multiplie l'exponentielle par la composante imaginaire correspondante du vecteur d'onde. En additionnant les deux directions,
 \begin{equation}
 \left(\partial_x^2+\partial_y^2\right)\phi_{\vec k_t}
 =-(k_x^2+k_y^2)\phi_{\vec k_t}
@@ -3637,8 +3287,8 @@ e^{-ik_z|z-z'|}=e^{-\gamma|z-z'|},
 \end{equation}
 ce qui assure la décroissance exponentielle loin du plan source. Le point $k_t=k_0$, où $k_z=0$, est examiné en section~\ref{annex:branche}.
 
-\subsection{Transformée de la distribution de Dirac}
-\label{annex:delta}
+\subsection{Dirac et équation différentielle pour $\hat G$}
+\label{annex:EDO}
 
 Le second membre de \eqref{eq:annex_helmholtz} est la distribution de Dirac en trois dimensions. Elle se factorise en
 \begin{equation}
@@ -3648,13 +3298,13 @@ Le second membre de \eqref{eq:annex_helmholtz} est la distribution de Dirac en t
 \delta(\vec\rho-\vec\rho')=\delta(x-x')\delta(y-y').
 \label{eq:annex_delta_factorisee}
 \end{equation}
-La transformée de Fourier transverse de $\delta(\vec\rho-\vec\rho')$ vaut l'unité :
+Sa transformée de Fourier transverse vaut l'unité :
 \begin{equation}
 \iint_{\mathbb R^2}\delta(\vec\rho-\vec\rho')\,
 e^{-i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2(\rho-\rho')=1.
 \label{eq:annex_TF_delta}
 \end{equation}
-En effet, seule la valeur en $\vec\rho=\vec\rho'$ contribue, et l'exponentielle y vaut $1$. La formule inverse correspondante est l'identité \eqref{eq:annex_delta_2d}. En multipliant \eqref{eq:annex_delta_2d} par $\delta(z-z')$, on obtient la représentation spectrale du Dirac tridimensionnel :
+En multipliant l'identité \eqref{eq:annex_delta_2d} par $\delta(z-z')$, on obtient la représentation spectrale du Dirac tridimensionnel :
 \begin{equation}
 \delta(\vec r-\vec r')
 =\frac{1}{(2\pi)^2}\iint_{\mathbb R^2}
@@ -3663,37 +3313,13 @@ e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2k_t .
 \label{eq:annex_delta_3d_spectral}
 \end{equation}
 
-\subsection{Équation différentielle pour $\hat G$}
-\label{annex:EDO}
-
-On reporte \eqref{eq:annex_helmholtz_spectral} et \eqref{eq:annex_delta_3d_spectral} dans \eqref{eq:annex_helmholtz}. Les deux membres sont des intégrales de Fourier transverses de même noyau $e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}$ :
-\begin{equation}
-\frac{1}{(2\pi)^2}\iint_{\mathbb R^2}
-\left[
-\partial_z^2\hat G
-+k_z^2\hat G
-\right]
-e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2k_t
-=
--\frac{1}{(2\pi)^2}\iint_{\mathbb R^2}
-\delta(z-z')\,
-e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2k_t .
-\label{eq:annex_egalite_integrales}
-\end{equation}
-La transformée de Fourier transverse est injective sur les distributions tempérées. Pour identifier les intégrands, multiplions \eqref{eq:annex_egalite_integrales} par $e^{-i\vec k_t'\cdot(\vec\rho-\vec\rho')}$ et intégrons sur $\vec\rho-\vec\rho'$. L'identité
-\begin{equation}
-\frac{1}{(2\pi)^2}\iint_{\mathbb R^2}
-e^{i(\vec k_t-\vec k_t')\cdot(\vec\rho-\vec\rho')}\,d^2(\rho-\rho')
-=\delta(\vec k_t-\vec k_t')
-\label{eq:annex_delta_k}
-\end{equation}
-sélectionne alors $\vec k_t=\vec k_t'$ dans les deux membres ; le second membre devient $-\delta(z-z')$. En renommant $\vec k_t'$ en $\vec k_t$, on obtient
+On reporte \eqref{eq:annex_helmholtz_spectral} et \eqref{eq:annex_delta_3d_spectral} dans \eqref{eq:annex_helmholtz}. Les deux membres sont des intégrales de Fourier transverses de même noyau. Par injectivité de cette transformée sur les distributions tempérées — multiplier par une exponentielle et intégrer sur $\vec\rho-\vec\rho'$ pour sélectionner $\vec k_t$ — on obtient directement, pour chaque $\vec k_t$ fixé,
 \begin{equation}
 \left(\partial_z^2+k_z^2\right)\hat G(\vec k_t;z,z')
 =-\delta(z-z').
 \label{eq:annex_EDO}
 \end{equation}
-C'est l'équation \eqref{eq:Green_1D} de la section~4.5.2. Elle est valable pour chaque $\vec k_t$ fixé, au sens des distributions en $z$.
+C'est l'équation différentielle utilisée dans la section~4.5.2, valable au sens des distributions en $z$.
 
 \subsection{Résolution : condition de saut et solution sortante}
 \label{annex:solution_EDO}
@@ -3803,7 +3429,7 @@ D'où
 \frac{e^{-ik_z|z-z'|}}{2ik_z}.
 \label{eq:annex_hatG_solution}
 \end{equation}
-C'est la solution \eqref{eq:Green_1D_solution} utilisée dans la section~4.5.2.
+C'est la solution sortante qui conduit à \eqref{eq:Weyl} dans la section~4.5.2.
 
 On vérifie immédiatement que
 \begin{equation}
@@ -3823,12 +3449,7 @@ G_0(\vec r,\vec r')
 e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2k_t .
 \label{eq:annex_Weyl_etape1}
 \end{equation}
-Comme $1/(2i)=-i/2$, le préfacteur se simplifie en
-\begin{equation}
-\frac{1}{(2\pi)^2}\frac{1}{2i}=\frac{-i}{8\pi^2}.
-\label{eq:annex_prefacteur_Weyl}
-\end{equation}
-On obtient finalement
+Comme $1/(2i)=-i/2$, le préfacteur $(2\pi)^{-2}/(2i)$ vaut $-i/(8\pi^2)$. On obtient finalement
 \begin{equation}
 G_0(\vec r,\vec r')
 =\frac{-i}{8\pi^2}\iint_{\mathbb R^2}
@@ -3839,31 +3460,7 @@ e^{-ik_z|z-z'|}\,d^2k_t,
 \end{equation}
 qui est la représentation \eqref{eq:Weyl} de la section~4.5.2.
 
-\paragraph{Vérification distributionnelle.} Les dérivées transverses contribuent par $-k_t^2$ ; l'opérateur de Helmholtz se réduit donc à $\partial_z^2+k_z^2$ sur chaque composante spectrale. Au sens des distributions,
-\begin{equation}
-\partial_z^2e^{-ik_z|z-z'|}
-=-k_z^2e^{-ik_z|z-z'|}
--2ik_z\,\delta(z-z'),
-\end{equation}
-si bien que
-\begin{equation}
-\left(\partial_z^2+k_z^2\right)e^{-ik_z|z-z'|}
-=-2ik_z\,\delta(z-z').
-\label{eq:annex_operateur_delta}
-\end{equation}
-En reportant dans \eqref{eq:annex_Weyl}, puis en utilisant \eqref{eq:annex_delta_2d}, il vient
-\begin{equation}
-\begin{aligned}
-\left(\nabla^2+k_0^2\right)G_0
-&=\frac{-i}{8\pi^2}\iint_{\mathbb R^2}
-\frac{-2ik_z}{k_z}\,\delta(z-z')\,
-e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}\,d^2k_t\\
-&=-\delta(z-z')\,\delta(\vec\rho-\vec\rho')
-=-\delta(\vec r-\vec r').
-\end{aligned}
-\label{eq:annex_verif_finale}
-\end{equation}
-Ce contrôle confirme simultanément le préfacteur et le saut de dérivée.
+\paragraph{Vérification.} La dérivée seconde distributionnelle de $e^{-ik_z|z-z'|}$ redonne bien $-\delta(\vec r-\vec r')$ après intégration transverse, ce qui confirme le saut et le préfacteur déjà établis.
 
 \subsection{Singularité en $k_t=k_0$ et convergence}
 \label{annex:branche}
@@ -3877,6 +3474,17 @@ Le choix de branche a été fixé en \eqref{eq:annex_branche}. Au point $k_t=k_0
 \label{eq:annex_singularite_k0}
 \end{equation}
 Cette singularité est intégrable des deux côtés de $k_t=k_0$. Le point où la solution générale à deux exponentielles dégénère est de mesure nulle dans $d^2k_t$ ; il est traité par passage à la limite dans l'intégrale. Les changements de variables de la section~\ref{annex:quadratures} absorbent en outre cette singularité dans la mesure spectrale.
+
+Pour $k_t\to\infty$, on a $k_z\simeq-ik_t$ et le noyau non contracté se développe comme
+\begin{equation}
+\frac{\mathbf D_t}{k_z}
+=-ik_t\,\hat{\vec k}_t\otimes\hat{\vec k}_t
++\frac{ik_0^2}{k_t}
+\left(\mathbf I_t-\frac12\,\hat{\vec k}_t\otimes\hat{\vec k}_t\right)
++O\!\left(k_t^{-3}\right).
+\label{eq:asymptotique}
+\end{equation}
+Avec la mesure $k_t\,dk_t$, le terme dominant de l'intégrande croît comme $k_t^2$. Si les transformées modales étaient remplacées par des constantes, la contribution tronquée correspondante croîtrait comme $O(K^3)$. Ces estimations concernent le noyau non contracté ; elles ne démontrent ni la convergence ni la divergence de l'intégrale projetée sur les modes.
 
 \paragraph{Comportement à grand $k_t$.} Après intégration angulaire, la représentation scalaire de Weyl devient, avec $R=|\vec\rho-\vec\rho'|$,
 \begin{equation}
@@ -3900,9 +3508,9 @@ e^{i\vec k_t\cdot(\vec\rho-\vec\rho')}e^{-ik_z(z-z')}
 \vec q_+=(-\vec k_t,+k_z),
 \label{eq:annex_q_plus}
 \end{equation}
-et, pour $z<z'$, on obtient de même $\vec q_-=(-\vec k_t,-k_z)$. Pour $k_t<k_0$, ces vecteurs sont réels et pointent vers l'extérieur du plan source. Le changement de variable $\vec k_t\mapsto-\vec k_t$, qui laisse l'intégrale invariante, permet aussi de les écrire $\vec q_\pm=(\vec k_t,\pm k_z)$. Pour $k_t>k_0$, $k_z$ est imaginaire : il s'agit d'ondes planes \emph{inhomogènes évanescentes}, et non d'ondes propagatives de norme réelle $k_0$.
+et, pour $z<z'$, on obtient $\vec q_-=(-\vec k_t,-k_z)$. Pour $k_t<k_0$, ces vecteurs sont réels et pointent vers l'extérieur du plan source. Le changement $\vec k_t\mapsto-\vec k_t$ permet aussi de les écrire $\vec q_\pm=(\vec k_t,\pm k_z)$. Pour $k_t>k_0$, $k_z$ est imaginaire : il s'agit d'ondes planes inhomogènes évanescentes, et non d'ondes propagatives de norme réelle $k_0$.
 
-\paragraph{Bilan.} Les équations \eqref{eq:annex_EDO}, \eqref{eq:annex_hatG_solution} et \eqref{eq:annex_Weyl} sont respectivement les équations \eqref{eq:Green_1D}, \eqref{eq:Green_1D_solution} et \eqref{eq:Weyl} de la section~4.5.2. La représentation de Weyl ainsi établie est le point de départ de la factorisation de la section suivante.
+\paragraph{Bilan.} Les équations \eqref{eq:annex_EDO}, \eqref{eq:annex_hatG_solution} et \eqref{eq:annex_Weyl} établissent la chaîne qui aboutit à \eqref{eq:Weyl} dans la section~4.5.2, point de départ de la factorisation de la section suivante.
 
 \section{Factorisation des intégrales de surface et transformées de Fourier}
 \label{annex:factorisation}
@@ -3912,7 +3520,7 @@ et, pour $z<z'$, on obtient de même $\vec q_-=(-\vec k_t,-k_z)$. Pour $k_t<k_0$
 
 \paragraph{Objectif.} Il s'agit de transformer la double intégrale sur l'ouverture en un produit de deux transformées de Fourier, puis de faire apparaître le tenseur spectral qui pilote le couplage entre modes. On omet l'indice $(a)$ dans cette section : $\vec e_q$ et $\vec h_p=\hat z\times\vec e_p$ sont les modes définis sur $S_a$.
 
-La matrice d'admittance est définie par \eqref{eq:Yfs_integrale_rappel} :
+La matrice d'admittance est définie par \eqref{eq:Yfs_integrale} :
 \begin{equation}
 Y^{fs}_{pq}
 =-2\iint_{S_a}\!\iint_{S_a}
@@ -3932,7 +3540,30 @@ Le facteur $-2$ contient le signe du courant équivalent et le doublement par l'
 \left[\hat z\times\vec e_q\right]_\beta .
 \label{eq:annex_bilineaire_composantes}
 \end{equation}
-Le bloc tangentiel obtenu dans la section~4.5.2 s'écrit
+Pour évaluer ce bloc à partir de \eqref{eq:G_HM}, on prend la limite $z\to0^+$ avec $z'=0$, du côté physique du rayonnement. La dérivée de $|z-z'|$ vaut alors $+1$, de sorte que
+\begin{equation}
+\partial_zG_0=-ik_zG_0,
+\qquad
+\partial_aG_0=ik_aG_0
+\quad(a=x,y).
+\label{eq:derivees_G}
+\end{equation}
+Les dérivées tangentielles successives donnent donc
+\begin{equation}
+\partial_a\partial_bG_0=(ik_a)(ik_b)G_0=-k_ak_bG_0,
+\qquad a,b\in\{x,y\}.
+\label{eq:derivees_ab}
+\end{equation}
+La dérivée seconde en $z$ fait également apparaître, au sens des distributions,
+\begin{equation}
+\partial_z^2e^{-ik_z|z-z'|}
+=-k_z^2e^{-ik_z|z-z'|}
+-2ik_z\,\delta(z-z')\,e^{-ik_z|z-z'|}.
+\label{eq:delta_z}
+\end{equation}
+Le terme en $\delta(z-z')$ appartient au bloc $G_{zz}$ et est multiplié par zéro dans la forme bilinéaire tangentiel.
+
+En reportant \eqref{eq:Weyl} et ces dérivées, le bloc tangentiel s'écrit
 \begin{equation}
 \left[\overline{\overline{\mathbf G}}_{HM}\right]_{\alpha\beta}
 =-\frac{1}{8\pi^2\omega\mu_0}
@@ -3997,14 +3628,7 @@ e^{-i\vec k_t\cdot\vec\rho'}\,dS'\right].
 \subsection{Identification des transformées de Fourier}
 \label{annex:factorisation_transformees}
 
-Avec la convention
-\begin{equation}
-\tilde{\vec f}(\vec k_t)
-=\iint_{S_a}\vec f(\vec\rho)\,
-e^{-i\vec k_t\cdot\vec\rho}\,dS,
-\label{eq:annex_TF_transverse}
-\end{equation}
-le signe $+$ de la première exponentielle correspond à une transformée évaluée en $-\vec k_t$, tandis que le signe $-$ de la seconde correspond à $+\vec k_t$ :
+Avec la convention \eqref{eq:TF_transverse} de la section~4.5.2, le signe $+$ de la première exponentielle correspond à une transformée évaluée en $-\vec k_t$, tandis que le signe $-$ de la seconde correspond à $+\vec k_t$ :
 \begin{equation}
 \iint_{S_a}h_{p,\alpha}(\vec\rho)\,
 e^{+i\vec k_t\cdot\vec\rho}\,dS
@@ -4047,19 +3671,12 @@ Y^{fs}_{pq}
 \end{equation}
 Pour les modes réels utilisés ici, $\tilde{\vec e}_p(-\vec k_t)=\tilde{\vec e}_p^{\,*}(\vec k_t)$ et donc $\tilde{\vec h}_p(-\vec k_t)=\hat z\times\tilde{\vec e}_p^{\,*}(\vec k_t)$. La forme \eqref{eq:Yfs_spectrale_conjuguee}, qui fait apparaître explicitement la conjuguée du mode de test, est celle implémentée dans \texttt{src/free\_space.py}.
 
-\paragraph{Lecture physique de $\mathbf D_t$.} En écrivant $k_0^2=k_z^2+k_t^2$ et $\hat{\vec k}_t=\vec k_t/k_t$, on obtient
-\begin{equation}
-\mathbf D_t
-=k_z^2\mathbf I_t
-+k_t^2\left(\mathbf I_t-\hat{\vec k}_t\otimes\hat{\vec k}_t\right).
-\label{eq:annex_Dt_decomp}
-\end{equation}
-Ses valeurs propres sont $k_z^2$ dans la direction $\hat{\vec k}_t$ et $k_0^2$ dans la direction perpendiculaire $\hat z\times\hat{\vec k}_t$. Le tenseur n'est donc pas une simple identité : cette anisotropie mélange les composantes radiale et azimutale des transformées et explique les couplages TE--TM co-polarisés. Les polarisations orthogonales restent découplées par leur symétrie azimutale.
+\paragraph{Lecture physique de $\mathbf D_t$.} La décomposition et les valeurs propres sont données par \eqref{eq:Dt_decomp}--\eqref{eq:Dt_valeurs_propres} dans la section~4.5.2. Cette anisotropie mélange les composantes radiale et azimutale des transformées et explique les couplages TE--TM co-polarisés ; les polarisations orthogonales restent découplées par leur symétrie azimutale.
 
 \subsection{Signes, échange des intégrales et domaine de validité}
 \label{annex:factorisation_remarques}
 
-\paragraph{Origines des signes et du préfacteur.} Le signe $+$ dans $e^{+i\vec k_t\cdot\vec\rho}$ vient de la dépendance en $\vec\rho-\vec\rho'$ dans Weyl ; la convention \eqref{eq:annex_TF_transverse} contient, elle, un signe $-$. Cela explique les arguments $-\vec k_t$ et $+\vec k_t$ de \eqref{eq:annex_arguments_TF}. Le préfacteur de \eqref{eq:annex_Yfs_spectrale} provient uniquement du produit $(-2)\times[-1/(8\pi^2\omega\mu_0)]$ déjà calculé en \eqref{eq:annex_prefacteur_factorisation}.
+\paragraph{Origines des signes et du préfacteur.} Le signe $+$ dans $e^{+i\vec k_t\cdot\vec\rho}$ vient de la dépendance en $\vec\rho-\vec\rho'$ dans Weyl ; la convention \eqref{eq:TF_transverse} contient, elle, un signe $-$. Cela explique les arguments $-\vec k_t$ et $+\vec k_t$ de \eqref{eq:annex_arguments_TF}. Le préfacteur de \eqref{eq:annex_Yfs_spectrale} provient uniquement du produit $(-2)\times[-1/(8\pi^2\omega\mu_0)]$ déjà calculé en \eqref{eq:annex_prefacteur_factorisation}.
 
 \paragraph{Échange des intégrales et passage à la limite.} Les échanges sont d'abord effectués pour $z-z'=\varepsilon>0$. Le facteur évanescent assure alors une décroissance exponentielle aux grandes valeurs de $k_t$ ; avec l'ouverture compacte et les modes intégrables, le théorème de Fubini justifie l'échange, éventuellement après troncature du domaine spectral. La formule obtenue contient le facteur supplémentaire $e^{-ik_z\varepsilon}$ :
 \begin{equation}
@@ -4202,28 +3819,7 @@ Posons
 \vec B_q=\hat z\times\tilde{\vec e}_q.
 \label{eq:annex_A_B_noyau}
 \end{equation}
-Le noyau moyenné sur l'azimut du vecteur d'onde est
-\begin{equation}
-\boxed{
-\mathcal K_{pq}(k_t)
-=\frac1{2\pi}\int_0^{2\pi}
-\left[
-k_0^2\vec A_p\cdot\vec B_q
--(\vec k_t\cdot\vec A_p)(\vec k_t\cdot\vec B_q)
-\right]d\psi .
-}
-\label{eq:annex_Kpq_pratique}
-\end{equation}
-Comme $\vec A_p\cdot\vec B_q=\tilde{\vec e}_p^{\,*}\cdot\tilde{\vec e}_q$, cette expression est identique à \eqref{eq:Yfs_Kpratique} et à \texttt{kernel\_average()}. En coordonnées polaires, $d^2k_t=k_t\,dk_t\,d\psi$ ; la définition de $\mathcal K_{pq}$ fait apparaître un facteur $2\pi$ qui, combiné au préfacteur $1/(4\pi^2\omega\mu_0)$, donne
-\begin{equation}
-\boxed{
-Y^{fs}_{pq}
-=\frac{\delta_{n_pn_q}}{2\pi\omega\mu_0}
-\int_0^\infty\frac{k_t\,dk_t}{k_z}\,
-\mathcal K_{pq}(k_t).
-}
-\label{eq:annex_Yfs_1D}
-\end{equation}
+Le noyau pratique est simplement \eqref{eq:Kpq}, avec les vecteurs $\vec A_p$ et $\vec B_q$ définis ci-dessus. Comme $\vec A_p\cdot\vec B_q=\tilde{\vec e}_p^{\,*}\cdot\tilde{\vec e}_q$, c'est la forme évaluée par \texttt{kernel\_average()}. En coordonnées polaires, $d^2k_t=k_t\,dk_t\,d\psi$ ; la définition de $\mathcal K_{pq}$ fait apparaître un facteur $2\pi$ qui, combiné au préfacteur $1/(4\pi^2\omega\mu_0)$, redonne \eqref{eq:Yfs_1D}.
 L'intégration sur $\psi$ annule les termes avec $n_p\neq n_q$ ; numériquement, cette annulation est retrouvée par la moyenne azimutale à la précision de la quadrature.
 
 La règle des points milieux utilise
