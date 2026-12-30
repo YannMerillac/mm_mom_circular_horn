@@ -34,6 +34,12 @@ from .radiation import (
     half_power_beamwidth,
     pattern_cuts,
 )
+from .spectral_validation import (
+    estimate_asymptotic_tail,
+    evanescent_panelled,
+    evanescent_study,
+    scaled_radial_resolution,
+)
 
 __all__ = [
     "c", "mu0", "eps0", "eta0",
@@ -44,4 +50,6 @@ __all__ = [
     "interior_s_matrix", "HornSolution", "solve_horn", "reflection_matrices",
     "far_field_vector", "directivity", "far_field_power",
     "pattern_cuts", "half_power_beamwidth",
+    "scaled_radial_resolution", "evanescent_panelled", "evanescent_study",
+    "estimate_asymptotic_tail",
 ]

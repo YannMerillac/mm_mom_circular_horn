@@ -61,4 +61,24 @@ python3 -m unittest discover -s tests -v
 Ces tests vérifient la phase totale \(e^{-i\beta L}\) et l'absence de réflexion
 dans un guide uniforme, l'effet de la longueur pour \(N_s=1\), la conservation
 de puissance dans un cas non uniforme propagatif et la réciprocité en présence
-de modes évanescents.
+de modes évanescents. Ils couvrent aussi les quadratures spectrales, les blocs
+mémoire et les gardes de coût.
+
+## Protocole de convergence spectrale
+
+```bash
+python3 -m src.spectral_convergence
+```
+
+Le cas par défaut utilise un mode TE\(_{11}\) et les troncatures \(u_{\max}=4,5,6\).
+La quadrature est panelisée en \(x=k_tb\), avec au plus 20\,000 évaluations et
+\(N_r\leq 8000\). Les paramètres `chunk_size` et `radial_chunk_size` bornent les
+matrices de Bessel. Les nœuds de Gauss--Legendre sont calculés par
+`scipy.special.roots_legendre`, qui utilise une matrice bande plutôt que la
+matrice companion dense de `numpy.leggauss`.
+
+Le module `src/spectral_validation.py` expose l'étude de troncature et un
+estimateur de queue fondé sur \(\mathcal K(k_t)=O(k_t^{-3})\). Cet estimateur est
+heuristique et n'est **pas** ajouté automatiquement à `FreeSpaceAdmittance.matrix()`.
+Il doit être confronté à des raffinements indépendants ; les gardes `max_nr` et
+`max_evaluations` empêchent les études accidentellement trop lourdes.

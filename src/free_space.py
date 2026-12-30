@@ -51,6 +51,12 @@ class FreeSpaceAdmittance:
         et évanescente (Gauss--Legendre en u).
     umax : float
         Borne supérieure de ``u = arcosh(k_t/k0)`` pour la partie évanescente.
+    chunk_size : int
+        Nombre maximal de valeurs de ``k_t`` traitées simultanément dans les
+        intégrales spectrales.
+    radial_chunk_size : int
+        Nombre maximal de points radiaux par bloc de Bessel. La mémoire des
+        matrices est ainsi bornée par ``chunk_size * radial_chunk_size``.
     """
 
     def __init__(
@@ -62,6 +68,8 @@ class FreeSpaceAdmittance:
         nth: int = 240,
         nu: int = 400,
         umax: float = 4.0,
+        chunk_size: int = 32,
+        radial_chunk_size: int = 1024,
     ):
         self.modes = list(modes)
         if not self.modes:
@@ -86,6 +94,15 @@ class FreeSpaceAdmittance:
         self.nth = int(nth)
         self.nu = int(nu)
         self.umax = float(umax)
+        self.chunk_size = int(chunk_size)
+        self.radial_chunk_size = int(radial_chunk_size)
+        if min(
+            self.nr, self.npsi, self.nth, self.nu,
+            self.chunk_size, self.radial_chunk_size,
+        ) < 1:
+            raise ValueError("les nombres de points et les tailles de blocs doivent être >= 1")
+        if self.umax <= 0.0:
+            raise ValueError("umax doit être strictement positif")
 
         # Grille radiale et grille azimutale (points milieux).
         self.r, self.wr = gauss_legendre(0.0, self.b, self.nr)
@@ -116,19 +133,24 @@ class FreeSpaceAdmittance:
         """
         kt = np.atleast_1d(np.asarray(kt, dtype=float))
         weight = self.r * self.wr
-        j_cache: dict[int, np.ndarray] = {}
-        out = []
-        for i in range(len(self.modes)):
-            H = {}
-            for order in self._orders[i]:
-                if order not in j_cache:
-                    j_cache[order] = jv(order, np.outer(kt, self.r))
-                J = j_cache[order]
-                H[order] = (
-                    J @ (self.er[i] * weight),
-                    J @ (self.ep[i] * weight),
-                )
-            out.append(H)
+        out = [{} for _ in self.modes]
+        orders = sorted({order for mode_orders in self._orders for order in mode_orders})
+        n_kt = len(kt)
+
+        # Un même bloc de Bessel est partagé par tous les modes qui en ont
+        # besoin. Les sommes radiales sont accumulées bloc par bloc.
+        for order in orders:
+            active = [i for i in range(len(self.modes)) if order in self._orders[i]]
+            hr = {i: np.zeros(n_kt, dtype=float) for i in active}
+            ht = {i: np.zeros(n_kt, dtype=float) for i in active}
+            for start in range(0, self.nr, self.radial_chunk_size):
+                sl = slice(start, min(start + self.radial_chunk_size, self.nr))
+                J = jv(order, np.outer(kt, self.r[sl]))
+                for i in active:
+                    hr[i] += J @ (self.er[i][sl] * weight[sl])
+                    ht[i] += J @ (self.ep[i][sl] * weight[sl])
+            for i in active:
+                out[i][order] = (hr[i], ht[i])
         return out
 
     @staticmethod
@@ -218,33 +240,47 @@ class FreeSpaceAdmittance:
 
         return (self.k0**2 * dot - cross) / self.npsi
 
+    def _batches(self, size: int, chunk_size: int | None = None):
+        """Slices de taille bornée pour les intégrales spectrales."""
+        batch = self.chunk_size if chunk_size is None else int(chunk_size)
+        if batch < 1:
+            raise ValueError("chunk_size doit être >= 1")
+        for start in range(0, size, batch):
+            yield slice(start, min(start + batch, size))
+
     # ------------------------------------------------------------------
     # Intégrales spectrale
     # ------------------------------------------------------------------
-    def propagative(self):
+    def propagative(self, chunk_size: int | None = None):
         """Partie propagative ``0 <= k_t <= k0`` (partie réelle de Y_fs)."""
         alpha, w_alpha = gauss_legendre(0.0, 0.5 * np.pi, self.nth)
-        kt = self.k0 * np.sin(alpha)
-        K = self.kernel_average(kt)
-        weights = self.k0 * np.sin(alpha) * w_alpha
-        integral = np.einsum("k,kij->ij", weights, K, optimize=True)
+        integral = np.zeros((len(self.modes), len(self.modes)), dtype=complex)
+        for sl in self._batches(len(alpha), chunk_size):
+            kt = self.k0 * np.sin(alpha[sl])
+            K = self.kernel_average(kt)
+            weights = self.k0 * np.sin(alpha[sl]) * w_alpha[sl]
+            integral += np.einsum("k,kij->ij", weights, K, optimize=True)
         return integral / (2.0 * np.pi * self.omega * mu0)
 
-    def evanescent(self, umax: float | None = None):
+    def evanescent(self, umax: float | None = None, chunk_size: int | None = None):
         """Partie évanescente ``k_t > k0`` (partie imaginaire de Y_fs)."""
         if umax is None:
             umax = self.umax
         u, w_u = gauss_legendre(0.0, float(umax), self.nu)
-        kt = self.k0 * np.cosh(u)
-        K = self.kernel_average(kt)
-        # k_t dk_t / k_z = i k0 cosh(u) du
-        weights = 1j * self.k0 * np.cosh(u) * w_u
-        integral = np.einsum("k,kij->ij", weights, K, optimize=True)
+        integral = np.zeros((len(self.modes), len(self.modes)), dtype=complex)
+        for sl in self._batches(len(u), chunk_size):
+            kt = self.k0 * np.cosh(u[sl])
+            K = self.kernel_average(kt)
+            # k_t dk_t / k_z = i k0 cosh(u) du
+            weights = 1j * self.k0 * np.cosh(u[sl]) * w_u[sl]
+            integral += np.einsum("k,kij->ij", weights, K, optimize=True)
         return integral / (2.0 * np.pi * self.omega * mu0)
 
-    def matrix(self, umax: float | None = None):
+    def matrix(self, umax: float | None = None, chunk_size: int | None = None):
         """Matrice complète ``Y_fs = Y_prop + Y_evan``."""
-        return self.propagative() + self.evanescent(umax=umax)
+        return self.propagative(chunk_size=chunk_size) + self.evanescent(
+            umax=umax, chunk_size=chunk_size
+        )
 
     # ------------------------------------------------------------------
     # Contrôle par le champ lointain et contrôles algébriques
@@ -252,8 +288,9 @@ class FreeSpaceAdmittance:
     def far_field_conductance(self, nth: int = 120, nphi: int = 256):
         """Conductance ``G_far`` obtenue par intégration du champ lointain.
 
-        Cette matrice doit coïncider avec ``Re(Y_fs)`` : c'est un contrôle
-        indépendant de la formule spectrale (équation (4.??) du rapport).
+        Cette matrice doit coïncider avec ``Re(Y_fs)`` : elle contrôle la
+        quadrature propagative (équation ``Gff`` du rapport), tout en partageant
+        les transformées de Hankel avec ``kernel_average()``.
         """
         theta, w_theta = gauss_legendre(0.0, 0.5 * np.pi, nth)
         phi = 2.0 * np.pi * (np.arange(nphi) + 0.5) / nphi
@@ -280,10 +317,10 @@ class FreeSpaceAdmittance:
 
         return self.k0**2 / (4.0 * np.pi**2 * eta0) * total
 
-    def checks(self, y=None, umax: float | None = None):
+    def checks(self, y=None, umax: float | None = None, chunk_size: int | None = None):
         """Indicateurs de validation de ``Y_fs``."""
         if y is None:
-            y = self.matrix(umax=umax)
+            y = self.matrix(umax=umax, chunk_size=chunk_size)
         re_y = np.real(y)
         eig = np.linalg.eigvalsh(0.5 * (re_y + re_y.T))
         return {

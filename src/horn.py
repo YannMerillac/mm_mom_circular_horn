@@ -249,7 +249,8 @@ def reflection_matrices(sol: HornSolution):
     Returns
     -------
     gamma_direct, gamma_charge : ndarray
-        Matrices ``Gamma_in`` des équations (4.??) du rapport.  Leur
+        Matrices ``Gamma_in`` des équations ``Gamma_in`` et
+        ``Gamma_in_charge`` du rapport.  Leur
         égalité est un contrôle de cohérence entre la résolution globale et
         l'interprétation en termes de charge.
     """

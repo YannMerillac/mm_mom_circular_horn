@@ -1379,7 +1379,7 @@ Ainsi, la composante du champ magnétique parallèle à $\vec k_t$ est pondéré
 
 La formule \eqref{eq:Yfs_1D}, jointe à \eqref{eq:Kpq} et \eqref{eq:Dt_decomp}, contient donc toute l'information nécessaire au calcul de $\mathbf Y^{fs}$ : les profils modaux et leur normalisation déterminent les transformées, le tenseur $\mathbf D_t$ fixe le couplage entre composantes, et l'intégrale sur $k_t$ somme les contributions propagatives et évanescentes. La section~\ref{subsec:Yfs_numerique} résume la construction effective des transformées de Hankel, des quadratures et des contrôles numériques ; leur dérivation est détaillée en sections~\ref{annex:hankel} et~\ref{annex:quadratures}.
 
-\subsection{Singularité et régularisation}
+\subsection{Singularités et statut de la troncature numérique}
 
 Le noyau spatial tangentiel est hyper singulier lorsque $\vec r\to\vec r'$, avec un comportement dominant en $1/R^3$. Sa représentation spectrale ne doit donc pas être interprétée comme une intégrale absolument convergente du noyau pris isolément. Pour $k_t\to\infty$, on a $k_z\simeq-ik_t$ et
 \begin{equation}
@@ -1392,7 +1392,16 @@ Le noyau spatial tangentiel est hyper singulier lorsque $\vec r\to\vec r'$, avec
 \end{equation}
 Avec la mesure $k_t\,dk_t$, le terme dominant de l'intégrande croît comme $k_t^2$. Si les transformées modales étaient remplacées par des constantes, la contribution tronquée correspondante croîtrait comme $O(K^3)$. Ces estimations concernent le noyau non contracté ; elles ne démontrent ni la convergence ni la divergence de l'intégrale projetée sur les modes.
 
-La convergence doit être établie pour le noyau contracté $\mathcal K_{pq}$, après transformées modales et moyenne azimutale. Elle ne découle pas de la seule discontinuité du profil au bord, ni du produit de décroissances estimées séparément pour chaque transformée. Il faut établir la décroissance de $\mathcal K_{pq}$ et estimer explicitement le reste au-delà de la troncature.
+Pour les profils modaux exacts utilisés ici, on peut établir la décroissance du noyau contracté. Les conditions de coupure imposent $f_\varphi(b)=0$ : le champ au bord est donc purement radial, et même nul pour les modes TE$_{0p}$. Aux points de phase stationnaire du bord, le terme dominant de $\widetilde{\vec E}$ est parallèle à $\hat{\vec k}_t$, tandis que $\hat{\vec p}_t=\hat z\times\hat{\vec k}_t$ lui est perpendiculaire. Il vient
+\begin{equation}
+\widetilde{\vec E}=O(k_t^{-3/2}),
+\qquad
+\hat{\vec p}_t\cdot\widetilde{\vec E}=O(k_t^{-5/2}),
+\qquad
+\mathcal K_{pq}=O(k_t^{-3}).
+\label{eq:Kpq_asymptotique_modes}
+\end{equation}
+Les deux contributions à $\mathcal K_{pq}$ sont ainsi en $O(k_t^{-3})$, y compris le terme en $k_t^2$ apparemment dominant. L'intégrale évanescente contractée converge donc \emph{absolument}, avec une queue en $O(k_{t,\max}^{-2})$, soit $O(e^{-2u_{\max}})$. Cette propriété est spécifique aux modes considérés : un champ d'ouverture arbitraire présentant une composante azimutale non nulle au bord peut avoir un comportement moins favorable.
 
 \paragraph{Limite sur le plan source et partie finie.} Comme détaillé en section~\ref{annex:factorisation_remarques}, les échanges d'intégrales sont d'abord effectués pour $z-z'=\varepsilon>0$. La formule spectrale sur le plan source est ensuite entendue comme la limite $\varepsilon\downarrow0$ de \eqref{eq:annex_Yfs_epsilon}, au sens des distributions ou d'une partie finie. Si cette limite est identifiée à la partie finie de Hadamard de l'intégrale spatiale, la formule non soustraite représente l'opérateur complet et aucune contribution singulière supplémentaire n'est ajoutée. Cette identification générale nécessite une démonstration spécifique ; elle ne résulte pas du seul échange formel des intégrales.
 
@@ -1405,7 +1414,7 @@ Y^{fs}_{pq}
 \end{equation}
 où le premier terme est la contribution statique évaluée en partie finie et le second est l'intégrale spectrale régularisée. Chaque contribution n'est ajoutée qu'une fois.
 
-\paragraph{Procédure numérique et domaine de validation.} La version actuelle de \texttt{src/\allowbreak free\_space.py} évalue directement une quadrature spectrale tronquée. Elle additionne \texttt{propagative()} et \texttt{evanescent(umax)}, sans soustraction asymptotique, terme statique explicite ou estimation du reste. La convergence est contrôlée numériquement en augmentant $N_r$, $N_\psi$, $N_\alpha$, $N_u$ et $u_{\max}$. La partie propagative fournit $\mathrm{Re}(\mathbf Y^{fs})$ et est validée indépendamment par le champ lointain. Le contrôle $\mathrm{Re}(\mathbf Y^{fs})=\mathbf G^{ff}$ ne valide pas, à lui seul, la partie imaginaire réactive, qui nécessite sa propre étude de convergence.
+\paragraph{Procédure numérique et domaine de validation.} La méthode \texttt{matrix()} de \texttt{src/\allowbreak free\_space.py} additionne toujours \texttt{propagative()} et \texttt{evanescent(umax)}, sans ajouter automatiquement de queue asymptotique. Le module \texttt{src/\allowbreak spectral\_\allowbreak validation.py} sépare le raffinement à $u_{\max}$ fixé et l'étude de troncature par panels en $x=k_tb$, avec des gardes \texttt{max\_nr} et \texttt{max\_evaluations}. Son estimateur de queue repose sur \eqref{eq:Kpq_asymptotique_modes}, mais reste heuristique tant que l'enveloppe n'a pas été vérifiée sur toute la queue. La convergence absolue du noyau exact ne certifie donc pas, à elle seule, les quadratures discrètes : $N_r$, $N_u$ et les panels doivent être raffinés conjointement. Enfin, $\mathrm{Re}(\mathbf Y^{fs})=\mathbf G^{ff}$ contrôle la partie propagative avec des transformées de Hankel partagées ; il ne valide ni leur normalisation commune ni la partie imaginaire réactive.
 
 Cette précaution vaut pour tous les couples de modes. Les modes diagonaux et croisés ont le même support $S_a$ : le point $\vec r=\vec r'$ appartient donc au domaine d'intégration même lorsque $p\neq q$. L'orthogonalité modale ne supprime pas cette diagonale spatiale, et un terme hors diagonale ne peut pas être déclaré régulier du seul fait que $p\neq q$.
 
@@ -1488,7 +1497,7 @@ Pour la partie évanescente, $k_t=k_0\cosh u$ et $k_z=-ik_0\sinh u$, donc $k_t\,
 \mathcal K(k_0\cosh u)\,du .
 \label{eq:Yfs_evan_u}
 \end{equation}
-La quadrature utilise $N_u=400$ points et $u_{\max}=4$ dans l'exemple. Sa convergence numérique est contrôlée en augmentant $u_{\max}$. La version actuelle du code ne contient pas de soustraction asymptotique : la troncature en $u_{\max}$ est le seul mécanisme de limitation spectrale implémenté.
+La quadrature de production utilise $N_u=400$ points et $u_{\max}=4$ dans l'exemple. Les paramètres \texttt{chunk\_\allowbreak size} et \texttt{radial\_\allowbreak chunk\_\allowbreak size} bornent la mémoire des évaluations, sans changer la formule. Le script \texttt{src/\allowbreak spectral\_\allowbreak convergence.py} sépare le raffinement à $u_{\max}$ fixé et l'étude de troncature par panels ; augmenter seulement $u_{\max}$ à grilles figées n'est pas un critère de convergence. L'estimateur de queue du module \texttt{src/\allowbreak spectral\_\allowbreak validation.py} n'est pas ajouté automatiquement à \texttt{matrix()}.
 
 \subsubsection{Assemblage, coût et contrôles}
 
@@ -1591,7 +1600,7 @@ Total    & & $0{,}0559$ & $0{,}1020$\\
 \end{tabular}
 \end{table}
 
-La matrice $\mathrm{Re}(\mathbf Y^{fs})$ est symétrique et définie positive ; sa plus petite valeur propre vaut $2.19\times10^{-3}$ S. La comparaison avec la conductance de champ lointain \eqref{eq:Gff} donne un écart maximal de $2.9\times10^{-17}$ S, soit la précision machine. La symétrie est vérifiée à $1.4\times10^{-19}$ S. La convergence numérique observée est atteinte dès $N_\psi=32$, $N_\alpha=120$, $N_r=400$ et $u_{\max}=4$ : les éléments réels sont stables sur six chiffres significatifs et les éléments imaginaires à mieux que $3\times10^{-4}$ mS lorsqu'on double ces paramètres.
+La matrice $\mathrm{Re}(\mathbf Y^{fs})$ est symétrique et définie positive ; sa plus petite valeur propre vaut $2.19\times10^{-3}$ S. La comparaison avec la conductance de champ lointain \eqref{eq:Gff} donne un écart maximal de $2.9\times10^{-17}$ S, soit la précision machine. La symétrie est vérifiée à $1.4\times10^{-19}$ S. Le raffinement à $u_{\max}$ fixé et l'étude de troncature sont traités séparément par \texttt{src/\allowbreak spectral\_\allowbreak convergence.py} ; une augmentation de $u_{\max}$ à grilles figées n'est pas un critère de convergence.
 
 Le rapport $\mathrm{Re}(Y^{fs}_{qq})/Y_q$ est voisin de l'unité : il vaut $1{,}006$ pour TE$_{11}$, $1{,}000$ pour TE$_{12}$, $1{,}018$ pour TM$_{11}$ et $1{,}047$ pour TM$_{12}$. L'admittance de rayonnement de l'ouverture est donc très proche de l'admittance modale du guide, ce qui traduit un bon accord de l'ouverture avec le demi-espace. L'écart à l'unité mesure le désaccord réactif et résistif ; il est cohérent avec le très faible coefficient de réflexion du cornet calculé en section~\ref{sec:exemple_numerique}. Ce rapport dépend de la forme du champ et de la fréquence : il s'écarte de $1$ lorsque l'ouverture est surdimensionnée ou lorsque le mode est proche de la coupure. Le contrôle décisif reste l'égalité avec $G^{ff}_{qq}$, vérifiée à la précision machine.
 
@@ -4296,7 +4305,23 @@ puis, aux nœuds de Gauss--Legendre $(u_j,w_j^{(u)})$,
 \qquad u_j\in[0,u_{\max}],
 \label{eq:annex_Yfs_evan_discrete}
 \end{equation}
-qui est littéralement le calcul de \texttt{evanescent()}. Cette contribution porte la partie imaginaire de $\mathbf Y^{fs}$, donc la susceptance de l'ouverture. La convergence numérique de la troncature est contrôlée en augmentant $u_{\max}$. Dans la version actuelle de \texttt{src/\allowbreak free\_space.py}, la troncature en $u_{\max}$ est le seul mécanisme de limitation spectrale implémenté : aucune soustraction asymptotique ou contribution statique supplémentaire n'est ajoutée.
+qui est le calcul de \texttt{evanescent()}, désormais groupé par \texttt{chunk\_\allowbreak size} et \texttt{radial\_\allowbreak chunk\_\allowbreak size}. Cette contribution porte la partie imaginaire de $\mathbf Y^{fs}$, donc la susceptance de l'ouverture.
+
+Pour la validation, \texttt{src/\allowbreak spectral\_\allowbreak validation.py} propose une quadrature panelisée en $x=k_tb$ et un estimateur de queue fondé sur \eqref{eq:Kpq_asymptotique_modes}. Si $\mathcal K(k_t)\simeq C k_t^{-3}$, la queue dominante au-delà de $K=k_0\cosh U$ est estimée par
+\begin{equation}
+R(K)\simeq\frac{iC}{4\pi\omega\mu_0K^2}.
+\label{eq:annex_queue_dominante}
+\end{equation}
+Une enveloppe conditionnelle est également calculée :
+\begin{equation}
+|R(U)|\lesssim
+\frac{C_{\mathrm{env}}}{2\pi\omega\mu_0k_0^2}
+\left(1-\tanh U\right),
+\qquad
+C_{\mathrm{env}}=\max_{\text{fenêtre}}k_t^3|\mathcal K(k_t)|.
+\label{eq:annex_borne_queue}
+\end{equation}
+Cette enveloppe ne constitue une borne que si elle reste valable sur toute la queue, ce qui doit être vérifié indépendamment. Les indicateurs \texttt{relative\_\allowbreak spread} et \texttt{relative\_\allowbreak standard\_\allowbreak error} mesurent la dispersion du coefficient dans la fenêtre, sans constituer des bornes d'erreur. Ni \eqref{eq:annex_queue_dominante} ni \eqref{eq:annex_borne_queue} n'est ajoutée automatiquement à \texttt{matrix()} ; les gardes \texttt{max\_nr} et \texttt{max\_evaluations} bornent le coût des études.
 
 \subsection{Assemblage et contrôles}
 \label{annex:assemblage_controles}
@@ -4314,7 +4339,7 @@ La chaîne numérique complète est la suivante :
 avec \texttt{matrix()}.
 \end{enumerate}
 
-Les méthodes \texttt{checks()} et \texttt{far\_field\_conductance()} contrôlent la symétrie complexe $\mathbf Y^{fs}=(\mathbf Y^{fs})^{\top}$, le caractère semi-défini positif de $\operatorname{Re}\mathbf Y^{fs}$ et l'égalité de cette conductance avec celle obtenue par intégration du champ lointain. La convergence numérique est vérifiée séparément en augmentant $N_r$, $N_\psi$, $N_\alpha$, $N_u$ et $u_{\max}$. Ces contrôles permettent de distinguer une erreur de transformée, de quadrature ou de troncature sans modifier les conventions de signe établies dans cette annexe.
+Les méthodes \texttt{checks()} et \texttt{far\_field\_conductance()} contrôlent la symétrie complexe $\mathbf Y^{fs}=(\mathbf Y^{fs})^{\top}$, le caractère semi-défini positif de $\operatorname{Re}\mathbf Y^{fs}$ et l'égalité de cette conductance avec celle obtenue par intégration du champ lointain. Le raffinement à $u_{\max}$ fixé et l'étude de troncature sont distingués dans \texttt{src/\allowbreak spectral\_\allowbreak validation.py}. Le contrôle par champ lointain partage les transformées de Hankel avec \texttt{kernel\_average()} : il ne valide pas leur normalisation commune. Ces contrôles permettent de distinguer une erreur de transformée, de quadrature ou de troncature sans modifier les conventions de signe établies dans cette annexe.
 
 \begin{thebibliography}{9}
 

@@ -9,7 +9,7 @@ from __future__ import annotations
 from functools import lru_cache
 
 import numpy as np
-from numpy.polynomial.legendre import leggauss
+from scipy.special import roots_legendre
 
 c = 299792458.0
 mu0 = 4.0 * np.pi * 1e-7
@@ -20,7 +20,7 @@ eta0 = np.sqrt(mu0 / eps0)
 @lru_cache(maxsize=None)
 def _nodes_on_unit_interval(n: int):
     """Noeuds et poids de Gauss--Legendre sur [0, 1]."""
-    x, w = leggauss(int(n))
+    x, w = roots_legendre(int(n))
     return 0.5 * (x + 1.0), 0.5 * w
 
 
