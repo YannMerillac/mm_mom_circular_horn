@@ -49,3 +49,16 @@ les valeurs du rapport et plusieurs contrôles : symétrie, passivité,
 égalité \(\mathrm{Re}(\mathbf Y^{fs})=\mathbf G^{far}\), bilan de puissance,
 égalité des deux formules de réflexion au col, puissance intégrée depuis le
 champ lointain.
+
+## Tests de la cascade intérieure
+
+Depuis la racine du dépôt :
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+Ces tests vérifient la phase totale \(e^{-i\beta L}\) et l'absence de réflexion
+dans un guide uniforme, l'effet de la longueur pour \(N_s=1\), la conservation
+de puissance dans un cas non uniforme propagatif et la réciprocité en présence
+de modes évanescents.

@@ -67,6 +67,14 @@ def interior_s_matrix(
 ):
     """Matrice S du cornet entre le col (port 1) et l'ouverture (port 2).
 
+    Dans la coordonnée locale ``z`` du code, les jonctions sont placées en
+    ``z_j = j * dz`` pour ``j = 0, ..., nsec - 1``. Le tronçon entre
+    ``z_{j-1}`` et ``z_j`` a le rayon ``r_j`` et la longueur ``dz``. Une
+    dernière propagation dans le tronçon de rayon ``b`` amène le port 2 de la
+    dernière jonction au plan d'ouverture ``z = length``. La cascade contient
+    donc ``nsec`` jonctions et ``nsec`` propagations, pour une longueur totale
+    ``length``.
+
     Returns
     -------
     S_in, modes_in, modes_out
@@ -96,6 +104,12 @@ def interior_s_matrix(
                 f"  jonction {i:2d}/{nsec} : "
                 f"r = {radii[i - 1] * 1e3:5.2f} -> {radii[i] * 1e3:5.2f} mm"
             )
+
+    # Dernière section droite : de la dernière jonction au plan d'ouverture.
+    # Sans elle, la cascade ne propage que sur (nsec - 1) * dz.
+    beta = np.array([m.beta for m in stations[-1]])
+    W = np.diag(np.exp(-1j * beta * dz))
+    S_total = propagate_right(S_total, W)
 
     return S_total, stations[0], stations[-1]
 

@@ -1605,21 +1605,24 @@ Le système \eqref{eq:systeme_matriciel} fait intervenir deux quantités propres
 \subsection{Matrice S intérieure}
 \label{subsec:S_in}
 
-L'intérieur du cornet est un réseau à deux ports : le port 1 est le col, de rayon $a$, et le port 2 est l'ouverture, de rayon $b$. Le profil $r_h(z)$ est approché par une succession de $N_s$ tronçons cylindriques de rayons $r_0=a<r_1<\cdots<r_{N_s}=b$ et de longueurs $l_1,\dots,l_{N_s}$ (figure \ref{fig:horn_baffle}). Chaque jonction entre les tronçons $j-1$ et $j$ est une discontinuité de rayon, traitée par la matrice S du chapitre 2. La propagation dans le tronçon $j$ est décrite par la matrice diagonale
+L'intérieur du cornet est un réseau à deux ports : le port 1 est le col, de rayon $a$, et le port 2 est l'ouverture, de rayon $b$. Dans cette sous-section, $z$ désigne la coordonnée locale utilisée par le code, nulle au col et égale à $L$ à l'ouverture ; la coordonnée de la figure~\ref{fig:horn_baffle} se retrouve par $z_{\mathrm{phys}}=z-L$. Le profil est approché par $N_s$ tronçons cylindriques de longueurs $l_1,\dots,l_{N_s}$, avec $\sum_j l_j=L$. Les stations $z_j=\sum_{k=1}^{j}l_k$, pour $j=0,\dots,N_s$, vérifient $z_0=0$ et $z_{N_s}=L$, et on note $r_j=r_h(z_j)$, avec $r_0=a$ et $r_{N_s}=b$.
+
+La jonction $\mathbf J_j$, placée en $z_j$ pour $j=0,\dots,N_s-1$, raccorde le rayon $r_j$ au rayon $r_{j+1}$. Le tronçon $j$, compris entre $z_{j-1}$ et $z_j$, a donc le rayon $r_j$ et la longueur $l_j=z_j-z_{j-1}$ : le rayon d'un tronçon est celui de son extrémité droite. La propagation dans le tronçon $j$ est décrite par la matrice diagonale
 \begin{equation}
 \mathbf W_j=\mathrm{diag}\left(e^{-i\beta_q^{(j)}l_j}\right),
 \label{eq:W_j}
 \end{equation}
 où $\beta_q^{(j)}$ est la constante de propagation du mode $q$ dans ce tronçon.
 
-La matrice S globale de l'intérieur s'obtient en chaînant les matrices des jonctions et les phases de propagation \eqref{eq:W_j} par le produit de Redheffer du chapitre 3 :
+La matrice S globale de l'intérieur s'obtient en chaînant, dans l'ordre des $z$ croissants, les jonctions et les sections de propagation par le produit de Redheffer du chapitre 3 :
 \begin{equation}
 \mathbf S_{in}
 =
-\mathbf S^{(1)}\star\mathbf S^{(2)}\star\cdots\star\mathbf S^{(N_s-1)},
+\mathbf J_0\star\mathbf P_1\star\mathbf J_1\star\mathbf P_2
+\star\cdots\star\mathbf J_{N_s-1}\star\mathbf P_{N_s},
 \label{eq:S_in_cascade}
 \end{equation}
-où $\mathbf S^{(j)}$ est la matrice S de la jonction entre les tronçons $j$ et $j+1$, les phases de propagation étant incorporées conformément à la section 3.2. On note
+où $\mathbf J_j$ est la matrice S de la jonction en $z_j$ et $\mathbf P_j$ la matrice de propagation associée à \eqref{eq:W_j}, avec des blocs nuls sur la diagonale et des blocs $\mathbf W_j$ hors diagonale. La cascade contient ainsi $N_s$ jonctions et $N_s$ propagations, pour une longueur totale $L$. Pour $N_s=1$, elle se réduit à $\mathbf J_0\star\mathbf P_1$ : la longueur $L$ intervient bien dans la phase de transmission. On note
 \begin{equation}
 \begin{bmatrix}\mathbf a^{-}\\ \mathbf c^{+}\end{bmatrix}
 =
@@ -1637,7 +1640,7 @@ avec $\mathbf a^{\pm}\in\mathbb C^{N_1}$ les ondes au col et $\mathbf c^{\pm}\in
 \mathbf S_{in,21}\in\mathbb C^{N_a\times N_1},\qquad
 \mathbf S_{in,22}\in\mathbb C^{N_a\times N_a}.
 \]
-Le nombre de modes retenus dans chaque tronçon est choisi en fonction du rayon local et d'un critère de coupure ; les modes évanescents sont conservés, car ils portent la partie réactive du champ au voisinage des discontinuités.
+Dans l'implémentation actuelle, le même nombre $N_{\mathrm{TE}}+N_{\mathrm{TM}}$ de modes est retenu dans tous les tronçons, indépendamment du rayon local. Les modes évanescents sont conservés, car ils portent la partie réactive du champ au voisinage des discontinuités.
 
 Le cornet, l'ouverture et le baffle étant de révolution, $\mathbf S_{in}$ est diagonale par blocs en ordre azimutal $n$. La construction \eqref{eq:S_in_cascade} est répétée séparément pour chaque bloc $n$, avec les modes TE et TM de cet ordre. Pour une excitation par le mode TE$_{11}$, seul le bloc $n=1$ est excité ; les autres blocs peuvent être ignorés dans la résolution, mais ils restent nécessaires pour une excitation multimode ou pour vérifier la réciprocité de l'ensemble des blocs.
 
