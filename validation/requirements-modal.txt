@@ -1,0 +1,6 @@
+# Uniquement pour la référence modale et les post-traitements.
+# openEMS et CSXCAD sont compilés séparément dans le Dockerfile :
+# ne pas installer le placeholder PyPI nommé « openEMS ».
+numpy
+scipy
+matplotlib

@@ -1,0 +1,23 @@
+services:
+  validation:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: horn-validation:local
+    working_dir: /workspace
+    command: ["python", "validation/run_benchmark.py"]
+    init: true
+    mem_limit: 4g
+    cpus: 2
+    environment:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "2"
+      VALIDATION_OUTPUT: /workspace/validation/output
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      # Code du projet en lecture seule ; résultats dans un volume dédié.
+      - ..:/workspace:ro
+      - validation-output:/workspace/validation/output
+
+volumes:
+  validation-output:
