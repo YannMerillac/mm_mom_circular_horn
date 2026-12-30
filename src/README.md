@@ -82,3 +82,12 @@ estimateur de queue fondé sur \(\mathcal K(k_t)=O(k_t^{-3})\). Cet estimateur e
 heuristique et n'est **pas** ajouté automatiquement à `FreeSpaceAdmittance.matrix()`.
 Il doit être confronté à des raffinements indépendants ; les gardes `max_nr` et
 `max_evaluations` empêchent les études accidentellement trop lourdes.
+
+## Puissances et rendements
+
+`HornSolution` distingue `P_acc = P_inc - P_ref`, `eta_radiation = P_rad/P_acc`,
+`eta_mismatch = P_acc/P_inc` et `eta_total = P_rad/P_inc`. La propriété
+historique `eta_rad` est conservée comme alias de `eta_total`. La surface
+équivalente de l'exemple est calculée à partir de la directivité, conformément
+à la convention du rapport. Les tests de `tests/test_definitions.py` couvrent
+ces définitions, les coupures, le profil et le découplage TE/TM à l'ordre zéro.

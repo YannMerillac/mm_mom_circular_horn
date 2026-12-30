@@ -17,6 +17,7 @@ from .horn import (
     horn_radius,
     interior_s_matrix,
     mode_names,
+    power_efficiencies,
     reflection_matrices,
     solve_horn,
 )
@@ -48,6 +49,7 @@ __all__ = [
     "FreeSpaceAdmittance",
     "mode_names", "build_modes", "horn_radius",
     "interior_s_matrix", "HornSolution", "solve_horn", "reflection_matrices",
+    "power_efficiencies",
     "far_field_vector", "directivity", "far_field_power",
     "pattern_cuts", "half_power_beamwidth",
     "scaled_radial_resolution", "evanescent_panelled", "evanescent_study",

@@ -51,7 +51,10 @@ def build_modes(
 
 
 def horn_radius(z, a: float, b: float, length: float):
-    """Profil intérieur du cornet : ``r(z) = a + (b-a) (z/L)^1.5``."""
+    """Profil dans la coordonnée locale ``z`` : col en 0, ouverture en ``L``.
+
+    La coordonnée physique du rapport est obtenue par ``z_phys = z - L``.
+    """
     return a + (b - a) * (np.asarray(z, dtype=float) / length) ** 1.5
 
 
@@ -114,6 +117,32 @@ def interior_s_matrix(
     return S_total, stations[0], stations[-1]
 
 
+def power_efficiencies(P_inc: float, P_ref: float, P_rad: float) -> dict[str, float]:
+    """Puissance acceptée et rendements associés.
+
+    ``eta_radiation`` vaut ``P_rad / P_acc`` et mesure les pertes internes,
+    ``eta_mismatch`` vaut ``P_acc / P_inc`` et mesure la désadaptation, et
+    ``eta_total`` vaut ``P_rad / P_inc``. Leur produit vérifie
+    ``eta_radiation * eta_mismatch == eta_total``.
+    """
+    values = np.array([P_inc, P_ref, P_rad], dtype=float)
+    if not np.all(np.isfinite(values)):
+        raise ValueError("les puissances doivent être finies")
+    if P_inc <= 0.0:
+        raise ValueError("P_inc doit être strictement positif")
+    if P_ref < 0.0 or P_rad < 0.0:
+        raise ValueError("P_ref et P_rad doivent être positifs ou nuls")
+    P_acc = P_inc - P_ref
+    if P_acc <= 0.0:
+        raise ValueError("P_acc = P_inc - P_ref doit être strictement positif")
+    return {
+        "P_acc": float(P_acc),
+        "eta_radiation": float(P_rad / P_acc),
+        "eta_mismatch": float(P_acc / P_inc),
+        "eta_total": float(P_rad / P_inc),
+    }
+
+
 @dataclass
 class HornSolution:
     """Résultat complet d'une résolution du cornet à une fréquence."""
@@ -147,9 +176,29 @@ class HornSolution:
         return complex(self.a_minus[0] / self.a_plus[0])
 
     @property
+    def P_acc(self) -> float:
+        """Puissance acceptée ``P_inc - P_ref``."""
+        return self.P_inc - self.P_ref
+
+    @property
+    def eta_radiation(self) -> float:
+        """Rendement de rayonnement ``P_rad / P_acc``."""
+        return power_efficiencies(self.P_inc, self.P_ref, self.P_rad)["eta_radiation"]
+
+    @property
+    def eta_mismatch(self) -> float:
+        """Efficacité de désadaptation ``P_acc / P_inc``."""
+        return power_efficiencies(self.P_inc, self.P_ref, self.P_rad)["eta_mismatch"]
+
+    @property
+    def eta_total(self) -> float:
+        """Rendement total ``P_rad / P_inc``."""
+        return power_efficiencies(self.P_inc, self.P_ref, self.P_rad)["eta_total"]
+
+    @property
     def eta_rad(self) -> float:
-        """Rendement de rayonnement ``P_rad / P_inc``."""
-        return self.P_rad / self.P_inc
+        """Alias historique de :attr:`eta_total`."""
+        return self.eta_total
 
     @property
     def power_error(self) -> float:

@@ -1,4 +1,4 @@
-"""Champ lointain, directivité et diagrammes (section 4.8 du rapport).
+"""Champ lointain, directivité et diagrammes (section 4.7 du rapport).
 
 Le vecteur de rayonnement est réduit aux mêmes transformées de Hankel que
 la matrice d'admittance.  Pour chaque direction ``(theta, phi)`` du

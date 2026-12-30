@@ -3,7 +3,7 @@
 Exécution :
     python -m src.example_30ghz
 
-Ce script reproduit les tableaux et les valeurs de la section 4.9 du rapport.
+Ce script reproduit les tableaux et les valeurs de la section 4.8 du rapport.
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ LENGTH = 50.0e-3
 
 
 def demo_yfs() -> None:
-    """Tableau 4 modes et contrôles de Y_fs à 30 GHz (section 4.5.4)."""
+    """Tableau 4 modes et contrôles de Y_fs à 30 GHz (sections 4.5 et 4.8)."""
     print("=" * 72)
     print("Y_fs de l'ouverture circulaire b = 15 mm à 30 GHz (4 modes, n = 1)")
     print("=" * 72)
@@ -70,7 +70,7 @@ def demo_yfs() -> None:
 
 
 def demo_horn() -> None:
-    """Cornet complet à 30 GHz : 48 sections et 12 modes (section 4.9)."""
+    """Cornet complet à 30 GHz : 48 sections et 12 modes (section 4.8)."""
     print("\n" + "=" * 72)
     print("Cornet 30 GHz : a = 4.2 mm, b = 15 mm, L = 50 mm, "
           "48 sections, 12 modes")
@@ -93,7 +93,10 @@ def demo_horn() -> None:
     print(f"P_inc = {sol.P_inc:.6e} W")
     print(f"P_ref = {sol.P_ref:.6e} W")
     print(f"P_rad = {sol.P_rad:.6e} W")
-    print(f"eta_rad = {sol.eta_rad:.6f}")
+    print(f"P_acc = {sol.P_acc:.6e} W")
+    print(f"eta_r = {sol.eta_radiation:.6f}")
+    print(f"eta_m = {sol.eta_mismatch:.6f}")
+    print(f"eta_tot = {sol.eta_total:.6f}")
     print(f"défaut de bilan = {sol.power_error:.3e}")
 
     print("\nChamp d'ouverture V :")
@@ -104,6 +107,7 @@ def demo_horn() -> None:
     k0 = sol.fs.k0
     lam0 = 2.0 * np.pi / k0
     Dmax = float(directivity(sol, [0.0], [0.0])[0, 0])
+    # Convention du rapport : surface équivalente basée sur la directivité.
     eta_ap = lam0**2 * Dmax / (4.0 * np.pi**2 * sol.b**2)
     Aeff = lam0**2 * Dmax / (4.0 * np.pi)
     print(f"\nD_max = {Dmax:.2f} ({10.0 * np.log10(Dmax):.2f} dBi)")
