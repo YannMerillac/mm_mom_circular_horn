@@ -1939,9 +1939,9 @@ Le tableau~\ref{tab:Yfs_bandes} décompose deux de ces termes par bandes spectra
 $\alpha$ (deg) & $k_t/k_0$ & $\mathrm{Re}\,Y^{fs}_{\mathrm{TE}_{11},\mathrm{TE}_{11}}$
 & $\mathrm{Re}\,Y^{fs}_{\mathrm{TE}_{11},\mathrm{TM}_{11}}$\\
 \midrule
-$0$--$15$   & $0$--$0{,}259$ & $1{,}8660$ & $-0{,}2523$\\
-$15$--$30$  & $0{,}259$--$0{,}500$ & $0{,}5760$ & $-0{,}1375$\\
-$30$--$45$  & $0{,}500$--$0{,}707$ & $0{,}0888$ & $0{,}2582$\\
+$0$--$15$   & $0$--$0{,}259$ & $1{,}8592$ & $-0{,}2499$\\
+$15$--$30$  & $0{,}259$--$0{,}500$ & $0{,}5828$ & $-0{,}1397$\\
+$30$--$45$  & $0{,}500$--$0{,}707$ & $0{,}0887$ & $0{,}2580$\\
 $45$--$90$  & $0{,}707$--$1{,}000$ & $0{,}0873$ & $0{,}1592$\\
 \midrule
 Total       & & $2{,}6180$ & $0{,}0276$\\
@@ -1951,17 +1951,17 @@ Total       & & $2{,}6180$ & $0{,}0276$\\
 $u$ & $k_t/k_0$ & $\mathrm{Im}\,Y^{fs}_{\mathrm{TE}_{11},\mathrm{TE}_{11}}$
 & $\mathrm{Im}\,Y^{fs}_{\mathrm{TE}_{11},\mathrm{TM}_{11}}$\\
 \midrule
-$0$--$1$ & $1{,}000$--$1{,}543$ & $0{,}0388$ & $0{,}0717$\\
-$1$--$2$ & $1{,}543$--$3{,}762$ & $0{,}0148$ & $0{,}0262$\\
+$0$--$1$ & $1{,}000$--$1{,}543$ & $0{,}0386$ & $0{,}0713$\\
+$1$--$2$ & $1{,}543$--$3{,}762$ & $0{,}0150$ & $0{,}0265$\\
 $2$--$3$ & $3{,}762$--$10{,}07$ & $0{,}0021$ & $0{,}0037$\\
-$3$--$4$ & $10{,}07$--$27{,}31$ & $0{,}0002$ & $0{,}0004$\\
+$3$--$4$ & $10{,}07$--$27{,}31$ & $0{,}0003$ & $0{,}0005$\\
 \midrule
 Total    & & $0{,}0559$ & $0{,}1020$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-La matrice $\mathrm{Re}(\mathbf Y^{fs})$ est symétrique et définie positive ; sa plus petite valeur propre vaut $2.19\times10^{-3}$ S. La comparaison avec la conductance de champ lointain \eqref{eq:Gff} donne un écart maximal de $2.9\times10^{-17}$ S, soit la précision machine. La symétrie est vérifiée à $1.4\times10^{-19}$ S. Le raffinement à $u_{\max}$ fixé et l'étude de troncature sont traités séparément par \texttt{src/\allowbreak spectral\_\allowbreak convergence.py} ; une augmentation de $u_{\max}$ à grilles figées n'est pas un critère de convergence.
+La matrice $\mathrm{Re}(\mathbf Y^{fs})$ est symétrique et définie positive ; sa plus petite valeur propre vaut $2.19\times10^{-3}$ S. La comparaison avec la conductance de champ lointain \eqref{eq:Gff} donne un écart maximal de $2{,}3\times10^{-17}$ S. La symétrie est nulle à la précision affichée et les sommes des bandes reproduisent les deux contributions à mieux que $10^{-18}$ S. Le raffinement à $u_{\max}$ fixé et l'étude de troncature sont traités séparément par \texttt{src/\allowbreak spectral\_\allowbreak convergence.py} ; une augmentation de $u_{\max}$ à grilles figées n'est pas un critère de convergence.
 
 Le rapport $\mathrm{Re}(Y^{fs}_{qq})/Y_q$ est voisin de l'unité : il vaut $1{,}006$ pour TE$_{11}$, $1{,}000$ pour TE$_{12}$, $1{,}018$ pour TM$_{11}$ et $1{,}047$ pour TM$_{12}$. Il compare uniquement des conductances et peut servir d'indicateur local de l'accord résistif entre l'ouverture et le guide. Il ne contient aucune information sur la susceptance et ne suffit pas à expliquer le coefficient de réflexion, qui dépend du système complexe complet et du champ d'ouverture. Le contrôle de la partie réelle reste l'égalité avec $G^{ff}_{qq}$ ; la partie imaginaire nécessite l'étude de convergence spectrale séparée.
 
@@ -1969,7 +1969,7 @@ Les profils, la normalisation et les harmoniques sont fournis par \texttt{Circul
 
 \subsection{Sélection modale et convergence}
 
-Deux paramètres gouvernent la précision : le nombre $N_s$ de sections et le nombre $N_a$ de modes par section. Le tableau~\ref{tab:conv_sections} montre la convergence en $N_s$ à $N_a=12$ modes. Le coefficient de réflexion se stabilise autour de $-39{,}4$ dB dès $N_s=48$, et la directivité varie de moins de $0{,}02$ dB entre $48$ et $96$ sections. Les premières valeurs, obtenues avec trop peu de sections, surestiment la réflexion et sous-estiment la directivité : la marche d'escalier ne reproduit alors ni la courbure du col ni le front d'onde à l'ouverture.
+Deux paramètres gouvernent la précision : le nombre $N_s$ de sections et le nombre $N_a$ de modes par section. À $N_a=12$, la directivité varie d'environ $0{,}01$ dB entre $48$ et $96$ sections et se stabilise autour de $18{,}10$ dBi. En revanche, la réflexion passe de $-35{,}7$ à $-37{,}2$ dB sur le même intervalle et n'est pas convergée. Les premières valeurs, obtenues avec trop peu de sections, surestiment la réflexion et sous-estiment la directivité : la marche d'escalier ne reproduit alors ni la courbure du col ni le front d'onde à l'ouverture.
 
 \begin{table}[htbp]
 \centering
@@ -1979,19 +1979,19 @@ Deux paramètres gouvernent la précision : le nombre $N_s$ de sections et le no
 \toprule
 $N_s$ & $|\Gamma|$ (dB) & $D_{max}$ (dBi) & $\eta_{tot}$\\
 \midrule
-8  & $-11{,}5$ & 16{,}46 & 0{,}9299\\
-12 & $-25{,}8$ & 17{,}58 & 0{,}9974\\
-18 & $-38{,}2$ & 17{,}90 & 0{,}99985\\
-24 & $-37{,}3$ & 17{,}89 & 0{,}99981\\
-36 & $-39{,}1$ & 17{,}97 & 0{,}99988\\
-48 & $-39{,}4$ & 18{,}01 & 0{,}99989\\
-64 & $-39{,}4$ & 18{,}04 & 0{,}99989\\
-96 & $-39{,}3$ & 18{,}06 & 0{,}99988\\
+8  & $-11{,}5$ & 16{,}50 & 0{,}92859\\
+12 & $-20{,}4$ & 17{,}34 & 0{,}99083\\
+18 & $-30{,}0$ & 17{,}78 & 0{,}99900\\
+24 & $-32{,}4$ & 17{,}96 & 0{,}99943\\
+36 & $-34{,}7$ & 18{,}07 & 0{,}99966\\
+48 & $-35{,}7$ & 18{,}09 & 0{,}99973\\
+64 & $-36{,}5$ & 18{,}10 & 0{,}99977\\
+96 & $-37{,}2$ & 18{,}10 & 0{,}99981\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Le tableau~\ref{tab:conv_modes} donne la convergence en nombre de modes à $N_s=48$ sections. La directivité est stable à $0{,}04$ dB près au-delà de $12$ modes, tandis que $|\Gamma|$ varie encore de plusieurs décibels : les modes évanescents du col, excités par la discontinuité de courbure, apportent une contribution réactive qui converge lentement. La valeur $|\Gamma|\simeq-39{,}4$ dB obtenue à $12$ modes doit donc être considérée comme une estimation à quelques décibels, et non comme une valeur exacte. La valeur convergée, extrapolée à partir des $24$ modes calculés, est de l'ordre de $-38$ dB. Cette sensibilité est une limite de la discrétisation en marches d'escalier, discutée en section~\ref{subsec:limites}.
+Le tableau~\ref{tab:conv_modes} donne la convergence en nombre de modes à $N_s=48$ sections. La directivité varie d'environ $0{,}12$ dB sur toute la plage et de moins de $0{,}03$ dB au-delà de $12$ modes. La réflexion varie encore de plusieurs décibels et reste entre $-41{,}4$ et $-35{,}5$ dB : les modes évanescents du col, excités par la discontinuité de courbure, apportent une contribution réactive qui converge lentement. À $24$ modes, elle vaut $-35{,}5$ dB et continue d'évoluer légèrement ; aucune extrapolation n'est retenue sans calculs supplémentaires. Cette sensibilité est une limite de la discrétisation en marches d'escalier, discutée en section~\ref{subsec:limites}.
 
 \begin{table}[htbp]
 \centering
@@ -2001,14 +2001,14 @@ Le tableau~\ref{tab:conv_modes} donne la convergence en nombre de modes à $N_s=
 \toprule
 $N_a$ & $|\Gamma|$ (dB) & $D_{max}$ (dBi) & $\eta_{tot}$\\
 \midrule
-4  & $-56{,}7$ & 18{,}15 & 0{,}99995\\
-6  & $-42{,}4$ & 18{,}07 & 0{,}99994\\
-8  & $-40{,}7$ & 18{,}04 & 0{,}99993\\
-10 & $-39{,}9$ & 18{,}02 & 0{,}99991\\
-12 & $-39{,}4$ & 18{,}01 & 0{,}99989\\
-16 & $-38{,}8$ & 18{,}00 & 0{,}99987\\
-20 & $-38{,}4$ & 17{,}99 & 0{,}99985\\
-24 & $-38{,}0$ & 17{,}98 & 0{,}99984\\
+4  & $-41{,}4$ & 18{,}18 & 0{,}99993\\
+6  & $-36{,}4$ & 18{,}12 & 0{,}99977\\
+8  & $-35{,}9$ & 18{,}11 & 0{,}99974\\
+10 & $-35{,}8$ & 18{,}10 & 0{,}99974\\
+12 & $-35{,}7$ & 18{,}09 & 0{,}99973\\
+16 & $-35{,}6$ & 18{,}08 & 0{,}99973\\
+20 & $-35{,}6$ & 18{,}07 & 0{,}99972\\
+24 & $-35{,}5$ & 18{,}07 & 0{,}99972\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -2018,10 +2018,10 @@ $N_a$ & $|\Gamma|$ (dB) & $D_{max}$ (dBi) & $\eta_{tot}$\\
 Avec la troncature retenue ($N_s=48$, $N_a=12$), le coefficient de réflexion du mode TE$_{11}$ au col vaut
 \begin{equation}
 \begin{aligned}
-\Gamma&=-9{,}718\times10^{-3}-4{,}474\times10^{-3}\,i,\\
-|\Gamma|&=1{,}070\times10^{-2}\quad(-39{,}41\ \mathrm{dB}),
+\Gamma&=-7{,}268\times10^{-3}+1{,}471\times10^{-2}\,i,\\
+|\Gamma|&=1{,}641\times10^{-2}\quad(-35{,}70\ \mathrm{dB}),
 \qquad
-\arg\Gamma=-155{,}3^\circ.
+\arg\Gamma=116{,}3^\circ.
 \end{aligned}
 \label{eq:Gamma_exemple}
 \end{equation}
@@ -2035,45 +2035,45 @@ Le champ d'ouverture est donné par les coefficients du tableau~\ref{tab:V_sorti
 \toprule
 Mode & $|V_q|$ & $\arg V_q$ (deg) & Mode & $|V_q|$ & $\arg V_q$ (deg)\\
 \midrule
-TE$_{11}$ & 0{,}79495 & $-162{,}82$ & TM$_{11}$ & 0{,}24378 & $85{,}44$\\
-TE$_{12}$ & 0{,}15098 & $-83{,}20$  & TM$_{12}$ & 0{,}06504 & $-135{,}77$\\
-TE$_{13}$ & 0{,}03158 & $52{,}67$   & TM$_{13}$ & 0{,}05150 & $56{,}54$\\
-TE$_{14}$ & 0{,}01756 & $-135{,}49$ & TM$_{14}$ & 0{,}03185 & $-124{,}66$\\
-TE$_{15}$ & 0{,}00872 & $42{,}09$   & TM$_{15}$ & 0{,}02263 & $55{,}00$\\
-TE$_{16}$ & 0{,}00501 & $-140{,}99$ & TM$_{16}$ & 0{,}01691 & $-126{,}80$\\
+TE$_{11}$ & 0{,}79426 & $159{,}35$ & TM$_{11}$ & 0{,}24817 & $56{,}54$\\
+TE$_{12}$ & 0{,}15453 & $-115{,}36$ & TM$_{12}$ & 0{,}07349 & $-136{,}64$\\
+TE$_{13}$ & 0{,}02894 & $43{,}50$ & TM$_{13}$ & 0{,}06057 & $33{,}55$\\
+TE$_{14}$ & 0{,}01529 & $-157{,}74$ & TM$_{14}$ & 0{,}03891 & $-136{,}91$\\
+TE$_{15}$ & 0{,}00787 & $29{,}33$ & TM$_{15}$ & 0{,}03023 & $50{,}30$\\
+TE$_{16}$ & 0{,}00480 & $-144{,}40$ & TM$_{16}$ & 0{,}02530 & $-124{,}08$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Le groupe des modes TE transporte $89{,}6\,\%$ de la puissance rayonnée, le groupe TM $8{,}8\,\%$ et le terme croisé TE-TM $1{,}6\,\%$. La conversion TE$_{11}\to$TM$_{11}$ le long du divergent n'est donc pas négligeable : elle réduit la directivité d'environ $0{,}45$ dB par rapport à un calcul qui omettrait les modes TM co-polarisés. Le bilan de puissance donne
+Le groupe des modes TE transporte $89{,}6\,\%$ de la puissance rayonnée, le groupe TM $9{,}0\,\%$ et le terme croisé TE-TM $1{,}4\,\%$. La conversion TE$_{11}\to$TM$_{11}$ le long du divergent n'est donc pas négligeable : elle réduit la directivité d'environ $0{,}44$ dB par rapport à un calcul qui omettrait les modes TM co-polarisés. Le bilan de puissance donne
 \begin{equation}
 P_{inc}=9{,}5142\times10^{-4}\ \mathrm{W},
 \qquad
-P_{ref}=1{,}0889\times10^{-7}\ \mathrm{W},
+P_{ref}=2{,}5610\times10^{-7}\ \mathrm{W},
 \qquad
-P_{rad}=9{,}5132\times10^{-4}\ \mathrm{W},
+P_{rad}=9{,}5117\times10^{-4}\ \mathrm{W},
 \label{eq:P_exemple}
 \end{equation}
-soit $\eta_{tot}=P_{rad}/P_{inc}=0{,}999886$ et un défaut de bilan
+soit $\eta_{tot}=P_{rad}/P_{inc}=0{,}999731$ et un défaut de bilan
 \begin{equation}
-\epsilon_P=\frac{|P_{inc}-P_{ref}-P_{rad}|}{P_{inc}}=3{,}4\times10^{-16}.
+\epsilon_P=\frac{|P_{inc}-P_{ref}-P_{rad}|}{P_{inc}}=1{,}8\times10^{-15}.
 \label{eq:epsP_exemple}
 \end{equation}
-La quasi-totalité de la puissance incidente est rayonnée ; la faible réflexion est cohérente avec $|\Gamma|^2=1{,}14\times10^{-4}$.
+La quasi-totalité de la puissance incidente est rayonnée ; la réflexion est cohérente avec $|\Gamma|^2=2{,}69\times10^{-4}$.
 
 La directivité maximale, obtenue sur l'axe $\vartheta=0$, vaut
 \begin{equation}
 \begin{aligned}
-D_{max}&=63{,}26\quad(18{,}01\ \mathrm{dBi}),\\
-\eta_{ap}&=\frac{\lambda_0^2D_{max}}{4\pi^2b^2}=0{,}711,
+D_{max}&=64{,}45\quad(18{,}09\ \mathrm{dBi}),\\
+\eta_{ap}&=\frac{\lambda_0^2D_{max}}{4\pi^2b^2}=0{,}7246,
 \qquad
-A_{eff}=A_D=\frac{\lambda_0^2D_{max}}{4\pi}=5{,}03\times10^{-4}\ \mathrm{m^2}.
+A_{eff}=A_D=\frac{\lambda_0^2D_{max}}{4\pi}=5{,}12\times10^{-4}\ \mathrm{m^2}.
 \end{aligned}
 \label{eq:D_exemple}
 \end{equation}
-Le gain réalisé maximal, $G_{\mathrm{real},max}=\eta_{tot}D_{max}$, vaut $18{,}01$ dBi, soit pratiquement la directivité. Sans pertes, $\eta_r=1$ et $G_{max}=D_{max}$ ; le léger écart du gain réalisé provient de $\eta_m=1-|\Gamma|^2$. Le rendement d'ouverture de $0{,}711$ traduit l'apodisation du champ et la phase non uniforme à l'ouverture.
+Le gain réalisé maximal, $G_{\mathrm{real},max}=\eta_{tot}D_{max}$, vaut $18{,}09$ dBi, soit pratiquement la directivité. Sans pertes, $\eta_r=1$ et $G_{max}=D_{max}$ ; le léger écart du gain réalisé provient de $\eta_m=1-|\Gamma|^2$. Le rendement d'ouverture de $0{,}7246$ traduit l'apodisation du champ et la phase non uniforme à l'ouverture.
 
-La figure~\ref{fig:patterns} montre les coupes principales. La largeur à mi-puissance vaut $21{,}2^\circ$ dans le plan E ($\varphi=90^\circ$) et $24{,}9^\circ$ dans le plan H ($\varphi=0^\circ$). Dans le plan E, le premier minimum se situe à $50{,}3^\circ$ ($-29{,}5$ dB) et le premier lobe latéral, à $64{,}4^\circ$, est à $-24{,}8$ dB. Dans le plan H, le diagramme décroît de façon monotone jusqu'au plan de masse et ne présente pas de lobe latéral avant l'incidence rasante. La dissymétrie entre les deux plans provient de la polarisation linéaire de l'ouverture : le champ est nul aux bords $x=\pm b$ et non nul aux bords $y=\pm b$, ce qui donne une illumination plus large dans le plan H.
+La figure~\ref{fig:patterns} montre les coupes principales. La largeur à mi-puissance vaut $20{,}6^\circ$ dans le plan E ($\varphi=90^\circ$) et $24{,}5^\circ$ dans le plan H ($\varphi=0^\circ$). Dans le plan E, le premier minimum se situe à $47{,}4^\circ$ ($-27{,}4$ dB) et le premier lobe latéral, à $61{,}3^\circ$, est à $-22{,}4$ dB. Dans le plan H, le diagramme décroît de façon monotone jusqu'au plan de masse et ne présente pas de lobe latéral avant l'incidence rasante. La dissymétrie entre les deux plans provient de la polarisation linéaire de l'ouverture : le champ est nul aux bords $x=\pm b$ et non nul aux bords $y=\pm b$, ce qui donne une illumination plus large dans le plan H.
 
 \begin{figure}[htbp]
 \centering
@@ -2082,16 +2082,16 @@ La figure~\ref{fig:patterns} montre les coupes principales. La largeur à mi-pui
 \label{fig:patterns}
 \end{figure}
 
-La figure~\ref{fig:aperture} présente l'amplitude et la phase du champ d'ouverture reconstruit. L'amplitude décroît d'environ $6{,}9$ dB du centre au bord $y=\pm b$ dans le plan E, et s'annule aux bords $x=\pm b$. La phase varie d'environ $80^\circ$ entre le centre et le bord, ce qui correspond à la courbure du front d'onde sphérique du cornet et explique une partie du rendement d'ouverture. Le vecteur $\mathbf V$ du tableau~\ref{tab:V_sortie} contient cette information : les modes d'ordre radial élevé, de phase opposée, corrigent la phase au bord.
+La figure~\ref{fig:aperture} présente l'amplitude et la phase relative au centre du champ d'ouverture reconstruit. L'amplitude décroît de $4{,}27$ dB du centre au bord $y=\pm b$ dans le plan E, et s'annule aux bords $x=\pm b$. La phase relative varie de $-78{,}6^\circ$ entre le centre et le bord, soit $78{,}6^\circ$ en valeur absolue, ce qui correspond à la courbure du front d'onde sphérique du cornet et explique une partie du rendement d'ouverture. Le vecteur $\mathbf V$ du tableau~\ref{tab:V_sortie} contient cette information : les modes d'ordre radial élevé, de phase opposée, corrigent la phase au bord.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.9\textwidth]{fig_aperture.pdf}
-\caption{Champ d'ouverture à $30$ GHz : amplitude normalisée $|\vec E_a|$ (gauche) et phase de $E_y$ (droite).}
+\caption{Champ d'ouverture à $30$ GHz : amplitude normalisée $|\vec E_a|$ (gauche) et phase relative de $E_y$ par rapport au centre (droite).}
 \label{fig:aperture}
 \end{figure}
 
-Le balayage en fréquence de $26$ à $40$ GHz est représenté sur la figure~\ref{fig:sweep}. Le coefficient de réflexion reste inférieur à $-31$ dB sur toute la bande et passe par un minimum de $-42{,}3$ dB à $40$ GHz. La directivité croît de $16{,}8$ à $20{,}0$ dBi lorsque la fréquence augmente, car l'ouverture électrique $b/\lambda_0$ augmente ; le rendement d'ouverture décroît corrélativement de $0{,}715$ à $0{,}635$, la phase d'ouverture devenant plus défavorable. Le rendement de rayonnement reste supérieur à $0{,}999$ sur toute la bande.
+Le balayage en fréquence de $26$ à $40$ GHz est représenté sur la figure~\ref{fig:sweep}. Le coefficient de réflexion reste inférieur à $-35$ dB sur toute la bande et passe par un minimum de $-39{,}85$ dB à $38$ GHz. La directivité croît de $16{,}80$ à $19{,}99$ dBi lorsque la fréquence augmente, car l'ouverture électrique $b/\lambda_0$ augmente ; le rendement d'ouverture décroît corrélativement de $0{,}7163$ à $0{,}6315$, la phase d'ouverture devenant plus défavorable. Le rendement total reste supérieur à $0{,}999$ sur toute la bande.
 
 \begin{figure}[htbp]
 \centering
@@ -2104,22 +2104,22 @@ Le balayage en fréquence de $26$ à $40$ GHz est représenté sur la figure~\re
 
 Plusieurs contrôles de cohérence et validations croisées ont été effectués.
 
-\paragraph{Bilan de puissance.} La relation $P_{inc}=P_{ref}+P_{rad}$ est vérifiée à $3{,}4\times10^{-16}$ près, soit la précision machine, sur l'ensemble des cas calculés. Il s'agit d'un contrôle de cohérence conservative entre la cascade, le raccordement et $\mathbf Y^{fs}$, pas d'une validation indépendante de cette dernière.
+\paragraph{Bilan de puissance.} La relation $P_{inc}=P_{ref}+P_{rad}$ est vérifiée à $1{,}8\times10^{-15}$ près dans le cas de référence. Il s'agit d'un contrôle de cohérence conservative entre la cascade, le raccordement et $\mathbf Y^{fs}$, pas d'une validation indépendante de cette dernière.
 
 \paragraph{Champ lointain.} La puissance rayonnée recalculée à partir de la matrice de conductance de champ lointain \eqref{eq:Gff},
 \begin{equation}
 P_{ff}=\frac12\mathbf V^{\dagger}\mathbf G^{ff}\mathbf V,
 \label{eq:Pff_exemple}
 \end{equation}
-coïncide avec $P_{rad}$ à $1{,}8\times10^{-15}$ près. L'intégrale directe du diagramme sur la grille de la figure~\ref{fig:patterns} donne le même résultat à $1{,}7\times10^{-5}$ près ; l'écart est dû à la quadrature uniforme en $\vartheta$ et disparaît avec une quadrature de Gauss--Legendre. Ce contrôle est partiellement indépendant : il ne dépend pas de la quadrature spectrale en $k_t$, mais partage les transformées de Hankel et leur normalisation avec $\mathbf Y^{fs}$.
+coïncide avec $P_{rad}$ à $8{,}4\times10^{-15}$ près en relatif. L'intégrale directe du diagramme par Gauss--Legendre donne le même résultat à $1{,}8\times10^{-14}$ près en relatif. Ce contrôle est partiellement indépendant : il ne dépend pas de la quadrature spectrale en $k_t$, mais partage les transformées de Hankel et leur normalisation avec $\mathbf Y^{fs}$.
 
-\paragraph{Réflexion au col.} Le coefficient $\Gamma$ calculé par la formule directe \eqref{eq:Gamma_in} et par la formule de charge \eqref{eq:Gamma_in_charge}, qui passe par $\mathbf \Gamma_a$ et la matrice $\mathbf S_{in}$, coïncide à $1{,}2\times10^{-16}$ près. Cette égalité est un contrôle de cohérence algébrique entre deux réécritures utilisant les mêmes matrices, pas une validation physique indépendante.
+\paragraph{Réflexion au col.} Le coefficient $\Gamma$ calculé par la formule directe \eqref{eq:Gamma_in} et par la formule de charge \eqref{eq:Gamma_in_charge}, qui passe par $\mathbf \Gamma_a$ et la matrice $\mathbf S_{in}$, coïncide à $3{,}6\times10^{-16}$ près. Cette égalité est un contrôle de cohérence algébrique entre deux réécritures utilisant les mêmes matrices, pas une validation physique indépendante.
 
-\paragraph{Réciprocité et passivité.} La matrice $\mathbf Y_{in}$ est symétrique à $3{,}9\times10^{-17}$ près et $\mathbf Y^{fs}$ à $1{,}4\times10^{-19}$ près. La matrice $\mathrm{Re}(\mathbf Y^{fs})$ est semi-définie positive ; pour le bloc de quatre modes propagatifs du tableau~\ref{tab:Yfs_diag}, sa plus petite valeur propre vaut $2{,}19\times10^{-3}$ S. Pour le jeu complet de $12$ modes, la plus petite valeur propre tombe à $8{,}4\times10^{-12}$ S : les profils fortement évanescents dans le guide ont un recouvrement très faible avec le spectre propagatif de l'espace libre. Cela ne signifie pas que leur champ d'ouverture ne rayonne pas, car sa transformée dans le domaine $k_t<k_0$ reste généralement non nulle. Cette quasi-singularité numérique ne dégrade pas la résolution : la matrice $\mathbf Y_{in}+\mathbf Y^{fs}$ est bien conditionnée, avec un nombre de condition voisin de $70$, car $\mathbf Y_{in}$ apporte la partie réactive des modes évanescents.
+\paragraph{Réciprocité et passivité.} La matrice $\mathbf Y_{in}$ est symétrique à $8{,}3\times10^{-18}$ près et $\mathbf Y^{fs}$ à la précision affichée. La matrice $\mathrm{Re}(\mathbf Y^{fs})$ est semi-définie positive ; pour le bloc de quatre modes propagatifs du tableau~\ref{tab:Yfs_diag}, sa plus petite valeur propre vaut $2{,}19\times10^{-3}$ S. Pour le jeu complet de $12$ modes, la plus petite valeur propre tombe à $8{,}45\times10^{-12}$ S : les profils fortement évanescents dans le guide ont un recouvrement très faible avec le spectre propagatif de l'espace libre. Cela ne signifie pas que leur champ d'ouverture ne rayonne pas, car sa transformée dans le domaine $k_t<k_0$ reste généralement non nulle. Cette quasi-singularité numérique ne dégrade pas la résolution : la matrice $\mathbf Y_{in}+\mathbf Y^{fs}$ est bien conditionnée, avec un nombre de condition voisin de $18{,}3$, car $\mathbf Y_{in}$ apporte la partie réactive des modes évanescents.
 
-\paragraph{Jonction et normalisation.} La matrice de couplage $\mathbf M$ du chapitre 3, avec la normalisation $N_mN_q$ des modes, a été testée sur une jonction dont tous les modes sont propagatifs : la matrice $\mathbf S$ vérifie $\mathbf S^{\dagger}\mathbf Y\mathbf S=\mathbf Y$ à $8{,}7\times10^{-19}$ près et la réciprocité $\mathbf Y_1\mathbf S_{12}=\mathbf S_{21}^{\top}\mathbf Y_2$ à $4{,}3\times10^{-19}$ près. Ce test valide la normalisation et l'assemblage des blocs TE-TM co-polarisés.
+\paragraph{Jonction et normalisation.} La matrice de couplage $\mathbf M$ du chapitre 3, avec la normalisation $N_mN_q$ des modes, a été testée sur des jonctions dont tous les modes sont propagatifs : la matrice $\mathbf S$ vérifie $\mathbf S^{\dagger}\mathbf Y\mathbf S=\mathbf Y$ à $2{,}2\times10^{-18}$ près et la réciprocité $\mathbf Y_1\mathbf S_{12}=\mathbf S_{21}^{\top}\mathbf Y_2$ à $1{,}5\times10^{-18}$ près. Ces tests, reproduits dans \texttt{tests/test\_cascade.py}, valident la normalisation et l'assemblage des blocs TE-TM co-polarisés.
 
-\paragraph{Effet des modes TM.} À nombre de modes TE égal, l'omission des modes TM co-polarisés donne $|\Gamma|=-46{,}4$ dB et $D_{max}=18{,}46$ dBi, contre $-39{,}4$ dB et $18{,}01$ dBi pour le modèle complet à $6$ TE $+$ $6$ TM. L'écart de $0{,}45$ dB sur la directivité et de $7$ dB sur la réflexion montre que les modes TM, bien que minoritaires en puissance, ne peuvent être omis dans une modélisation quantitative.
+\paragraph{Effet des modes TM.} À nombre de modes TE égal, l'omission des modes TM co-polarisés donne $|\Gamma|=-41{,}56$ dB et $D_{max}=18{,}53$ dBi, contre $-35{,}70$ dB et $18{,}09$ dBi pour le modèle complet à $6$ TE $+$ $6$ TM. L'écart de $0{,}44$ dB sur la directivité et de $5{,}86$ dB sur la réflexion montre que les modes TM, bien que minoritaires en puissance, ne peuvent être omis dans une modélisation quantitative.
 
 \subsection{Limites}
 \label{subsec:limites}
@@ -2128,8 +2128,8 @@ Les résultats précédents doivent être lus avec les limitations suivantes.
 
 \begin{itemize}
   \item \textbf{Baffle infini.} Le plan conducteur est supposé infini. Un baffle fini, ou un cornet ouvert sans plan conducteur, produirait des diffractions d'arête et un rayonnement vers l'arrière qui ne sont pas décrits ici. Cette idéalisation est acceptable lorsque le diamètre du plan conducteur est grand devant $\lambda_0$ et que l'on s'intéresse au lobe principal.
-  \item \textbf{Discrétisation en marches d'escalier.} Le profil \eqref{eq:profil_exemple} est approché par $48$ tronçons cylindriques. La courbure infinie au col et la variation de pente à l'ouverture créent des réflexions numériques qui expliquent la dispersion de $|\Gamma|$ avec $N_s$ et $N_a$. La directivité est stable, mais le coefficient de réflexion ne l'est qu'à quelques décibels. Une description par sections coniques, ou un maillage adapté au col, améliorerait ce point.
-  \item \textbf{Troncature modale.} Le calcul retient $12$ modes par section. Les modes d'ordre radial supérieur, évanescents au col, apportent une contribution réactive non négligeable à la réflexion. La convergence de $|\Gamma|$ est lente ; la valeur de $-39{,}4$ dB est une estimation, et la valeur extrapolée est de l'ordre de $-38$ dB.
+  \item \textbf{Discrétisation en marches d'escalier.} Le profil \eqref{eq:profil_exemple} est approché par $48$ tronçons cylindriques. La courbure infinie au col et la variation de pente à l'ouverture créent des réflexions numériques qui expliquent la dispersion de $|\Gamma|$ avec $N_s$ et $N_a$. La directivité se stabilise autour de $18{,}10$ dBi, mais le coefficient de réflexion varie encore de plusieurs décibels et n'est pas convergé. Une description par sections coniques, ou un maillage adapté au col, améliorerait ce point.
+  \item \textbf{Troncature modale.} Le calcul de référence retient $12$ modes par section. Les modes d'ordre radial supérieur, évanescents au col, apportent une contribution réactive non négligeable à la réflexion. À $N_s=48$, la réflexion vaut $-35{,}70$ dB à $12$ modes et $-35{,}53$ dB à $24$ modes : elle continue d'évoluer et aucune extrapolation n'est retenue sans calcul supplémentaire.
   \item \textbf{Conducteurs parfaits.} Les pertes ohmiques dans les parois et le rayonnement par les courants de paroi extérieure sont négligés. Le rendement total calculé, supérieur à $0{,}999$, est donc une borne supérieure.
   \item \textbf{Ordre azimutal et polarisation.} Seul le bloc $n=1$ et une polarisation linéaire sont excités. Les ordres azimutaux supérieurs, qui pourraient être excités par un défaut d'axisymétrie, ne sont pas pris en compte. La composante croisée est nulle dans les plans principaux par symétrie, mais elle n'a pas été évaluée hors de ces plans.
   \item \textbf{Modes évanescents à l'ouverture.} Dans la base retenue, certains profils fortement évanescents ont un très faible recouvrement avec le spectre propagatif, ce qui produit de petites valeurs propres de $\mathrm{Re}(\mathbf Y^{fs})$. Ce n'est pas une conséquence systématique de leur seule présence. Le système reste bien conditionné grâce à $\mathbf Y_{in}$, mais une troncature plus large exige une attention particulière au conditionnement et à la précision de la quadrature.
@@ -2139,7 +2139,7 @@ Les résultats précédents doivent être lus avec les limitations suivantes.
 
 Ce chapitre a relié la description modale de l'intérieur du cornet à une équation intégrale sur l'ouverture. Le système $(\mathbf Y_{in}+\mathbf Y^{fs})\mathbf V=2\mathbf H^{inc}$ fournit le champ d'ouverture, puis la réflexion au col, le bilan de puissance et le champ lointain. La matrice $\mathbf Y^{fs}$ est obtenue par la représentation de Weyl et ramenée à des transformées de Hankel ; les dérivations détaillées sont rassemblées dans l'annexe~\ref{annex:calculs45}.
 
-L'exemple à $30$ GHz illustre le raccordement complet et le rôle non négligeable des modes TM co-polarisés. À la troncature présentée, la directivité est proche de $18$ dBi, tandis que la réflexion reste sensible aux choix de discrétisation et de troncature modale : elle ne doit pas être considérée comme convergée sans l'étude dédiée. Les perspectives sont le baffle fini, les courants de paroi extérieure, les pertes, une description plus régulière du profil et une validation par un code plein ondes.
+L'exemple à $30$ GHz illustre le raccordement complet et le rôle non négligeable des modes TM co-polarisés. À la troncature de référence ($N_s=48$, $N_a=12$), la réflexion vaut $-35{,}70$ dB, la directivité $18{,}09$ dBi et le rendement d'ouverture $0{,}7246$. À $N_s=96$, la directivité reste proche de $18{,}10$ dBi tandis que la réflexion atteint $-37{,}18$ dB : la directivité est stabilisée, mais la réflexion n'est pas convergée. Les perspectives sont le baffle fini, les courants de paroi extérieure, les pertes, une description plus régulière du profil et une validation par un code plein ondes.
 
 \appendix
 

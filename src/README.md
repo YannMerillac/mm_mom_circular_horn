@@ -91,3 +91,17 @@ historique `eta_rad` est conservée comme alias de `eta_total`. La surface
 équivalente de l'exemple est calculée à partir de la directivité, conformément
 à la convention du rapport. Les tests de `tests/test_definitions.py` couvrent
 ces définitions, les coupures, le profil et le découplage TE/TM à l'ordre zéro.
+
+## Régénération des résultats numériques
+
+```bash
+python3 -m src.regenerate_lot5
+```
+
+Le script utilise uniquement le code `src/` actuel et traite les calculs séquentiellement.
+Les étapes `reference`, `convergence`, `yfs`, `sweep` et `figures` peuvent être lancées
+séparément pour limiter le temps de calcul. Les données sont écrites dans
+`/tmp/opencode/lot5_*.npz` et `/tmp/opencode/lot5_*.json`. Les figures
+`rapport/fig_patterns.pdf`, `rapport/fig_aperture.pdf` et `rapport/fig_sweep.pdf`
+sont régénérées après sauvegarde des anciennes versions dans
+`/tmp/opencode/lot5_figures/`. Le fichier `horn_30ghz_results.npz` n'est pas écrasé.
