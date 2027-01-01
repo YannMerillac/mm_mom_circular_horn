@@ -95,7 +95,7 @@ ces définitions, les coupures, le profil et le découplage TE/TM à l'ordre zé
 ## Régénération des résultats numériques
 
 ```bash
-python3 -m src.regenerate_lot5
+python3 -m src.regenerate_figures
 ```
 
 Le script utilise uniquement le code `src/` actuel et traite les calculs séquentiellement.

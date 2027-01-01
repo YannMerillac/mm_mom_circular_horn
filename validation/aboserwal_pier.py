@@ -185,8 +185,8 @@ def run_case(case, nsec=8, nte=3, ntm=3, frequency=FREQUENCY, fs_kwargs=None, ou
                 "src/regenerate_figures.py": _sha256(
                     PROJECT_DIR / "src/regenerate_figures.py"
                 ),
-                "validation_publi/aboserwal_pier.py": _sha256(
-                    PROJECT_DIR / "validation_publi/aboserwal_pier.py"
+                "validation/aboserwal_pier.py": _sha256(
+                    PROJECT_DIR / "validation/aboserwal_pier.py"
                 ),
             },
             "reference": {

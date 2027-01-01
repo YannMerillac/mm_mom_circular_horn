@@ -9,8 +9,8 @@ from unittest import mock
 import numpy as np
 
 from validation.io_utils import write_json
-from validation_publi.aboserwal_pier import FREQUENCY, geometry_cases
-from validation_publi import run_validation as driver
+from validation.aboserwal_pier import FREQUENCY, geometry_cases
+from validation import run_validation as driver
 
 
 def _row(case="aperture_priority", qtag="default", nsec=64, nte=3, ntm=3, d=20.0):

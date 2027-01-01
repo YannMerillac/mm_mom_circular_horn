@@ -42,7 +42,7 @@ L_{\mathrm{phys}}=L_v-\frac{a}{\tan\alpha}.
 Depuis la racine du projet :
 
 ```bash
-python3 validation_publi/run_validation.py
+python3 validation/run_validation.py
 ```
 
 Par défaut, **aucun calcul MOM n’est lancé**. Le script :
@@ -59,14 +59,14 @@ Si le run principal est absent, le script demande explicitement `--run-mom` au l
 ### Recalculer le cas principal
 
 ```bash
-python3 validation_publi/run_validation.py --run-mom
+python3 validation/run_validation.py --run-mom
 ```
 
 ### Recalculer toute la série prédéfinie
 
 ```bash
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 \
-python3 validation_publi/run_validation.py --sweep --run-mom
+python3 validation/run_validation.py --sweep --run-mom
 ```
 
 Cette seconde commande est **nettement plus coûteuse**. Les calculs restent séquentiels et les étiquettes `_qquick`/`_qdefault` empêchent les écrasements entre quadratures. Elle n’est pas nécessaire pour régénérer les figures à partir des runs existants.
@@ -75,13 +75,13 @@ Autres options utiles :
 
 ```bash
 # Un seul cas géométrique
-python3 validation_publi/run_validation.py --case aperture_priority
+python3 validation/run_validation.py --case aperture_priority
 
 # Cas principal avec quadrature réduite, recalcul explicite
-python3 validation_publi/run_validation.py --qtag quick --run-mom
+python3 validation/run_validation.py --qtag quick --run-mom
 
 # Répertoires de sortie personnalisés
-python3 validation_publi/run_validation.py --output /chemin/output --figures /chemin/figures
+python3 validation/run_validation.py --output /chemin/output --figures /chemin/figures
 ```
 
 ## Figures produites
@@ -146,7 +146,7 @@ Ne pas éditer manuellement `report.toc`, `report.aux` ou `report.log` : `latexm
 ## Tests
 
 ```bash
-python3 -m unittest discover -s validation_publi -p 'test_*.py' -v
+python3 -m unittest discover -s tests -v
 python3 -m unittest discover -s validation -p 'test_*.py' -v
 ```
 

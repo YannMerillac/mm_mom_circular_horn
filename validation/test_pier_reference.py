@@ -6,8 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
-from validation_publi.aboserwal_pier import FREQUENCY, geometry_cases
-from validation_publi.pier_reference import (
+from validation.aboserwal_pier import FREQUENCY, geometry_cases
+from validation.pier_reference import (
     aperture_integrals,
     directivity,
     evaluate_case,

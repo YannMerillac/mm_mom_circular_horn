@@ -2189,7 +2189,7 @@ Diamètre d'ouverture (in) & $5{,}36$ & $5{,}171$\\
 La figure~\ref{fig:pier_geometry} représente les deux profils candidats et distingue la longueur physique de la longueur virtuelle.
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.95\textwidth]{../validation_publi/figures/pier_geometry.pdf}
+\includegraphics[width=0.95\textwidth]{../validation/figures/pier_geometry.pdf}
 \caption{Géométries candidates \texttt{aperture\_priority} et \texttt{length\_priority} déduites des dimensions publiées, avec le col physique, l'ouverture et le sommet virtuel.}
 \label{fig:pier_geometry}
 \end{figure}
@@ -2239,14 +2239,14 @@ L'écart de directivité vaut $-0{,}0373$ dB pour AP et $-0{,}0229$ dB pour LP. 
 La figure~\ref{fig:pier_directivity} présente la directivité absolue dans les plans E et H, tandis que la figure~\ref{fig:pier_patterns} montre les diagrammes normalisés et les largeurs à mi-puissance.
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{../validation_publi/figures/pier_directivity.pdf}
+\includegraphics[width=\textwidth]{../validation/figures/pier_directivity.pdf}
 \caption{Directivité absolue dans les plans E et H : résultats de \texttt{src/} contre évaluation indépendante des équations PIER, pour les deux géométries candidates.}
 \label{fig:pier_directivity}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{../validation_publi/figures/pier_patterns.pdf}
+\includegraphics[width=\textwidth]{../validation/figures/pier_patterns.pdf}
 \caption{Diagrammes normalisés dans les plans E et H et largeurs à mi-puissance (HPBW), pour \texttt{src/} et l'évaluation indépendante des équations PIER.}
 \label{fig:pier_patterns}
 \end{figure}
@@ -2276,7 +2276,7 @@ Le coefficient $\Gamma$ n'est pas complètement convergé. Pour LP, avec $N_{\ma
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.95\textwidth]{../validation_publi/figures/pier_convergence.pdf}
+\includegraphics[width=0.95\textwidth]{../validation/figures/pier_convergence.pdf}
 \caption{Convergence de la directivité et dispersion du coefficient de réflexion avec les troncatures. Les valeurs de $\Gamma$ sont présentées à titre indicatif, sans certification de leur convergence.}
 \label{fig:pier_convergence}
 \end{figure}
@@ -2299,11 +2299,11 @@ Les résultats précédents doivent être lus avec les limites suivantes.
 
 Depuis la racine du dépôt, la commande
 \begin{center}
-\texttt{python3 validation\_publi/run\_validation.py}
+\texttt{python3 validation/run\_validation.py}
 \end{center}
 réutilise les runs existants et régénère les comparaisons et les figures. Pour recalculer le cas principal, on utilise
 \begin{center}
-\texttt{python3 validation\_publi/run\_validation.py --run-mom}
+\texttt{python3 validation/run\_validation.py --run-mom}
 \end{center}
 
 \appendix

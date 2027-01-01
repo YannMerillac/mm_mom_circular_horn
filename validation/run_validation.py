@@ -5,8 +5,8 @@ PIER, puis régénère toutes les comparaisons et figures sans lancer de calcul
 pleine onde. ``--run-mom`` recalcule explicitement le cas principal ; associé à
 ``--sweep``, il recalcule séquentiellement toute la série de convergence sans
 mélanger les quadratures. Les figures stables destinées au rapport sont écrites dans
-``validation_publi/figures`` ; les données intermédiaires restent dans
-``validation_publi/output``.
+``validation/figures`` ; les données intermédiaires restent dans
+``validation/output``.
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ if str(PROJECT_DIR) not in sys.path:
 from src.constants import c
 from src.radiation import half_power_beamwidth
 from validation.io_utils import read_json, write_json
-from validation_publi.aboserwal_pier import (
+from validation.aboserwal_pier import (
     DEFAULT_OUTPUT,
     FREQUENCY,
     QUICK_FS_KWARGS,
@@ -38,7 +38,7 @@ from validation_publi.aboserwal_pier import (
     quadrature_tag,
     run_case,
 )
-from validation_publi.pier_reference import evaluate_case
+from validation.pier_reference import evaluate_case
 
 DEFAULT_FIGURES = Path(__file__).resolve().parent / "figures"
 MODAL_COLOR = "#1764ab"

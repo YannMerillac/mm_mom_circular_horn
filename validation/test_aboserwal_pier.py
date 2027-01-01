@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from validation_publi.aboserwal_pier import (
+from validation.aboserwal_pier import (
     DEFAULT_FS_KWARGS,
     FEED_RADIUS,
     INCH,

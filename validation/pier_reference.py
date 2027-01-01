@@ -19,7 +19,7 @@ if str(PROJECT_DIR) not in sys.path:
 
 from src.constants import c, eta0, gauss_legendre
 from validation.io_utils import write_json
-from validation_publi.aboserwal_pier import (
+from validation.aboserwal_pier import (
     DEFAULT_OUTPUT,
     FREQUENCY,
     geometry_cases,
