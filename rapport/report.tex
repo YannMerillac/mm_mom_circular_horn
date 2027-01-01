@@ -167,6 +167,8 @@ GSM & \textit{Generalized Scattering Matrix} : matrice S généralisée\\
 fs & \textit{Free space} : espace libre\\
 ff & \textit{Far field} : champ lointain\\
 XPD & \textit{Cross-polar discrimination} : discrimination de polarisation\\
+HPBW & \textit{Half-Power Beamwidth} : largeur de lobe à mi-puissance\\
+RMSE & \textit{Root-Mean-Square Error} : erreur quadratique moyenne\\
 \end{longtable}
 
 % ==========================================================
@@ -2121,6 +2123,8 @@ coïncide avec $P_{rad}$ à $8{,}4\times10^{-15}$ près en relatif. L'intégrale
 
 \paragraph{Effet des modes TM.} À nombre de modes TE égal, l'omission des modes TM co-polarisés donne $|\Gamma|=-41{,}56$ dB et $D_{max}=18{,}53$ dBi, contre $-35{,}70$ dB et $18{,}09$ dBi pour le modèle complet à $6$ TE $+$ $6$ TM. L'écart de $0{,}44$ dB sur la directivité et de $5{,}86$ dB sur la réflexion montre que les modes TM, bien que minoritaires en puissance, ne peuvent être omis dans une modélisation quantitative.
 
+Une comparaison complémentaire à une référence publiée, distincte des contrôles de cohérence précédents, est présentée au chapitre~\ref{chap:validation_reference}.
+
 \subsection{Limites}
 \label{subsec:limites}
 
@@ -2139,7 +2143,168 @@ Les résultats précédents doivent être lus avec les limitations suivantes.
 
 Ce chapitre a relié la description modale de l'intérieur du cornet à une équation intégrale sur l'ouverture. Le système $(\mathbf Y_{in}+\mathbf Y^{fs})\mathbf V=2\mathbf H^{inc}$ fournit le champ d'ouverture, puis la réflexion au col, le bilan de puissance et le champ lointain. La matrice $\mathbf Y^{fs}$ est obtenue par la représentation de Weyl et ramenée à des transformées de Hankel ; les dérivations détaillées sont rassemblées dans l'annexe~\ref{annex:calculs45}.
 
-L'exemple à $30$ GHz illustre le raccordement complet et le rôle non négligeable des modes TM co-polarisés. À la troncature de référence ($N_s=48$, $N_a=12$), la réflexion vaut $-35{,}70$ dB, la directivité $18{,}09$ dBi et le rendement d'ouverture $0{,}7246$. À $N_s=96$, la directivité reste proche de $18{,}10$ dBi tandis que la réflexion atteint $-37{,}18$ dB : la directivité est stabilisée, mais la réflexion n'est pas convergée. Les perspectives sont le baffle fini, les courants de paroi extérieure, les pertes, une description plus régulière du profil et une validation par un code plein ondes.
+L'exemple à $30$ GHz illustre le raccordement complet et le rôle non négligeable des modes TM co-polarisés. À la troncature de référence ($N_s=48$, $N_a=12$), la réflexion vaut $-35{,}70$ dB, la directivité $18{,}09$ dBi et le rendement d'ouverture $0{,}7246$. À $N_s=96$, la directivité reste proche de $18{,}10$ dBi tandis que la réflexion atteint $-37{,}18$ dB : la directivité est stabilisée, mais la réflexion n'est pas convergée.
+
+% ==========================================================
+\chapter{Validation contre une référence publiée}
+\label{chap:validation_reference}
+% ==========================================================
+
+\section{Géométrie de départ et protocole}
+\label{sec:pier_protocole}
+
+Le cas considéré est celui de N.~A. Aboserwal, C.~A. Balanis et C.~R. Birtcher, \emph{Impact of Finite Ground Plane Edge Diffractions on Radiation Patterns of Aperture Antennas}, \emph{Progress In Electromagnetics Research B}, vol.~55, pp.~1--21, 2013 \cite{aboserwal2013}. On étudie à $10{,}3$ GHz un cornet conique linéaire de rayon de col $a=11{,}43$ mm et d'ouverture totale $35^\circ$, soit un demi-angle $\alpha=17{,}5^\circ$. L'article publie un diamètre d'ouverture de $5{,}36$ in et une longueur virtuelle de $8{,}2$ in.
+
+Ces dimensions ne sont pas exactement cohérentes entre elles. Pour un profil linéaire du col physique à l'ouverture, on note $L_{\mathrm{phys}}$ la longueur physique et $L_v$ la longueur virtuelle mesurée depuis le sommet virtuel. Les relations géométriques sont
+\begin{equation}
+L_v=\frac{b}{\tan\alpha},
+\qquad
+L_{\mathrm{phys}}=L_v-\frac{a}{\tan\alpha},
+\label{eq:pier_relations_geometrie}
+\end{equation}
+où $b$ est le rayon d'ouverture. Le diamètre publié de $5{,}36$ in impose ainsi $L_v=8{,}500$ in, tandis que la longueur virtuelle publiée de $8{,}2$ in conduit à un diamètre de $5{,}171$ in. Il n'est donc pas possible de respecter simultanément ces deux dimensions avec le rayon de col et l'angle donnés.
+
+Deux géométries candidates sont par conséquent conservées, sans privilégier silencieusement l'une des dimensions publiées. On abrège par AP le cas \texttt{aperture\_priority}, qui respecte le diamètre publié, et par LP le cas \texttt{length\_priority}, qui respecte la longueur virtuelle publiée.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Dimensions des deux géométries candidates à $10{,}3$ GHz. AP désigne \texttt{aperture\_priority} et LP désigne \texttt{length\_priority}.}
+\label{tab:pier_geometries}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Paramètre & AP & LP\\
+\midrule
+Rayon de col $a$ (mm) & $11{,}43$ & $11{,}43$\\
+Demi-angle $\alpha$ & $17{,}5^\circ$ & $17{,}5^\circ$\\
+Rayon d'ouverture $b$ (mm) & $68{,}072$ & $65{,}670$\\
+Longueur physique $L_{\mathrm{phys}}$ (mm) & $179{,}645$ & $172{,}029$\\
+Longueur virtuelle $L_v$ (mm) & $215{,}897$ & $208{,}280$\\
+Longueur virtuelle $L_v$ (in) & $8{,}500$ & $8{,}2$\\
+Diamètre d'ouverture (in) & $5{,}36$ & $5{,}171$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La figure~\ref{fig:pier_geometry} représente les deux profils candidats et distingue la longueur physique de la longueur virtuelle.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../validation_publi/figures/pier_geometry.pdf}
+\caption{Géométries candidates \texttt{aperture\_priority} et \texttt{length\_priority} déduites des dimensions publiées, avec le col physique, l'ouverture et le sommet virtuel.}
+\label{fig:pier_geometry}
+\end{figure}
+
+Le solveur de \texttt{src/} associe le \emph{mode matching} et la méthode des moments (MoM). Il suppose un baffle PEC infini et néglige les courants de paroi externe. La référence quantitative est une évaluation \textbf{indépendante} des équations (1)--(4) de \cite{aboserwal2013}, et non les mesures publiées. Cette évaluation utilise une ouverture TE$_{11}$ et la phase sphérique
+\begin{equation}
+\delta(\rho)=\sqrt{L^2+\rho^2}-L,
+\label{eq:pier_phase_spherique}
+\end{equation}
+où $L=L_v$ et $\rho$ est la coordonnée radiale dans le plan d'ouverture.
+
+Les diagrammes sont comparés dans le plan E ($\varphi=90^\circ$) et le plan H ($\varphi=0^\circ$). L'angle d'observation est noté $\vartheta$, conformément aux notations du rapport. Dans ce chapitre, $N_{\mathrm{TE}}$ et $N_{\mathrm{TM}}$ comptent séparément les modes TE et TM retenus ; leur somme est comparée à $N_a$ du chapitre~4, qui désigne le nombre total de modes TE+TM retenus par section dans l'exemple à 30 GHz. La notation $12/12$ ci-dessous signifie donc $N_{\mathrm{TE}}=N_{\mathrm{TM}}=12$, soit 24 modes au total, et ne doit pas être lue comme $N_a=12$ au sens du chapitre~4.
+
+\section{Résultats numériques}
+\label{sec:pier_resultats}
+
+Les calculs principaux utilisent $N_s=64$, $N_{\mathrm{TE}}=N_{\mathrm{TM}}=12$ et la quadrature complète. Le tableau~\ref{tab:pier_resultats} compare les résultats de \texttt{src/} à l'évaluation indépendante des équations PIER pour les deux géométries. Les RMSE sont calculés sur les diagrammes normalisés, sur l'intervalle angulaire indiqué.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Comparaison à $10{,}3$ GHz pour $N_s=64$ et $N_{\mathrm{TE}}=N_{\mathrm{TM}}=12$. AP et LP désignent respectivement \texttt{aperture\_priority} et \texttt{length\_priority} ; « réf. » désigne l'évaluation des équations PIER, et non une mesure.}
+\label{tab:pier_resultats}
+\begin{tabular}{@{}p{0.36\textwidth}cccc@{}}
+\toprule
+& \multicolumn{2}{c}{AP} & \multicolumn{2}{c}{LP}\\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+Grandeur & src & réf. & src & réf.\\
+\midrule
+$D$ (dBi) & $20{,}7471$ & $20{,}7845$ & $20{,}5991$ & $20{,}6220$\\
+$\Delta D=D_{\mathrm{src}}-D_{\mathrm{ref}}$ (dB) & \multicolumn{2}{c}{$-0{,}0373$} & \multicolumn{2}{c}{$-0{,}0229$}\\
+$\eta_{ap}$ & $0{,}55003$ & $0{,}55478$ & $0{,}57119$ & $0{,}57420$\\
+HPBW, plan E & $14{,}206^\circ$ & $13{,}647^\circ$ & $14{,}018^\circ$ & $14{,}048^\circ$\\
+HPBW, plan H & $16{,}184^\circ$ & $16{,}023^\circ$ & $16{,}680^\circ$ & $16{,}570^\circ$\\
+RMSE, $0$--$90^\circ$, plan E (dB) & \multicolumn{2}{c}{$1{,}430$} & \multicolumn{2}{c}{$1{,}048$}\\
+RMSE, $0$--$90^\circ$, plan H (dB) & \multicolumn{2}{c}{$0{,}362$} & \multicolumn{2}{c}{$0{,}622$}\\
+RMSE, $0$--$30^\circ$, plan E (dB) & \multicolumn{2}{c}{$0{,}517$} & \multicolumn{2}{c}{$0{,}315$}\\
+RMSE, $0$--$30^\circ$, plan H (dB) & \multicolumn{2}{c}{$0{,}140$} & \multicolumn{2}{c}{$0{,}140$}\\
+$\Gamma$ (dB) & $-31{,}884$ & -- & $-50{,}136$ & --\\
+$P_{\mathrm{ref}}/P_{\mathrm{inc}}$ (\%) & $0{,}0648$ & -- & $0{,}000969$ & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+L'écart de directivité vaut $-0{,}0373$ dB pour AP et $-0{,}0229$ dB pour LP. Ce dernier écart, pris isolément, ne suffit pas à privilégier LP : les écarts de HPBW et de RMSE dépendent du plan et de l'intervalle considéré, et les deux géométries ne sont pas identiques. Il s'agit d'une comparaison numérique à une évaluation publiée des équations, pas d'une validation expérimentale.
+
+La figure~\ref{fig:pier_directivity} présente la directivité absolue dans les plans E et H, tandis que la figure~\ref{fig:pier_patterns} montre les diagrammes normalisés et les largeurs à mi-puissance.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../validation_publi/figures/pier_directivity.pdf}
+\caption{Directivité absolue dans les plans E et H : résultats de \texttt{src/} contre évaluation indépendante des équations PIER, pour les deux géométries candidates.}
+\label{fig:pier_directivity}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../validation_publi/figures/pier_patterns.pdf}
+\caption{Diagrammes normalisés dans les plans E et H et largeurs à mi-puissance (HPBW), pour \texttt{src/} et l'évaluation indépendante des équations PIER.}
+\label{fig:pier_patterns}
+\end{figure}
+
+\subsection{Dispersion avec les troncatures}
+\label{subsec:pier_troncatures}
+
+Les autres troncatures font apparaître une dispersion qui doit être distinguée de l'accord obtenu à la troncature principale. Le tableau~\ref{tab:pier_convergence} donne les directivités dans l'ordre AP puis LP.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Directivité pour plusieurs troncatures, dans l'ordre \texttt{aperture\_priority} puis \texttt{length\_priority}.}
+\label{tab:pier_convergence}
+\begin{tabular}{@{}ccrr@{}}
+\toprule
+$N_s$ & $N_{\mathrm{TE}}/N_{\mathrm{TM}}$ & $D_{\mathrm{AP}}$ (dBi) & $D_{\mathrm{LP}}$ (dBi)\\
+\midrule
+$64$ & $12/12$ & $20{,}7471$ & $20{,}5991$\\
+$256$ & $12/12$ & $20{,}6936$ & $20{,}6739$\\
+$64$ & $24/24$ & $20{,}6559$ & $20{,}5073$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Le coefficient $\Gamma$ n'est pas complètement convergé. Pour LP, avec $N_{\mathrm{TE}}=N_{\mathrm{TM}}=12$, il vaut $-50{,}136$, $-44{,}802$ et $-42{,}464$ dB pour $N_s=64$, $128$ et $256$, respectivement. La figure~\ref{fig:pier_convergence} rassemble ces études de convergence ; elle ne certifie pas la convergence de $\Gamma$. Le meilleur accord observé à une troncature particulière ne doit donc pas être surinterprété.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../validation_publi/figures/pier_convergence.pdf}
+\caption{Convergence de la directivité et dispersion du coefficient de réflexion avec les troncatures. Les valeurs de $\Gamma$ sont présentées à titre indicatif, sans certification de leur convergence.}
+\label{fig:pier_convergence}
+\end{figure}
+
+\section{Limites de la comparaison}
+\label{sec:pier_limites}
+
+Les résultats précédents doivent être lus avec les limites suivantes.
+
+\begin{itemize}
+  \item \textbf{Mesures et baffle fini.} Les mesures publiées concernent un baffle fini de diamètre $12{,}2$ in, alors que le modèle de \texttt{src/} suppose un baffle PEC infini. Les diffractions d'arête et le rayonnement associé à un plan de masse fini ne sont donc pas représentés de la même manière.
+  \item \textbf{Absence de $S_{11}$ publié.} L'article ne fournit pas de $S_{11}$ publié permettant une comparaison quantitative. Les valeurs de $\Gamma$ et de puissance réfléchie du tableau~\ref{tab:pier_resultats} sont des diagnostics du solveur, sans référence expérimentale correspondante.
+  \item \textbf{Pas de RMSE sur les mesures.} Le lobe principal des courbes mesurées est occulté par les résultats HFSS dans les figures publiées et leur numérisation n'est pas fiable. Aucune RMSE sur les mesures n'est donc calculée.
+  \item \textbf{Directivité maximale.} Les valeurs de $D$ sont limitées aux deux coupes E et H sur $\vartheta\in[0,90^\circ]$ ; elles ne constituent pas un maximum tridimensionnel certifié.
+  \item \textbf{Validation monomode stricte non démontrée.} À $10{,}3$ GHz, le mode TM$_{01}$ du guide de diamètre $22{,}86$ mm, dont la fréquence de coupure est d'environ $10{,}039$ GHz, est propagatif. La validation dans une hypothèse monomode stricte n'est donc pas démontrée.
+\end{itemize}
+
+\section{Reproductibilité}
+\label{sec:pier_reproductibilite}
+
+Depuis la racine du dépôt, la commande
+\begin{center}
+\texttt{python3 validation\_publi/run\_validation.py}
+\end{center}
+réutilise les runs existants et régénère les comparaisons et les figures. Pour recalculer le cas principal, on utilise
+\begin{center}
+\texttt{python3 validation\_publi/run\_validation.py --run-mom}
+\end{center}
 
 \appendix
 
@@ -3962,6 +4127,12 @@ McGraw-Hill, New York, 1961, chap.~3.
 C. A. Balanis,
 \emph{Antenna Theory: Analysis and Design},
 4th ed., Wiley, Hoboken, 2016, chap.~12.
+
+\bibitem{aboserwal2013}
+N. A. Aboserwal, C. A. Balanis and C. R. Birtcher,
+``Impact of Finite Ground Plane Edge Diffractions on Radiation Patterns of Aperture Antennas,''
+\emph{Progress In Electromagnetics Research B},
+vol.~55, pp.~1--21, 2013, DOI~10.2528/PIERB13082702.
 
 \end{thebibliography}
 

@@ -58,6 +58,24 @@ def horn_radius(z, a: float, b: float, length: float):
     return a + (b - a) * (np.asarray(z, dtype=float) / length) ** 1.5
 
 
+def _station_radii(z, a, b, length, profile):
+    """Rayons aux stations, avec profil personnalisé optionnel."""
+    if profile is None:
+        return horn_radius(z, a, b, length)
+    radii = np.asarray(profile(z), dtype=float)
+    if radii.ndim == 0:
+        radii = np.full_like(z, float(radii), dtype=float)
+    if radii.shape != z.shape:
+        raise ValueError("le profil doit retourner un rayon par station")
+    if not np.all(np.isfinite(radii)) or np.any(radii <= 0.0):
+        raise ValueError("les rayons du profil doivent être finis et strictement positifs")
+    if not np.isclose(radii[0], a, rtol=1e-9, atol=1e-15) or not np.isclose(
+        radii[-1], b, rtol=1e-9, atol=1e-15
+    ):
+        raise ValueError("les extrémités du profil doivent correspondre à a et b")
+    return radii
+
+
 def interior_s_matrix(
     frequency: float,
     a: float,
@@ -67,6 +85,7 @@ def interior_s_matrix(
     nte: int,
     ntm: int,
     verbose: bool = False,
+    profile=None,
 ):
     """Matrice S du cornet entre le col (port 1) et l'ouverture (port 2).
 
@@ -78,12 +97,16 @@ def interior_s_matrix(
     donc ``nsec`` jonctions et ``nsec`` propagations, pour une longueur totale
     ``length``.
 
+    ``profile`` est un callable optionnel ``profile(z)`` renvoyant les rayons
+    aux stations. Par défaut, le profil historique en puissance 1,5 est utilisé.
+    Les extrémités du profil personnalisé doivent valoir ``a`` et ``b``.
+
     Returns
     -------
     S_in, modes_in, modes_out
     """
     z = np.linspace(0.0, length, nsec + 1)
-    radii = horn_radius(z, a, b, length)
+    radii = _station_radii(z, a, b, length, profile)
     dz = length / nsec
     stations = [build_modes(r, frequency, nte, ntm) for r in radii]
 
@@ -216,17 +239,19 @@ def solve_horn(
     ntm: int,
     fs_kwargs: dict | None = None,
     verbose: bool = False,
+    profile=None,
 ) -> HornSolution:
     """Résout le cornet complet à la fréquence ``frequency``.
 
     Le col est excité par le mode TE11 d'amplitude 1.  L'ouverture est
     décrite par les modes de rayon ``b`` déjà construits pour le port 2 de
     la cascade : ce sont les mêmes objets ``CircularMode`` qui servent au
-    calcul de ``Y_fs``.
+    calcul de ``Y_fs``. Le paramètre optionnel ``profile`` accepte un callable
+    ``profile(z)`` pour imposer un autre profil radial.
     """
     t0 = time.perf_counter()
     S_in, modes_in, modes_out = interior_s_matrix(
-        frequency, a, b, length, nsec, nte, ntm, verbose=verbose
+        frequency, a, b, length, nsec, nte, ntm, verbose=verbose, profile=profile
     )
 
     n = len(modes_out)
